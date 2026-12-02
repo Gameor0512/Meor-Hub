@@ -1,0 +1,114 @@
+# Corporate Presentation Studio · MEOR — entorno de desarrollo en una sola máquina.
+# La topología de alta disponibilidad (3 nodos, réplica de base de datos,
+# balanceadores) se define en la fase de infraestructura; aquí cada servicio
+# corre una vez.
+
+name: presentation-studio
+
+x-backend-env: &backend-env
+  ENV: development
+  DATABASE_URL: postgresql+psycopg://studio:${POSTGRES_PASSWORD:-studio}@postgres:5432/studio
+  REDIS_URL: redis://redis:6379/0
+  S3_ENDPOINT: http://storage:8333
+  S3_ACCESS_KEY: ${S3_ACCESS_KEY:-studio}
+  S3_SECRET_KEY: ${S3_SECRET_KEY:-studio-secret}
+  S3_BUCKET: studio-assets
+  BRAND_DIR: /brand
+  AUTH_MODE: ${AUTH_MODE:-dev}
+  SECRET_KEY: ${SECRET_KEY:-cambie-esta-clave-en-produccion}
+  ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+  ENTRA_API_AUDIENCE: ${ENTRA_API_AUDIENCE:-}
+  AI_PROVIDER: ${AI_PROVIDER:-mock}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: studio
+      POSTGRES_USER: studio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-studio}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studio -d studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    # 7.2 es la última línea de Redis con licencia BSD.
+    image: redis:7.2-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  storage:
+    # SeaweedFS (Apache 2.0) con interfaz compatible con S3. Sustituye a MinIO,
+    # que dejó de publicar imágenes de su edición comunitaria.
+    # Credenciales de desarrollo en infra/seaweedfs/s3.json.
+    image: chrislusf/seaweedfs:3.97
+    command: ["server", "-ip.bind=0.0.0.0", "-dir=/data", "-s3", "-s3.port=8333", "-s3.config=/etc/seaweedfs/s3.json", "-master.volumeSizeLimitMB=1024"]
+    volumes:
+      - storagedata:/data
+      - ./infra/seaweedfs/s3.json:/etc/seaweedfs/s3.json:ro
+    ports:
+      - "127.0.0.1:8333:8333"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:9333/cluster/status || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: ./backend
+    environment: *backend-env
+    command: ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/app"]
+    volumes:
+      - ./backend:/app
+      - ./brand:/brand:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+      storage: { condition: service_healthy }
+
+  worker:
+    build: ./backend
+    environment: *backend-env
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    volumes:
+      - ./backend:/app
+      - ./brand:/brand:ro
+    depends_on:
+      redis: { condition: service_healthy }
+      postgres: { condition: service_healthy }
+
+  web:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0"]
+    environment:
+      API_TARGET: http://api:8000
+      VITE_USE_POLLING: "1"
+    volumes:
+      - ./frontend:/app
+      - ./brand:/brand:ro
+      - web_node_modules:/app/node_modules
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  redisdata:
+  storagedata:
+  web_node_modules:
