@@ -141,7 +141,20 @@ footer a:hover{text-decoration:underline}
 .card{padding:28px}.card.hero-card{padding:28px}
 .card .body{max-width:58%}
 }
-@media (max-width:720px){.reloj{display:none}}
+@media (max-width:720px){.reloj{display:none}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 20px;scroll-snap-type:x proximity;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip-f{flex:none;scroll-snap-align:start}
+.bento > :nth-child(1){min-height:500px}
+.hero-card .ill{width:68% !important;right:-4px !important;bottom:96px !important}
+.card h2{font-size:26px}
+.card.hero-card h2{font-size:32px}
+.card .body{max-width:60%}
+.card.hero-card .body{max-width:100%}
+.toast{width:calc(100% - 40px);justify-content:center;text-align:center;border-radius:20px;bottom:20px}
+}
+@media (max-width:360px){.bento > :nth-child(1){min-height:570px}.wrap{padding-inline:16px}.chips{margin-inline:-16px;padding-inline:16px}.card,.card.hero-card{padding:22px}.card .body{max-width:64%}.hero h1{font-size:36px}}
+@media (hover:none){.card:hover{transform:none;box-shadow:none}.card:hover .ill{transform:none}.card:hover .go{transform:none}.card:active{transform:scale(.985)}}
 @media (prefers-reduced-motion:reduce){
 .card.tilting{transform:none}
 *,*::before,*::after{animation:none !important;transition:none !important}
