@@ -1,6 +1,6 @@
 (function(){var d=document.documentElement;function a(){var p;try{p=localStorage.getItem('meor-tema')}catch(e){}if(p!=='claro'&&p!=='oscuro')p='auto';var h=new Date().getHours();d.dataset.tema=p==='auto'?((h>=19||h<6)?'oscuro':'claro'):p}a();setInterval(a,60000)})();
 const DESCARGAS = {
-  proveedores: "https://operadorameor-my.sharepoint.com/:u:/g/personal/yleisorek_meor_com_mx/IQB0V7NjdvZITb_JEzhxRef3AReMWkarqfIBMinOeJ-YPxc?e=oH8Ocr&download=1",
+  proveedores: "https://operadorameor-my.sharepoint.com/:u:/g/personal/yleisorek_meor_com_mx/IQBuXS-KmVlpTKthyDx8Ry1jAc-aVajIQVG7NnlkKYj8vaA?e=Zmc4A4&download=1",
   recibos: "https://operadorameor-my.sharepoint.com/:u:/g/personal/yleisorek_meor_com_mx/IQBT_5R2Cs_LTa9kOPZVY3mJATTfTL5KZh9IFTkq4BeBS-w?e=nc20K2&download=1"
 };
 function activarDescarga(clave){
