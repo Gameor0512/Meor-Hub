@@ -259,24 +259,17 @@ function tarjeta(app, i, pos) {
 }
 const bento = document.getElementById("bento");
 const chipsEl = document.getElementById("chips");
-let cat = "Todas", texto = "";
-const CATS = ["Todas", ...new Set(APPS.map(a => a.cat))];
 const marca = (t, f) => { if (!f) return esc(t); const i = t.toLowerCase().indexOf(f); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + f.length)) + "</mark>" + esc(t.slice(i + f.length)); };
-function pintarChips() {
-  chipsEl.innerHTML = '<span class="reloj" id="reloj" aria-hidden="true"></span>';
-  tick();
-}
-chipsEl.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; cat = b.dataset.cat; pintarChips(); render(texto); });
+chipsEl.innerHTML = '<span class="reloj" id="reloj" aria-hidden="true"></span>';
+tick();
 function render(filtro = "") {
-  texto = filtro;
   const f = filtro.trim().toLowerCase();
-  const lista = APPS.map((a, i) => [a, i]).filter(([a]) => (cat === "Todas" || a.cat === cat) && (!f || (a.nombre + " " + a.descripcion).toLowerCase().includes(f)));
+  const lista = APPS.map((a, i) => [a, i]).filter(([a]) => (!f || (a.nombre + " " + a.descripcion).toLowerCase().includes(f)));
   bento.innerHTML = lista.length ? lista.map(([a, i], pos) => tarjeta(a, i, pos)).join("") : `<div class="empty"><div><strong>Sin resultados</strong>No hay aplicaciones que coincidan con “${esc(filtro)}”.</div></div>`;
   if (f) bento.querySelectorAll(".card h2").forEach(h => { h.innerHTML = marca(h.textContent, f); });
 }
-function tick() { const r = document.getElementById("reloj"); if (r) r.textContent = new Date().toLocaleString("es-MX", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "America/Mexico_City" }); }
+function tick() { const r = document.getElementById("reloj"); if (r) r.textContent = new Date().toLocaleString("es-MX", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); }
 setInterval(tick, 20000);
-pintarChips();
 render();
 // Interacción de tarjetas: foco de luz, inclinación, onda al tocar y aviso en las que aún no están
 const toast = document.getElementById("toast"); let tt;
