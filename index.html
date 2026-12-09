@@ -46,7 +46,7 @@ img,svg{display:block}
 .bento > :nth-child(2),.bento > :nth-child(3),.bento > :nth-child(4){grid-column:span 5}
 .bento > :nth-child(5){grid-column:span 7}
 @media (min-width:1025px){.bento > :nth-child(4):last-child{grid-column:span 12}}
-.card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:32px;border-radius:var(--radio);opacity:0;transform:translateY(18px);animation:rise .8s var(--ease) forwards;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.card{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:32px;border-radius:var(--radio);animation:entra .8s var(--ease) backwards;transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
 .card{--mx:50%;--my:50%;--rx:0deg;--ry:0deg;will-change:transform}
 .card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,255,255,.28),transparent 60%)}
 .t-blanco::after{background:radial-gradient(420px circle at var(--mx) var(--my),rgba(255,204,3,.22),transparent 60%)}
@@ -106,6 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 footer a{color:var(--azul);font-weight:700}
 footer a:hover{text-decoration:underline}
 @keyframes rise{to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .float{animation:floaty 3.2s ease-in-out infinite}
 .chip{transform-box:fill-box;transform-origin:center;opacity:0}
