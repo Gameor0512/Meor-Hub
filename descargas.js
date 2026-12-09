@@ -1,0 +1,20 @@
+const DESCARGAS = {
+  proveedores: "https://operadorameor-my.sharepoint.com/:u:/g/personal/yleisorek_meor_com_mx/IQB0V7NjdvZITb_JEzhxRef3AReMWkarqfIBMinOeJ-YPxc?e=oH8Ocr&download=1",
+  recibos: "https://operadorameor-my.sharepoint.com/:u:/g/personal/yleisorek_meor_com_mx/IQBT_5R2Cs_LTa9kOPZVY3mJATTfTL5KZh9IFTkq4BeBS-w?e=nc20K2&download=1"
+};
+function activarDescarga(clave){
+  const b=document.querySelector("[data-dl]"); const url=DESCARGAS[clave];
+  if(url){b.href=url;} else {b.classList.add("off"); b.removeAttribute("href"); const n=document.querySelector("[data-dlnote]"); if(n) n.textContent="La descarga estará disponible muy pronto.";}
+  if(clave==="proveedores"){
+    const NOMBRE="Descarga masiva de Outlook";
+    document.title=NOMBRE+" · Guía";
+    const h1=document.querySelector(".hero h1"); if(h1) h1.textContent=NOMBRE;
+    document.querySelectorAll("footer span").forEach(s=>{ s.textContent=s.textContent.replace("Documentos de proveedores",NOMBRE); });
+    const l=document.querySelector(".hero .lead");
+    if(l) l.textContent="Baja los adjuntos de los correos de Outlook y los guarda en orden: por proyecto, proveedor, año y mes. Y ahí mismo tiene su base de datos de proveedores.";
+  }
+  if((clave==="proveedores"||clave==="recibos") && document.querySelector("figure.win")){
+    const st=document.createElement("style"); st.textContent=".fl-ctrl{gap:6px!important}.fl-btn{width:40px!important;height:40px!important}.fl-dots{gap:5px!important}"; document.head.appendChild(st);
+    const s=document.createElement("script"); s.src="/flujo.js"; document.body.appendChild(s);
+  }
+}
