@@ -84,7 +84,7 @@ img,svg{display:block}
 .t-amarillo .num{color:var(--azul)} .t-amarillo p{color:#3a3d4f} .t-amarillo .go,.t-amarillo .ext{background:var(--azul);color:var(--amarillo)}
 .t-blanco{background:#fff;color:var(--azul);box-shadow:0 1px 2px rgba(34,38,62,.06),0 12px 32px -20px rgba(34,38,62,.25)}
 .t-blanco .num{color:#8a7000} .t-blanco p{color:var(--texto-3)} .t-blanco .go,.t-blanco .ext{background:var(--amarillo);color:var(--azul)}
-.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-bottom:24px}
+.chips{display:flex;justify-content:flex-end;padding-bottom:16px}
 .chip-f{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--linea);background:var(--superficie);color:var(--texto);font:600 14px var(--f-titulo);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,border-color .25s,transform .2s}
 .chip-f:hover{border-color:var(--azul);transform:translateY(-1px)}
 .chip-f:active{transform:scale(.96)}
@@ -143,7 +143,7 @@ footer a:hover{text-decoration:underline}
 .card{padding:28px}.card.hero-card{padding:28px}
 .card .body{max-width:58%}
 }
-@media (max-width:720px){.reloj{display:none}
+@media (max-width:720px){.reloj,.chips{display:none}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:0 20px 20px;scroll-snap-type:x proximity;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip-f{flex:none;scroll-snap-align:start}
@@ -254,7 +254,7 @@ let cat = "Todas", texto = "";
 const CATS = ["Todas", ...new Set(APPS.map(a => a.cat))];
 const marca = (t, f) => { if (!f) return esc(t); const i = t.toLowerCase().indexOf(f); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + f.length)) + "</mark>" + esc(t.slice(i + f.length)); };
 function pintarChips() {
-  chipsEl.innerHTML = CATS.map(c => `<button class="chip-f" type="button" data-cat="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}<small>${c === "Todas" ? APPS.length : APPS.filter(a => a.cat === c).length}</small></button>`).join("") + '<span class="reloj" id="reloj" aria-hidden="true"></span>';
+  chipsEl.innerHTML = '<span class="reloj" id="reloj" aria-hidden="true"></span>';
   tick();
 }
 chipsEl.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; cat = b.dataset.cat; pintarChips(); render(texto); });
