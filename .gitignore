@@ -1,0 +1,4 @@
+# Generados: no se suben al repositorio
+__pycache__/
+*.pyc
+dist-descargas/

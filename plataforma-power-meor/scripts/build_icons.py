@@ -4,7 +4,7 @@ Reglas del set (tomadas de la referencia aprobada: fábrica sobre engrane, rayo,
   - Retícula 48 × 48, área viva 4–44.
   - Solo contorno: fill="none", stroke="currentColor".
   - Trazo 2 en la retícula; puntas y uniones redondeadas.
-  - Color por contexto: amarillo #FFCC03 sobre navy, navy #22263E sobre blanco.
+  - Contorno siempre amarillo #FFCC03, sobre fondo claro u oscuro (decisión de MEOR, 2 dic 2026).
 
 Uso: python scripts/build_icons.py
 """
@@ -340,7 +340,7 @@ def main() -> None:
         "rules": {
             "style": "Solo contorno, puntas y uniones redondeadas, sin relleno.",
             "colorOnDark": "token:yellow",
-            "colorOnLight": "token:navy",
+            "colorOnLight": "token:yellow",
         },
         "categories": CATEGORIES,
         "icons": [],

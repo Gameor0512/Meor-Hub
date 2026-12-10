@@ -1,0 +1,11 @@
+# Datos de cada equipo: nunca se suben al repositorio
+credenciales.json
+config.json
+plataforma.log
+perfil_navegador*/
+tmp_descargas/
+descargas_rechazadas/
+diagnostico_*/
+Latido_*.json
+__pycache__/
+dist/

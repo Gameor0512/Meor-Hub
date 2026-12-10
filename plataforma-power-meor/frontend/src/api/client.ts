@@ -61,7 +61,7 @@ export interface Cover {
 export interface PresentationSummary {
   id: string;
   title: string;
-  family: "comercial" | "ficha" | "libre";
+  family: Family | "libre";
   language: "es" | "en";
   format_id: string;
   folder: string | null;
@@ -74,6 +74,10 @@ export interface PresentationSummary {
   created_at: string;
   cover: Cover | null;
   can_edit: boolean;
+  progress: Progress | null;
+  period: string | null;
+  /** Áreas que la persona edita sin ser propietaria (reporte colaborativo). */
+  edit_areas: string[];
 }
 
 export interface Presentation extends PresentationSummary {
@@ -128,7 +132,8 @@ export interface Asset {
 
 export interface LayoutInfo {
   id: string;
-  family: "comercial" | "ficha";
+  family: Family;
+  area: string | null;
   category: string;
   categoryLabel: string;
   name: string;
@@ -147,7 +152,7 @@ export interface LayoutsResponse {
 
 export interface TemplateInfo {
   id: string;
-  family: "comercial" | "ficha";
+  family: Family;
   name: string;
   description: string;
   layouts: string[];
@@ -162,3 +167,100 @@ export const FORMATS: Record<string, PageFormat> = {
   "wide-16x9": { id: "wide-16x9", width: 1920, height: 1080 },
   "letter-portrait": { id: "letter-portrait", width: 816, height: 1056 },
 };
+
+export interface Area {
+  id: string;
+  num: string;
+  name: string;
+  color: string;
+  description: string;
+}
+
+export interface Progress {
+  total: number;
+  /** Incluye las aprobadas. */
+  listas: number;
+  aprobadas?: number;
+  areas: Record<string, [number, number]>;
+}
+
+export type SlideStatus = "pendiente" | "en-proceso" | "lista" | "aprobada";
+export type StatusCounts = Record<SlideStatus | "total", number>;
+
+export interface CollabArea {
+  id: string;
+  num: string;
+  name: string;
+  color: string;
+  due: string | null;
+  overdue: boolean;
+  assignees: User[];
+  counts: StatusCounts;
+  openComments: number;
+}
+
+export interface Collab {
+  period: string | null;
+  periodLabel: string | null;
+  canManage: boolean;
+  myAreas: string[];
+  areas: CollabArea[];
+  openBySlide: Record<string, number>;
+}
+
+export interface SlideComment {
+  id: string;
+  slideId: string;
+  parentId: string | null;
+  kind: "comentario" | "devolucion" | "aprobacion";
+  body: string;
+  author: User;
+  createdAt: string;
+  resolved: boolean;
+  resolvedBy: User | null;
+}
+
+export interface MyReport {
+  id: string;
+  title: string;
+  period: string | null;
+  periodLabel: string | null;
+  role: "responsable" | "revisor";
+  areas: { id: string; name: string; color: string; due: string | null; overdue: boolean; counts: StatusCounts }[];
+  toReview: number;
+  openComments: number;
+  updated_at: string;
+}
+
+/** Familias de la biblioteca. Ficha y One Pager son carta vertical («páginas»). */
+export type Family = "comercial" | "ficha" | "reporte" | "onepager";
+export const isLetter = (f: string | null | undefined) => f === "ficha" || f === "onepager";
+export const unitOf = (f: string | null | undefined, n = 2, short = false) =>
+  isLetter(f) ? (short ? "págs." : n === 1 ? "página" : "páginas") : n === 1 ? "lámina" : "láminas";
+
+export interface Task {
+  kind: "entregar" | "revisar";
+  presentationId: string;
+  presentationTitle: string;
+  periodLabel: string | null;
+  slideIndex: number;
+  slideId: string;
+  slideName: string;
+  area: string;
+  areaName: string;
+  areaColor: string;
+  status: SlideStatus;
+  due: string | null;
+  overdue: boolean;
+  openComments: number;
+}
+
+export interface Tasks {
+  items: Task[];
+  toDeliver: number;
+  toReview: number;
+  overdue: number;
+}
+
+/** Enlace que abre una lámina con el panel de Reporte visible. */
+export const slideLink = (presentationId: string, slideIndex: number) => `/p/${presentationId}?l=${slideIndex + 1}&panel=reporte`;

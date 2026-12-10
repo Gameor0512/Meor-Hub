@@ -1,8 +1,10 @@
 """Autenticación y roles.
 
-Dos modos:
+Tres modos:
   - dev:   inicio de sesión de prueba (solo desarrollo). La API emite un JWT propio
            en una cookie HttpOnly.
+  - local: modo local de una sola PC (RUN_MODE=local, solo en 127.0.0.1). La persona
+           es la cuenta de Windows que abrió la plataforma, con todos los permisos.
   - entra: Microsoft Entra ID (OIDC). El frontend obtiene el token con MSAL y lo
            envía como Bearer; la API valida firma, emisor y audiencia contra las
            llaves públicas del tenant. Los roles vienen del claim `roles`
@@ -112,13 +114,22 @@ def _token_from(request: Request) -> str | None:
     return request.cookies.get(COOKIE)
 
 
+def local_claims() -> dict:
+    s = get_settings()
+    name = s.local_user_name.strip() or "Usuario MEOR"
+    email = s.local_user_email.strip().lower()
+    ident = (s.local_user_id.strip() or email or name).lower()
+    return {"sub": f"local:{ident}", "email": email, "name": name, "roles": [Role.admin.value]}
+
+
 def current_user(request: Request, db: Annotated[Session, Depends(get_db)]) -> User:
-    token = _token_from(request)
-    if not token:
+    local = get_settings().auth_mode == "local"
+    token = None if local else _token_from(request)
+    if not local and not token:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Inicie sesión.")
     if request.method not in ("GET", "HEAD", "OPTIONS") and request.headers.get("x-requested-with") != "studio":
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Petición rechazada (CSRF).")
-    return upsert_user(db, _decode(token))
+    return upsert_user(db, local_claims() if local else _decode(token))
 
 
 def upsert_user(db: Session, claims: dict) -> User:

@@ -152,7 +152,7 @@ def plan_maestro(s: SlideBuilder) -> None:
     s.photo(36, 160, 744, 560, s.t("Plano de conjunto", "Site plan"), fit="contain", head=s.t("PLANO", "PLAN"), name=s.t("Plano de conjunto", "Site plan"))
     for col in range(2):
         lines = [s.t(f"**Nave {col * 3 + i + 1}** · 00,000 m² · Disponible", f"**Building {col * 3 + i + 1}** · 00,000 SF · Available") for i in range(3)]
-        s.icon(56 + col * 372, 748, 24, "nave-industrial", color="navy")
+        s.icon(56 + col * 372, 748, 24, "nave-industrial", color="yellow")
         s.text(92 + col * 372, 746, 320, 120, "\n".join(lines), style="caption", color="navy-deep", size=13, lh=1.4, space=8, name=f"Leyenda {col + 1}")
     footer(s)
 
@@ -170,7 +170,7 @@ def ubicacion(s: SlideBuilder) -> None:
         x = 40 + (i % 2) * 380
         y = 612 + (i // 2) * 96
         s.line(x, y, 340, 1, color="gray-200")
-        s.icon(x, y + 22, 36, ic, color="navy")
+        s.icon(x, y + 22, 36, ic, color="yellow")
         s.text(x + 52, y + 20, 280, 20, lab.upper(), style="eyebrow", color="navy-deep", size=12, weight=900, name=f"Destino {i + 1}")
         s.text(x + 52, y + 44, 280, 22, "00 km · 00 min", style="caption", color="gray-700", size=13, name=f"Distancia {i + 1}")
     footer(s)

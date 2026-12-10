@@ -36,12 +36,13 @@ import {
 } from "../model/document";
 import { CHART_TYPES, NUMBER_FORMATS, SERIES_COLOR_OPTIONS, SERIES_PALETTE, type ChartType } from "./chartOps";
 import { LOGO_VARIANTS } from "./factories";
+import { useAreas } from "../library/useLibrary";
 import { cellStyle, deleteCol, deleteRow, distributeColumns, insertCol, insertRow, mapCells } from "./tableOps";
 import { yellowCoverage, type AlignMode, type LayerMove } from "./ops";
 
 const TEXT_COLORS = ["navy", "navy-deep", "white", "yellow", "yellow-600", "gray-700", "gray-600", "gray-500", "gray-400", "slate"];
 const FILL_COLORS = ["navy", "navy-deep", "navy-700", "navy-600", "white", "gray-50", "gray-100", "gray-200", "gray-300", "yellow", "slate", "blue-corporate", "teal-deep", "green-asg"];
-const ICON_COLORS = ["yellow", "navy", "white"];
+const ICON_COLORS = ["yellow"];
 const BG_COLORS = ["white", "gray-50", "navy", "navy-deep", "navy-700"];
 
 const TYPE_STYLES: { id: TextStyle["typeStyle"]; label: string }[] = [
@@ -65,6 +66,8 @@ interface Props {
   format: PageFormat;
   editable: boolean;
   canEditLocked: boolean;
+  /** Quien colabora por área no cambia el área de la lámina. */
+  areaLocked?: boolean;
   unit: string;
   onElements: (ids: string[], fn: (e: SlideElement) => SlideElement, coalesce?: string) => void;
   onSlide: (fn: (s: Slide) => Slide, coalesce?: string) => void;
@@ -209,8 +212,9 @@ function LayerTools({ onReorder, disabled }: { onReorder: (m: LayerMove) => void
 
 // ---------------------------------------------------------------------------
 
-function SlideInspector({ slide, format, editable, unit, onSlide }: Props) {
+function SlideInspector({ slide, format, editable, unit, onSlide, areaLocked }: Props) {
   const { accentExceptions } = useBrand();
+  const areas = useAreas();
   const exception = slide.layoutId ? accentExceptions.get(slide.layoutId) : undefined;
   const coverage = yellowCoverage(slide, { x: 0, y: 0, width: format.width, height: format.height });
   return (
@@ -219,16 +223,32 @@ function SlideInspector({ slide, format, editable, unit, onSlide }: Props) {
         <span className="eyebrow">{unit}</span>
         <h3 className="panel-title">{slide.name ?? "Sin nombre"}</h3>
       </div>
+      {(slide.area || areas.length > 0) && (
+        <Section title="Área y avance">
+          <select className="select" disabled={!editable || areaLocked} value={slide.area ?? ""}
+            onChange={(e) => onSlide((s) => ({ ...s, area: e.target.value || null, status: e.target.value ? s.status ?? "pendiente" : null }))}>
+            <option value="">Sin área asignada</option>
+            {areas.map((a) => <option key={a.id} value={a.id}>{a.num} · {a.name}</option>)}
+          </select>
+          {slide.area && slide.status === "aprobada" && <div className="lint ok">Aprobada por quien revisa el reporte.</div>}
+          {slide.area && slide.status !== "aprobada" && (
+            <Seg value={slide.status ?? "pendiente"} disabled={!editable} onChange={(v) => onSlide((s) => ({ ...s, status: v }))} options={[
+              { id: "pendiente", label: "Pendiente" }, { id: "en-proceso", label: "En proceso" }, { id: "lista", label: "Lista" },
+            ]} />
+          )}
+          {slide.area && <p className="muted-note">{areas.find((a) => a.id === slide.area)?.description}</p>}
+        </Section>
+      )}
       <Section title="Fondo">
         <Swatches options={BG_COLORS} value={slide.background.color} disabled={!editable} onChange={(t) => t && onSlide((s) => ({ ...s, background: { ...s.background, color: t } }))} />
       </Section>
       <Section title="Reglas de marca">
         <div className={`lint ${coverage > 0.05 && !exception ? "warn" : "ok"}`}>
           Amarillo: {(coverage * 100).toFixed(1)} % de la {unit}{" "}
-          {coverage <= 0.05 ? "· dentro del 5 %" : exception ? "· excepción aprobada del layout" : "· supera el 5 % recomendado"}
+          {coverage <= 0.05 ? "· dentro del 5 %" : exception ? "· uso de amarillo aprobado para este diseño" : "· supera el 5 % recomendado"}
         </div>
         {coverage > 0.05 && exception && <p className="muted-note">{exception}</p>}
-        {slide.layoutId && <p className="muted-note">Layout: {slide.layoutId}</p>}
+        {slide.layoutId && <p className="muted-note" title={slide.layoutId}>Diseño de la biblioteca oficial MEOR.</p>}
       </Section>
       <label className="field">
         <span>Nombre</span>
@@ -328,7 +348,7 @@ function ElementInspector(p: Props & { el: SlideElement }) {
             options={["1.5", "2", "2.5", "3"].map((v) => ({ id: v, label: v }))}
             onChange={(v) => set({ strokeWidth: Number(v) } as Partial<SlideElement>)}
           />
-          <p className="muted-note">Amarillo sobre fondos navy, navy sobre fondos claros.</p>
+          <p className="muted-note">Regla de marca: el contorno de los íconos siempre es amarillo, sobre fondo claro u oscuro.</p>
         </Section>
       )}
       {el.type === "logo" && (

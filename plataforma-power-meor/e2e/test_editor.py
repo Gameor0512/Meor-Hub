@@ -27,7 +27,7 @@ def by_id(i):
 
 def wait_saved(pg):
     pg.wait_for_timeout(150)
-    pg.wait_for_selector("text=/Guardado · rev/", timeout=10000)
+    pg.wait_for_selector("text=/^Guardado$/", timeout=10000)
 
 
 with sync_playwright() as p:

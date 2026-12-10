@@ -307,6 +307,8 @@
           "enum": [
             "comercial",
             "ficha",
+            "reporte",
+            "onepager",
             "libre"
           ],
           "title": "Family",
@@ -1152,6 +1154,39 @@
           "default": false,
           "title": "Hidden",
           "type": "boolean"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "maxLength": 40,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Área responsable de la lámina (reportes colaborativos).",
+          "title": "Area"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "pendiente",
+                "en-proceso",
+                "lista",
+                "aprobada"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Avance del área sobre la lámina. «aprobada» solo la asigna quien revisa el reporte.",
+          "title": "Status"
         }
       },
       "required": [
@@ -1161,7 +1196,9 @@
         "background",
         "elements",
         "notes",
-        "hidden"
+        "hidden",
+        "area",
+        "status"
       ],
       "title": "Slide",
       "type": "object"

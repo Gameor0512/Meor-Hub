@@ -1,13 +1,13 @@
-"""Almacenamiento de objetos compatible con S3 (MinIO On-Premise)."""
+"""Almacenamiento de objetos compatible con S3 (MinIO On-Premise) o, en modo local,
+una carpeta de la PC."""
 
 from __future__ import annotations
 
+import os
+import tempfile
 from functools import lru_cache
+from pathlib import Path
 from typing import Protocol
-
-import boto3
-from botocore.client import Config
-from botocore.exceptions import ClientError
 
 from .config import get_settings
 
@@ -21,6 +21,9 @@ class ObjectStore(Protocol):
 
 class S3Store:
     def __init__(self) -> None:
+        import boto3
+        from botocore.client import Config
+
         s = get_settings()
         self.bucket = s.s3_bucket
         self.client = boto3.client(
@@ -36,6 +39,8 @@ class S3Store:
         """Crea el bucket si falta. Reintenta porque el gateway S3 puede tardar en
         quedar listo después de que el contenedor reporta salud."""
         import time
+
+        from botocore.exceptions import ClientError
 
         last: Exception | None = None
         for _ in range(attempts):
@@ -60,6 +65,8 @@ class S3Store:
         return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
 
     def exists(self, key: str) -> bool:
+        from botocore.exceptions import ClientError
+
         try:
             self.client.head_object(Bucket=self.bucket, Key=key)
             return True
@@ -72,6 +79,51 @@ class S3Store:
             return True
         except Exception:
             return False
+
+
+class LocalStore:
+    """Modo local: cada objeto es un archivo dentro de una carpeta (la llave es su ruta
+    relativa, p. ej. «assets/ab/ab12….png»)."""
+
+    def __init__(self, root: Path) -> None:
+        self.root = Path(root).resolve()
+        self.root.mkdir(parents=True, exist_ok=True)
+
+    def _path(self, key: str) -> Path:
+        parts = [p for p in key.replace("\\", "/").split("/") if p]
+        if not parts or any(p in (".", "..") or ":" in p for p in parts):
+            raise ValueError(f"Llave de almacenamiento inválida: {key!r}")
+        path = self.root.joinpath(*parts)
+        if self.root not in path.parents:
+            raise ValueError(f"Llave de almacenamiento inválida: {key!r}")
+        return path
+
+    def put(self, key: str, data: bytes, content_type: str) -> None:
+        path = self._path(key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+            os.replace(tmp, path)
+        except BaseException:
+            Path(tmp).unlink(missing_ok=True)
+            raise
+
+    def get(self, key: str) -> bytes:
+        try:
+            return self._path(key).read_bytes()
+        except FileNotFoundError as exc:
+            raise KeyError(key) from exc
+
+    def exists(self, key: str) -> bool:
+        try:
+            return self._path(key).is_file()
+        except ValueError:
+            return False
+
+    def ping(self) -> bool:
+        return self.root.is_dir() and os.access(self.root, os.W_OK)
 
 
 class MemoryStore:
@@ -95,4 +147,8 @@ class MemoryStore:
 
 @lru_cache
 def get_store() -> ObjectStore:
+    s = get_settings()
+    if s.local:
+        assert s.data_dir is not None
+        return LocalStore(s.data_dir / "archivos")
     return S3Store()

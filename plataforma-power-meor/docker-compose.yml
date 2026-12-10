@@ -18,7 +18,14 @@ x-backend-env: &backend-env
   SECRET_KEY: ${SECRET_KEY:-cambie-esta-clave-en-produccion}
   ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
   ENTRA_API_AUDIENCE: ${ENTRA_API_AUDIENCE:-}
-  AI_PROVIDER: ${AI_PROVIDER:-mock}
+  AI_PROVIDER: ${AI_PROVIDER:-asistente}
+  # Avisos por correo o Teams (Fase 4). Se activan al tener Microsoft Entra ID.
+  NOTIFY_CHANNEL: ${NOTIFY_CHANNEL:-none}
+  PUBLIC_URL: ${PUBLIC_URL:-http://localhost:5173}
+  ENTRA_CLIENT_ID: ${ENTRA_CLIENT_ID:-}
+  ENTRA_CLIENT_SECRET: ${ENTRA_CLIENT_SECRET:-}
+  NOTIFY_SENDER: ${NOTIFY_SENDER:-}
+  TEAMS_WEBHOOK_URL: ${TEAMS_WEBHOOK_URL:-}
 
 services:
   postgres:
@@ -81,15 +88,31 @@ services:
       storage: { condition: service_healthy }
 
   worker:
-    build: ./backend
+    # Incluye LibreOffice para la conversión a PDF (imagen más pesada que la API).
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
     environment: *backend-env
-    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "--loglevel=info", "--concurrency=2", "-Q", "studio"]
+    # Sin montar el código: leerlo desde Windows hacía lentas las importaciones.
+    # Tras cambiar backend/: docker compose up -d --build worker
     volumes:
-      - ./backend:/app
       - ./brand:/brand:ro
     depends_on:
       redis: { condition: service_healthy }
       postgres: { condition: service_healthy }
+
+  beat:
+    # Recordatorio diario de fechas límite por correo o Teams. Apagado por omisión:
+    # se enciende con «docker compose --profile avisos up -d beat» cuando NOTIFY_CHANNEL no sea «none».
+    profiles: ["avisos"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    environment: *backend-env
+    command: ["celery", "-A", "app.worker.celery_app", "beat", "--loglevel=info"]
+    depends_on:
+      redis: { condition: service_healthy }
 
   web:
     image: node:22-alpine

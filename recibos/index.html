@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibos de servicios · Guía</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322263e'/%3E%3Cpath fill='%23ffcc03' d='M32 10c-9.4 0-17 7.4-17 16.6 0 4.7 2 8.9 5.1 11.9L32 50l11.9-11.5c3.2-3 5.1-7.2 5.1-11.9C49 17.4 41.4 10 32 10zm0 26.8c-5.6 0-10.2-4.6-10.2-10.2S26.4 16.4 32 16.4s10.2 4.6 10.2 10.2S37.6 36.8 32 36.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia.css">
+<script src="/descargas.js"></script>
+<style>
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.acciones .dl{margin-top:0}
+.acciones .dl i{color:var(--am)}
+.dl.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:0 24px}
+.dl.sec:hover{background:rgba(255,255,255,.08);box-shadow:none}
+.estado-p{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:#c9cbd6;min-height:1.6em}
+.estado-p::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--am)}
+.estado-p strong{color:#fff}.estado-p a{color:var(--am);text-decoration:underline;text-underline-offset:3px}
+.win{width:min(100%,440px);justify-self:center}
+.wbar{border-bottom:5px solid var(--am)}
+.wb{padding:22px 24px 20px}
+.wb h3{font-size:22px;color:#22263e}
+.wb .s{margin:4px 0 16px;color:#5b5f73;font-size:13px}
+.wf i{display:block;font-style:normal;font:700 10px Lato,sans-serif;letter-spacing:.08em;color:#4a4e62;margin:0 0 4px}
+.wf div{height:36px;border-radius:10px;background:#f4f4f5;border:1px solid #dcdde0;margin-bottom:12px;padding:0 12px;display:flex;align-items:center;color:#22263e;font:13px ui-monospace,Consolas,monospace}
+.wgo{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 6px 0 18px;border-radius:999px;background:var(--am);color:#22263e;font:600 14px Outfit,sans-serif;margin-top:6px}
+.wgo b{width:32px;height:32px;border-radius:50%;background:#22263e;color:var(--am);display:grid;place-items:center}
+.wprog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 24px 22px}
+.wprog span{height:30px;border-radius:8px;background:#e0e1e2;font:700 10px Outfit,sans-serif;color:#22263e;display:grid;place-items:center}
+.wprog span.ok{background:#e3f0dc;color:#3f7a2a}.wprog span.run{background:var(--am)}
+.use article p .file{background:rgba(255,255,255,.12)}
+html[data-tema=oscuro] .dl.sec{color:#fff}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap top">
+    <img src="/logo-blanco.svg" alt="meor" width="96" height="20">
+    <a class="back" href="/">← MEOR Hub</a>
+  </div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Recibos de servicios</h1>
+      <p class="lead">Inicia sesión con tu usuario de CFE y la plataforma descarga sola los recibos más recientes de luz, agua e internet. Los guarda en la carpeta de cada inmueble, ya renombrados y ordenados por año.</p>
+      <ul class="req" aria-label="Requisitos">
+        <li>Windows</li><li>Python</li><li>Carpeta “01. - Inmuebles” sincronizada</li><li>Usuario de CFE</li>
+      </ul>
+      <div class="acciones">
+        <a class="dl" id="abrir" href="meor-recibos://abrir">Abrir plataforma<i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="dl sec" data-dl>Descargar plataforma</a>
+      </div>
+      <span class="estado-p"><span>La primera vez el navegador pregunta si puede abrir Python: elige <strong>Abrir</strong>. Si ya está abierta, <a id="directo" href="http://127.0.0.1:8766/">entra aquí</a>.</span></span>
+      <span class="dlnote" data-dlnote>Archivo .zip · menos de 1 MB · Windows</span>
+    </div>
+    <figure class="win" aria-label="Así se ve la plataforma">
+      <div class="wbar"><svg aria-hidden="true" width="20" height="24" viewBox="0 0 59 69"><path fill="#ffcc03" d="M41.79 2.85C37.89 1.23 31.86 0 29.07 0 24.43.26 20.24 1.23 16.34 2.85 6.67 7.51 0 17.4 0 28.86c0 8.13 3.36 15.47 8.77 20.72L29.06 68.75 49.36 49.58c5.41-5.25 8.77-12.59 8.77-20.72C58.13 17.4 51.46 7.51 41.79 2.85M29.06 46.33c-9.65 0-17.47-7.82-17.47-17.47S19.41 11.38 29.06 11.38s17.48 7.83 17.48 17.48-7.83 17.47-17.48 17.47"/></svg><div><b>Recibos de servicios</b><small>MEOR Hub · en este equipo</small></div></div>
+      <div class="wb">
+        <h3>Acceso a portales</h3>
+        <p class="s">Con el acceso a CFE basta para empezar.</p>
+        <div class="wf"><i>USUARIO DE CFE</i><div>administracion@…</div><i>CONTRASEÑA</i><div>••••••••••</div></div>
+        <div class="wgo">Iniciar sesión y descargar<b>→</b></div>
+      </div>
+      <div class="wprog" aria-hidden="true"><span class="ok">CFE</span><span class="ok">CESPM</span><span class="run">JMAS</span><span>SADM</span><span>Telmex</span></div>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="band sec" id="instalar">
+  <div class="wrap">
+    <h2>Instalar en una computadora</h2>
+    <p class="intro">Se hace una sola vez. Primero baja la plataforma con el botón <strong>Descargar plataforma</strong>.</p>
+    <ol class="steps">
+      <li><h3>Instala Python</h3><p>Desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. En la primera pantalla marca <strong>“Add python.exe to PATH”</strong>.</p></li>
+      <li><h3>Descomprime el zip</h3><p>En <span class="file">Documentos</span>. Queda la carpeta <span class="file">Recibos Meor</span>. No la pongas dentro de SharePoint.</p></li>
+      <li><h3>Instala requisitos</h3><p>Doble clic en <span class="file">Instalar requisitos.bat</span>. Baja unos 150 MB y crea el acceso <strong>Recibos Meor</strong> en el Escritorio. También activa el botón <strong>Abrir plataforma</strong> de esta página.</p></li>
+      <li><h3>Abre la plataforma</h3><p>Doble clic en <strong>Recibos Meor</strong>. Se abre en el navegador; también puedes entrar con <strong>Abrir plataforma</strong> desde esta página.</p></li>
+    </ol>
+    <div class="note"><b>i</b><p><strong>Funciona en tu computadora, no en internet.</strong> La plataforma necesita la carpeta “01. - Inmuebles” sincronizada con OneDrive y abrir Edge para que resuelvas el CAPTCHA de CFE. Por eso corre en <span class="file">127.0.0.1:8766</span> y solo responde a este equipo.</p></div>
+  </div>
+</section>
+
+<section class="band sec alt" id="usar">
+  <div class="wrap">
+    <h2>Cómo se usa cada mes</h2>
+    <p class="intro">Tres pasos. La descarga empieza en cuanto inicias sesión.</p>
+    <div class="use">
+      <article style="background:var(--am);color:#22263e"><span class="k">1 · Acceso</span><h3>Inicia sesión</h3><p>Escribe el usuario y la contraseña de CFE. Los de CESPM, SADM y Telmex son opcionales; JMAS no pide usuario. Marca <strong>Recordar en este equipo</strong> para no escribirlos cada mes.</p></article>
+      <article style="background:var(--az)"><span class="k">2 · Descarga</span><h3>Se descarga solo</h3><p>Se abre Edge y la plataforma recorre cada portal. Si CFE pide CAPTCHA o código, resuélvelo en esa ventana: espera hasta 3 minutos. Ves el avance de cada portal en vivo.</p></article>
+      <article style="background:var(--pe)"><span class="k">3 · Resultado</span><h3>Revisa el resultado</h3><p>Recibos nuevos, los que ya existían, los que aún no están disponibles y las alertas. Clic en un recibo para verlo en su carpeta, o abre el reporte de la corrida.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="archivos">
+  <div class="wrap">
+    <h2>Dónde quedan los recibos</h2>
+    <p class="intro">En la carpeta de cada inmueble, dentro de “01. - Inmuebles”. OneDrive los sube solos a SharePoint. El mes del nombre es el mes en que termina el periodo facturado. Lo que ya existe no se vuelve a bajar.</p>
+    <table>
+      <thead><tr><th>Portal</th><th>Inmuebles</th><th>Nombre del archivo</th><th>Carpeta</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CFE</strong> · luz</td><td>Mexicali, HP Apodaca, El Valle, HP Independencia, Juan de Dios Peza, San Lorenzo</td><td><span class="file">CFE_2026_Noviembre.pdf</span> y <span class="file">.xml</span><br>San Lorenzo: <span class="file">CFE_Carcamo_…</span>, <span class="file">CFE_Oficina_…</span>, <span class="file">CFE_Nave2_…</span></td><td>04. - Recuperaciones › 01. - C.F.E › año</td></tr>
+        <tr><td><strong>CESPM</strong> · agua</td><td>Mexicali</td><td><span class="file">AGUA_2026_Noviembre.pdf</span> y <span class="file">AGUA_2026_Noviembre_Saldo.pdf</span></td><td>04. - Recuperaciones › 02. - CESPM › año</td></tr>
+        <tr><td><strong>JMAS</strong> · agua</td><td>HP Victoria (3 folios)</td><td><span class="file">AGUA_Recibo1_2026_Noviembre.pdf</span></td><td>10. Administración › 04. - Recuperaciones › 02. - JMAS › año</td></tr>
+        <tr><td><strong>SADM</strong> · agua</td><td>HP Apodaca</td><td><span class="file">AGUA_Edificio_…</span>, <span class="file">AGUA_Hidrantes_…</span></td><td>04. - Recuperaciones › 02. - SADM › año</td></tr>
+        <tr><td><strong>Telmex</strong> · internet</td><td>HP Apodaca</td><td><span class="file">INTERNET_2026_Noviembre.pdf</span></td><td>04. - Recuperaciones › 03. - Telmex › año</td></tr>
+      </tbody>
+    </table>
+    <div class="tree">
+      <figure><figcaption>Ejemplo: luz de El Valle</figcaption><pre>18. - El Valle - F5481\
+└ 04. - Administración\
+  └ 04. - Recuperaciones\
+    └ 01. - C.F.E\
+      └ 2026\
+        CFE_2026_Noviembre.pdf
+        CFE_2026_Noviembre.xml</pre></figure>
+      <figure style="background:var(--pe)"><figcaption>Reportes de cada corrida</figcaption><pre>01. - Inmuebles\
+└ 00. Reportes Automatizacion\
+  Reporte_2026-12-01.md
+  Latido_2026-12-01.json
+  _descargados.json</pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sec alt" id="problemas">
+  <div class="wrap">
+    <h2>Si algo falla</h2>
+    <div class="faq">
+      <details><summary>“Abrir plataforma” no hace nada</summary><p>La plataforma no está instalada en este equipo, o se instaló antes de que existiera este botón. Descárgala y vuelve a abrir <span class="file">Instalar requisitos.bat</span>: registra el botón y conserva tus datos. Mientras tanto, ábrela con el acceso <strong>Recibos Meor</strong> del Escritorio.</p></details>
+      <details><summary>Dice “No encuentro la carpeta 01. - Inmuebles”</summary><p>Esa carpeta tiene que estar sincronizada con OneDrive en esta computadora. Ábrela en SharePoint, pulsa “Sincronizar” y después elígela en Configuración › Cambiar….</p></details>
+      <details><summary>CFE pide CAPTCHA o código</summary><p>Resuélvelo en la ventana de Edge que abrió la plataforma; arriba aparece un aviso amarillo mientras espera. Si tardas más de 3 minutos, pulsa <strong>Volver a descargar</strong>.</p></details>
+      <details><summary>CFE no aceptó el acceso</summary><p>Revisa el usuario y la contraseña. Pulsa <strong>Cerrar sesión</strong> y vuelve a entrar con los datos correctos.</p></details>
+      <details><summary>Un servicio dice “no está en la cuenta CFE”</summary><p>Ese número de servicio no aparece en “Mis servicios” del portal: puede estar dado de baja o falta agregarlo a la cuenta. Los demás se descargan igual.</p></details>
+      <details><summary>Quiero cerrar la plataforma</summary><p>Configuración › <strong>Cerrar la plataforma</strong>. La próxima vez se abre otra vez desde el Escritorio.</p></details>
+    </div>
+    <div class="note" style="margin-top:28px"><b>!</b><p><strong>No compartas tus contraseñas.</strong> Si marcas “Recordar en este equipo” se guardan en <span class="file">Recibos Meor\credenciales.json</span>, solo en esta computadora. Ese archivo no viene en la descarga y no se debe subir a SharePoint ni mandar por correo. Se borra con Configuración › Olvidar contraseñas guardadas.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Meor · Recibos de servicios · Uso interno</span><a href="/">Volver a MEOR Hub</a></div></footer>
+<script>{
+  activarDescarga("recibosServicios");
+  // «Abrir» usa el vínculo meor-recibos:// que registra el instalador: abre la plataforma aunque esté cerrada.
+  // «entra aquí» va directo a la dirección local. Ninguno consulta 127.0.0.1 desde esta página.
+  const HUB = encodeURIComponent(location.origin + "/");
+  document.getElementById("abrir").href = "meor-recibos://abrir?hub=" + HUB;
+  document.getElementById("directo").href = "http://127.0.0.1:8766/?hub=" + HUB;
+}</script>
+</body>
+</html>

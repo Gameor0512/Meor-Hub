@@ -35,11 +35,16 @@ export function useDocumentEditor(id: string | undefined, onError: (msg: string)
   };
   const syncHistory = () => setHistorySize({ past: past.current.length, future: future.current.length });
 
+  // Cada carga lleva un número: solo se aplica la respuesta de la más reciente. Sin esto,
+  // una respuesta lenta y anterior podía llegar después de editar y borrar el cambio en pantalla.
+  const loadSeq = useRef(0);
   const load = useCallback(() => {
     if (!id) return;
+    const mine = ++loadSeq.current;
     api
       .get<Presentation>(`/api/presentations/${id}`)
       .then((p) => {
+        if (mine !== loadSeq.current) return;
         setPresentation(p);
         setDoc(p.document);
         revRef.current = p.revision;
@@ -50,7 +55,7 @@ export function useDocumentEditor(id: string | undefined, onError: (msg: string)
         syncHistory();
         setSaveState("guardado");
       })
-      .catch((e: Error) => setLoadError(e.message));
+      .catch((e: Error) => { if (mine === loadSeq.current) setLoadError(e.message); });
   }, [id]);
 
   useEffect(load, [load]);
@@ -166,6 +171,7 @@ export function useDocumentEditor(id: string | undefined, onError: (msg: string)
     setPresentation,
     doc,
     docRef,
+    revRef,
     revision,
     saveState,
     loadError,

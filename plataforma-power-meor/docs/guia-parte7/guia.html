@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Guía Parte 7 · Entra ID</title>
+<style>
+  @font-face { font-family: "Lato"; src: url("../../brand/fonts/Lato-Regular.ttf"); font-weight: 400; }
+  @font-face { font-family: "Lato"; src: url("../../brand/fonts/Lato-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: "Lato"; src: url("../../brand/fonts/Lato-Black.ttf"); font-weight: 900; }
+  @font-face { font-family: "Myriad"; src: url("../../brand/fonts/MyriadPro-Regular.otf"); }
+  :root {
+    --navy: #142D4E; --navy-900: #0C1C33; --navy-700: #1F3D63; --yellow: #FFC400;
+    --gray: #AEB7C2; --line: #E0E1E2; --line-2: #C9D0D8; --text: #1B2533; --muted: #5B6676;
+    --ok: #3F7A2A; --warn: #8A6400; --err: #B3261E; --soft: #F3F5F8;
+  }
+  @page { size: letter; margin: 14mm 17mm 14mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--text); font: 400 9.5pt/1.45 "Lato", Arial, sans-serif; }
+  h1, h2, h3 { font-family: "Halyard Display", "Myriad", "Helvetica Neue", Arial, sans-serif; color: var(--navy); margin: 0; }
+  p { margin: 0 0 8px; }
+  strong { color: var(--navy-900); }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: var(--soft); border: 1px solid var(--line); padding: 0 4px; border-radius: 2px; color: var(--navy-900); overflow-wrap: anywhere; }
+
+  /* Portada */
+  .cover { height: 279.4mm; width: 215.9mm; background: var(--navy); color: #fff; position: relative; padding: 28mm 22mm; page-break-after: always; overflow: hidden; }
+  .cover img { height: 15mm; }
+  .cover > *:not(.pin) { position: relative; z-index: 1; }
+  .cover .meta { position: absolute; }
+  .cover .eyebrow { margin-top: 62mm; color: var(--yellow); font: 700 9pt/1 "Lato"; letter-spacing: .18em; text-transform: uppercase; }
+  .cover h1 { color: #fff; font-size: 34pt; line-height: 1.08; margin-top: 8mm; max-width: 150mm; }
+  .cover .rule { width: 18mm; height: 3px; background: var(--yellow); margin: 10mm 0 7mm; }
+  .cover .lead { font-size: 12pt; color: #D5DCE5; max-width: 140mm; line-height: 1.5; }
+  .cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 24mm; display: flex; gap: 14mm; border-top: 1px solid var(--navy-700); padding-top: 6mm; font-size: 9pt; color: var(--gray); }
+  .cover .meta strong { display: block; color: #fff; font-size: 10pt; }
+  .cover .pin { position: absolute; right: -38mm; top: 150mm; z-index: 0; width: 120mm; height: 120mm; border: 22mm solid var(--navy-700); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); opacity: .55; }
+
+  /* Secciones */
+  section { margin-bottom: 7mm; }
+  .chapter + * { break-before: avoid; }
+  .chapter { display: flex; align-items: baseline; gap: 5mm; margin: 0 0 4mm; padding-bottom: 3mm; border-bottom: 1px solid var(--line-2); break-after: avoid; }
+  .chapter .num { font: 900 22pt/1 "Lato"; color: var(--yellow); min-width: 13mm; }
+  .chapter h2 { font-size: 16pt; line-height: 1.15; }
+  .chapter small { display: block; color: var(--muted); font: 400 9pt/1.4 "Lato"; margin-top: 1mm; }
+  h3 { font-size: 11pt; margin: 5mm 0 2mm; break-after: avoid; }
+  .page-break { break-before: page; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: 0 0 2.2mm 10mm; break-inside: avoid; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 6.5mm; height: 6.5mm; background: var(--navy); color: #fff; font: 700 8.5pt/6.5mm "Lato"; text-align: center; border-radius: 2px; }
+  .path { display: inline-block; font: 700 8.5pt/1.4 "Lato"; color: var(--navy); background: var(--soft); border: 1px solid var(--line-2); border-radius: 2px; padding: 0 5px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; break-inside: avoid; }
+  th { text-align: left; background: var(--navy); color: #fff; font: 700 8.5pt/1.3 "Lato"; padding: 1.8mm 2.5mm; }
+  td { padding: 1.6mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFC; }
+
+  .note code { overflow-wrap: normal; white-space: nowrap; }
+  .note { border: 1px solid var(--line-2); border-left: 3px solid var(--navy); padding: 2.5mm 4mm; margin: 2.5mm 0 3mm; background: #fff; break-inside: avoid; }
+  .note.warn { border-left-color: var(--warn); }
+  .note.ok { border-left-color: var(--ok); }
+  .note b.tag { display: block; font: 700 8pt/1 "Lato"; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 1.5mm; color: var(--navy); }
+  .note.warn b.tag { color: var(--warn); }
+  .note.ok b.tag { color: var(--ok); }
+
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 3mm 0 5mm; }
+  .who div { border: 1px solid var(--line-2); padding: 3.5mm; }
+  .who div strong { display: block; font-size: 10pt; margin-bottom: 1mm; }
+  .who div span { font-size: 9pt; color: var(--muted); }
+  .who div::before { content: ""; display: block; width: 8mm; height: 3px; background: var(--yellow); margin-bottom: 2.5mm; }
+
+  pre { font: 9pt/1.5 Consolas, "Courier New", monospace; background: var(--navy-900); color: #E8EDF3; padding: 4mm; margin: 2mm 0 4mm; white-space: pre-wrap; break-inside: avoid; border-radius: 2px; }
+  pre .c { color: var(--gray); }
+  pre .y { color: var(--yellow); }
+
+  ul.check { list-style: none; padding: 0; margin: 0; columns: 1; }
+  ul.check li { padding: 1.6mm 0 1.6mm 8mm; position: relative; border-bottom: 1px solid var(--line); break-inside: avoid; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 2.2mm; width: 3.6mm; height: 3.6mm; border: 1.2px solid var(--navy); border-radius: 1px; }
+
+  .toc { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; margin-top: 2mm; }
+  .toc div { display: flex; gap: 3mm; padding: 1.8mm 0; border-bottom: 1px solid var(--line); font-size: 9.5pt; }
+  .toc b { color: var(--yellow); font-weight: 900; min-width: 7mm; -webkit-text-stroke: .2px var(--warn); }
+  .fill { display: inline-block; min-width: 70mm; border-bottom: 1px solid var(--line-2); height: 5mm; vertical-align: bottom; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="pin"></div>
+  <img src="../../brand/logos/logo-meor-white.png" alt="MEOR">
+  <div class="eyebrow">Power Meor · Guía de configuración</div>
+  <h1>Parte 7. Inicio de sesión con Microsoft Entra ID, roles y bitácora</h1>
+  <div class="rule"></div>
+  <p class="lead">Pasos para registrar Power Meor en el inquilino de Operadora Meor, asignar los cuatro roles de la plataforma y activar el inicio de sesión con las cuentas corporativas.</p>
+  <div class="meta">
+    <div><strong>10 pasos</strong>en el centro de administración de Entra</div>
+    <div><strong>30–45 min</strong>tiempo estimado</div>
+    <div><strong>Versión 1.0</strong>diciembre 2026</div>
+  </div>
+</div>
+
+<section>
+  <div class="chapter"><span class="num">00</span><div><h2>Qué logra esta parte</h2><small>Resumen y responsables</small></div></div>
+  <p>Hoy Power Meor funciona con un inicio de sesión de prueba. En la Parte 7 las personas entran con su cuenta de Microsoft de MEOR, y su rol en la plataforma (Administrador, Marca, Editor o Lector) se administra desde Microsoft Entra ID, no desde la aplicación. Además, la bitácora registra quién creó, editó, exportó, aprobó o eliminó cada presentación.</p>
+  <div class="who">
+    <div><strong>Administrador de TI</strong><span>Registra la aplicación en Entra ID (pasos 1 a 7) y entrega tres identificadores.</span></div>
+    <div><strong>Responsable de Power Meor</strong><span>Decide quién recibe cada rol y valida el inicio de sesión (pasos 7 y 10).</span></div>
+    <div><strong>Plataforma</strong><span>Se configura con los identificadores (paso 9). El código de la Parte 7 ya incluye MSAL y la bitácora.</span></div>
+  </div>
+  <h3>Contenido</h3>
+  <div class="toc">
+    <div><b>01</b>Requisitos previos</div>
+    <div><b>06</b>Permisos y consentimiento</div>
+    <div><b>02</b>Registrar la aplicación</div>
+    <div><b>07</b>Asignar personas a roles</div>
+    <div><b>03</b>Autenticación de la página</div>
+    <div><b>08</b>Entregar los identificadores</div>
+    <div><b>04</b>Exponer la API y versión del token</div>
+    <div><b>09</b>Configurar Power Meor</div>
+    <div><b>05</b>Crear los cuatro roles</div>
+    <div><b>10</b>Verificar y bitácora</div>
+  </div>
+</section>
+
+<section>
+  <div class="chapter"><span class="num">01</span><div><h2>Requisitos previos</h2><small>Antes de entrar al centro de administración</small></div></div>
+  <table>
+    <tr><th style="width:32%">Requisito</th><th>Detalle</th></tr>
+    <tr><td><strong>Permiso en Entra ID</strong></td><td>Rol de <strong>Administrador de aplicaciones en la nube</strong> o <strong>Administrador de aplicaciones</strong>. Con «Desarrollador de aplicaciones» se puede registrar, pero no conceder el consentimiento del paso 6.</td></tr>
+    <tr><td><strong>Dirección de Power Meor</strong></td><td>En esta PC: <code>http://localhost:5173</code>. Para usarla desde la red interna se necesita una dirección con HTTPS, por ejemplo <code>https://powermeor.meor.local</code>. Entra ID solo acepta <code>http</code> para <code>localhost</code>.</td></tr>
+    <tr><td><strong>Licencia para grupos</strong></td><td>Asignar <strong>grupos</strong> a la aplicación requiere Microsoft Entra ID P1 o P2 (incluido en Microsoft 365 E3/E5 y Business Premium). Sin esa licencia se asignan <strong>personas una por una</strong>.</td></tr>
+    <tr><td><strong>Lista de personas por rol</strong></td><td>Quién será Administrador, Marca, Editor y Lector. Ver la tabla del paso 7.</td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <div class="chapter"><span class="num">02</span><div><h2>Registrar la aplicación</h2><small>Crea la identidad de Power Meor en el inquilino</small></div></div>
+  <ol class="steps">
+    <li>Entre a <code>https://entra.microsoft.com</code> con la cuenta de administrador.</li>
+    <li>Vaya a <span class="path">Identidad › Aplicaciones › Registros de aplicaciones</span> y elija <strong>Nuevo registro</strong>.</li>
+    <li>Llene el formulario:
+      <table>
+        <tr><th style="width:38%">Campo</th><th>Valor</th></tr>
+        <tr><td>Nombre</td><td><strong>Power Meor</strong></td></tr>
+        <tr><td>Tipos de cuenta compatibles</td><td><strong>Solo las cuentas de este directorio organizativo</strong> (inquilino único, Operadora Meor)</td></tr>
+        <tr><td>URI de redirección · plataforma</td><td><strong>Aplicación de página única (SPA)</strong></td></tr>
+        <tr><td>URI de redirección · dirección</td><td><code>http://localhost:5173</code></td></tr>
+      </table>
+    </li>
+    <li>Elija <strong>Registrar</strong>. En la página <span class="path">Información general</span> copie dos valores:
+      <table>
+        <tr><th style="width:38%">Valor en Entra</th><th>Para qué sirve</th></tr>
+        <tr><td>Id. de aplicación (cliente)</td><td>Identifica a Power Meor. Lo llamaremos <strong>Id. de cliente</strong>.</td></tr>
+        <tr><td>Id. de directorio (inquilino)</td><td>Identifica a Operadora Meor. Lo llamaremos <strong>Id. de inquilino</strong>.</td></tr>
+      </table>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <div class="chapter"><span class="num">03</span><div><h2>Autenticación de la página</h2><small>Direcciones permitidas y cierre de sesión</small></div></div>
+  <ol class="steps">
+    <li>Abra <span class="path">Power Meor › Autenticación</span>.</li>
+    <li>En la plataforma <strong>Aplicación de página única</strong> confirme <code>http://localhost:5173</code>. Si ya tiene la dirección interna con HTTPS, agréguela también (por ejemplo <code>https://powermeor.meor.local</code>).</li>
+    <li>En <strong>URL de cierre de sesión del canal frontal</strong> escriba <code>http://localhost:5173/login</code> (o la dirección interna seguida de <code>/login</code>).</li>
+    <li>En <strong>Concesión implícita y flujos híbridos</strong> deje <strong>sin marcar</strong> «Tokens de acceso» y «Tokens de id.».</li>
+    <li>En <strong>Permitir flujos de clientes públicos</strong> deje <strong>No</strong>. Guarde.</li>
+  </ol>
+  <div class="note"><b class="tag">Importante</b>Power Meor es una aplicación de página única. <strong>No se crea ningún secreto ni certificado</strong>: el inicio de sesión usa el flujo de código de autorización con PKCE. Si alguien propone crear un «secreto de cliente», no es necesario.</div>
+</section>
+
+<section>
+  <div class="chapter"><span class="num">04</span><div><h2>Exponer la API y versión del token</h2><small>Permite que la API de Power Meor valide a quien entra</small></div></div>
+  <h3>Exponer la API</h3>
+  <ol class="steps">
+    <li>Abra <span class="path">Power Meor › Exponer una API</span>.</li>
+    <li>Junto a <strong>URI de id. de aplicación</strong> elija <strong>Agregar</strong>, acepte el valor propuesto <code>api://&lt;Id. de cliente&gt;</code> y guarde. Este valor es el <strong>URI de la API</strong>.</li>
+    <li>Elija <strong>Agregar un ámbito</strong> y llene:
+      <table>
+        <tr><th style="width:38%">Campo</th><th>Valor</th></tr>
+        <tr><td>Nombre del ámbito</td><td><code>Studio.Access</code></td></tr>
+        <tr><td>¿Quién puede dar el consentimiento?</td><td><strong>Solo administradores</strong></td></tr>
+        <tr><td>Nombre para mostrar (administrador)</td><td>Acceder a Power Meor</td></tr>
+        <tr><td>Descripción (administrador)</td><td>Permite a la página de Power Meor llamar a su API en nombre de la persona que inició sesión.</td></tr>
+        <tr><td>Estado</td><td>Habilitado</td></tr>
+      </table>
+    </li>
+  </ol>
+  <h3>Versión del token (obligatorio)</h3>
+  <p>La API de Power Meor solo acepta tokens versión 2. Abra <span class="path">Power Meor › Manifiesto</span> y cambie el valor según el formato que muestre el portal:</p>
+<pre><span class="c">// Manifiesto de Microsoft Graph (vista actual)</span>
+"api": { <span class="y">"requestedAccessTokenVersion": 2</span>, ... }
+
+<span class="c">// Manifiesto heredado de Azure AD (vista anterior)</span>
+<span class="y">"accessTokenAcceptedVersion": 2</span>,</pre>
+  <p>Guarde. Si este valor queda en <code>null</code> o <code>1</code>, el inicio de sesión funciona en Microsoft, pero Power Meor responde «Sesión inválida o vencida».</p>
+</section>
+
+<section class="page-break">
+  <div class="chapter"><span class="num">05</span><div><h2>Crear los cuatro roles</h2><small>Roles de aplicación que Power Meor reconoce</small></div></div>
+  <ol class="steps">
+    <li>Abra <span class="path">Power Meor › Roles de aplicación</span> y elija <strong>Crear rol de aplicación</strong>.</li>
+    <li>Cree los cuatro roles. En todos: <strong>Tipos de miembros permitidos: Usuarios o grupos</strong> y la casilla <strong>«¿Desea habilitar este rol de aplicación?»</strong> marcada.</li>
+  </ol>
+  <table>
+    <tr><th style="width:18%">Nombre para mostrar</th><th style="width:20%">Valor (exacto)</th><th>Descripción sugerida</th></tr>
+    <tr><td><strong>Administrador</strong></td><td><code>Studio.Admin</code></td><td>Administra Power Meor: todas las presentaciones, eliminación y bitácora completa.</td></tr>
+    <tr><td><strong>Marca</strong></td><td><code>Studio.Brand</code></td><td>Cuida la identidad: edita cualquier presentación, elementos bloqueados y aprueba fotografías.</td></tr>
+    <tr><td><strong>Editor</strong></td><td><code>Studio.Editor</code></td><td>Crea y edita sus presentaciones, sube fotografías y exporta.</td></tr>
+    <tr><td><strong>Lector</strong></td><td><code>Studio.Reader</code></td><td>Consulta presentaciones y descarga exportaciones.</td></tr>
+  </table>
+  <div class="note warn"><b class="tag">Atención</b>El <strong>valor</strong> debe escribirse exactamente como aparece, con mayúsculas y el punto. Power Meor ignora cualquier otro valor y la persona entraría sin permisos.</div>
+</section>
+
+<section>
+  <div class="chapter"><span class="num">06</span><div><h2>Permisos y consentimiento</h2><small>Autoriza a la página a usar la API en nombre de cada persona</small></div></div>
+  <ol class="steps">
+    <li>Abra <span class="path">Power Meor › Permisos de API</span>. Ya aparece <strong>Microsoft Graph · User.Read</strong>; déjelo.</li>
+    <li>Elija <strong>Agregar un permiso › Mis API › Power Meor › Permisos delegados</strong>, marque <code>Studio.Access</code> y elija <strong>Agregar permisos</strong>.</li>
+    <li>Elija <strong>Conceder consentimiento de administrador para Operadora Meor</strong> y confirme. Ambos permisos deben mostrar el estado <strong>Concedido</strong> en verde.</li>
+  </ol>
+</section>
+
+<section class="page-break">
+  <div class="chapter"><span class="num">07</span><div><h2>Asignar personas a roles</h2><small>Solo quien tenga un rol podrá entrar</small></div></div>
+  <ol class="steps">
+    <li>Vaya a <span class="path">Identidad › Aplicaciones › Aplicaciones empresariales</span> y abra <strong>Power Meor</strong>.</li>
+    <li>En <span class="path">Propiedades</span> cambie <strong>¿Se requiere asignación?</strong> a <strong>Sí</strong> y guarde. Así nadie sin rol puede entrar.</li>
+    <li>En <span class="path">Usuarios y grupos</span> elija <strong>Agregar usuario o grupo</strong>, seleccione las personas o el grupo, elija el rol y <strong>Asignar</strong>. Repita para cada rol.</li>
+  </ol>
+  <div class="note"><b class="tag">Recomendación</b>Con licencia P1 o P2, cree cuatro grupos de seguridad (<code>PowerMeor-Administradores</code>, <code>PowerMeor-Marca</code>, <code>PowerMeor-Editores</code>, <code>PowerMeor-Lectores</code>) y asigne cada grupo a su rol. Las altas y bajas se hacen después solo en el grupo. Los grupos anidados no heredan la asignación: los miembros deben estar directamente en el grupo.</div>
+  <h3>Qué puede hacer cada rol</h3>
+  <table>
+    <tr><th style="width:34%">Acción</th><th>Lector</th><th>Editor</th><th>Marca</th><th>Admin.</th></tr>
+    <tr><td>Ver presentaciones y plantillas</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Exportar PPTX y PDF</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Crear, duplicar y editar las propias</td><td>—</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Subir fotografías y usar el Asistente MEOR</td><td>—</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Editar cualquier presentación y elementos bloqueados</td><td>—</td><td>—</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Aprobar fotografías</td><td>—</td><td>—</td><td>Sí</td><td>Sí</td></tr>
+    <tr><td>Eliminar cualquier presentación y ver la bitácora completa</td><td>—</td><td>—</td><td>—</td><td>Sí</td></tr>
+  </table>
+  <p>Si una persona tiene varios roles, Power Meor aplica el mayor.</p>
+  <h3>Asignación inicial</h3>
+  <table>
+    <tr><th style="width:20%">Rol</th><th>Personas o grupo</th></tr>
+    <tr><td>Administrador</td><td><span class="fill"></span></td></tr>
+    <tr><td>Marca</td><td><span class="fill"></span></td></tr>
+    <tr><td>Editor</td><td><span class="fill"></span></td></tr>
+    <tr><td>Lector</td><td><span class="fill"></span></td></tr>
+  </table>
+</section>
+
+<section class="page-break">
+  <div class="chapter"><span class="num">08</span><div><h2>Entregar los identificadores</h2><small>Lo único que Power Meor necesita de Entra ID</small></div></div>
+  <table>
+    <tr><th style="width:34%">Dato</th><th style="width:28%">Dónde se obtiene</th><th>Valor</th></tr>
+    <tr><td><strong>Id. de inquilino</strong></td><td>Paso 2 · Información general</td><td><span class="fill" style="min-width:60mm"></span></td></tr>
+    <tr><td><strong>Id. de cliente</strong></td><td>Paso 2 · Información general</td><td><span class="fill" style="min-width:60mm"></span></td></tr>
+    <tr><td><strong>URI de la API</strong></td><td>Paso 4 · Exponer una API</td><td><code>api://</code><span class="fill" style="min-width:48mm"></span></td></tr>
+  </table>
+  <div class="note ok"><b class="tag">Seguridad</b>Estos tres valores no son secretos: identifican la aplicación, pero no dan acceso por sí solos. Aun así, compártalos solo con el equipo de Power Meor.</div>
+</section>
+
+<section>
+  <div class="chapter"><span class="num">09</span><div><h2>Configurar Power Meor</h2><small>En la PC o servidor donde corre la plataforma</small></div></div>
+  <ol class="steps">
+    <li>Abra <code>C:\MEOR\presentation-studio\.env</code> (si no existe, copie <code>.env.example</code> con ese nombre).</li>
+    <li>Cambie o agregue estas líneas con los valores del paso 8:
+<pre><span class="y">AUTH_MODE=entra</span>
+ENTRA_TENANT_ID=<span class="c">&lt;Id. de inquilino&gt;</span>
+ENTRA_CLIENT_ID=<span class="c">&lt;Id. de cliente&gt;</span>
+ENTRA_API_AUDIENCE=api://<span class="c">&lt;Id. de cliente&gt;</span>
+SECRET_KEY=<span class="c">&lt;cadena aleatoria de 48 caracteres o más&gt;</span></pre>
+    </li>
+    <li>Genere la clave en PowerShell:
+<pre>[Convert]::ToBase64String((1..48 | ForEach-Object { Get-Random -Maximum 256 }) -as [byte[]])</pre>
+    </li>
+    <li>Reinicie los servicios en PowerShell, dentro de <code>C:\MEOR\presentation-studio</code>:
+<pre>docker compose up -d --build api worker frontend</pre>
+    </li>
+  </ol>
+  <div class="note warn"><b class="tag">Atención</b>Con <code>AUTH_MODE=entra</code> el inicio de sesión de prueba deja de existir. Las presentaciones creadas con cuentas de prueba se conservan; un Administrador puede reasignarlas a su nuevo dueño desde la bitácora.</div>
+</section>
+
+<section class="page-break">
+  <div class="chapter"><span class="num">10</span><div><h2>Verificar y bitácora</h2><small>Pruebas de aceptación con personas reales</small></div></div>
+  <h3>Prueba de inicio de sesión</h3>
+  <ol class="steps">
+    <li>Abra Power Meor desde el acceso directo del Escritorio. Debe aparecer el botón <strong>Iniciar sesión con Microsoft</strong>.</li>
+    <li>Entre con una cuenta de cada rol. En el menú inferior izquierdo debe verse el nombre y el rol correctos.</li>
+    <li>Con la cuenta <strong>Lector</strong>, confirme que no aparece el botón «Crear». Con la cuenta <strong>Editor</strong>, intente mover un logotipo bloqueado: no debe permitirlo.</li>
+    <li>Entre con una cuenta <strong>sin rol</strong>. Microsoft debe mostrar el error <code>AADSTS50105</code>; es lo esperado.</li>
+  </ol>
+  <h3>Bitácora</h3>
+  <p>Desde la Parte 7, el Administrador ve en <span class="path">Administración › Bitácora</span> cada acción con fecha, persona y presentación, y puede filtrar y descargar el registro en CSV:</p>
+  <table>
+    <tr><th style="width:30%">Tipo</th><th>Acciones registradas</th></tr>
+    <tr><td>Sesión</td><td>Inicio de sesión y cierre, con rol vigente</td></tr>
+    <tr><td>Presentaciones</td><td>Crear, duplicar, renombrar, mover de carpeta, eliminar, restaurar versión</td></tr>
+    <tr><td>Contenido</td><td>Guardados (agrupados por sesión de trabajo) y cambios a elementos bloqueados</td></tr>
+    <tr><td>Exportaciones</td><td>PPTX y PDF generados y descargados</td></tr>
+    <tr><td>Marca</td><td>Fotografías subidas y aprobadas; uso del Asistente MEOR</td></tr>
+  </table>
+
+  <h3>Problemas frecuentes</h3>
+  <table>
+    <tr><th style="width:30%">Mensaje</th><th style="width:32%">Causa</th><th>Solución</th></tr>
+    <tr><td><code>AADSTS50011</code></td><td>La dirección de Power Meor no está registrada.</td><td>Agregue la dirección exacta en el paso 3, con el mismo puerto y sin diagonal final.</td></tr>
+    <tr><td><code>AADSTS50105</code></td><td>La persona no tiene rol asignado.</td><td>Asígnela en el paso 7 o agréguela al grupo.</td></tr>
+    <tr><td><code>AADSTS65001</code></td><td>Falta el consentimiento de administrador.</td><td>Repita el paso 6.3.</td></tr>
+    <tr><td>«Sesión inválida o vencida»</td><td>Token versión 1 o URI de la API distinto.</td><td>Revise el manifiesto (paso 4) y que <code>ENTRA_API_AUDIENCE</code> sea idéntico al URI.</td></tr>
+    <tr><td>Entra, pero sin permisos</td><td>Rol con valor mal escrito o asignado después de iniciar sesión.</td><td>Revise el valor (paso 5), cierre sesión y vuelva a entrar.</td></tr>
+  </table>
+
+  <h3 class="page-break">Lista de verificación final</h3>
+  <ul class="check">
+    <li>Aplicación «Power Meor» registrada como inquilino único, plataforma SPA.</li>
+    <li>Direcciones de redirección y de cierre de sesión configuradas; flujo implícito desactivado.</li>
+    <li>URI <code>api://&lt;Id. de cliente&gt;</code> y ámbito <code>Studio.Access</code> creados.</li>
+    <li>Manifiesto con token versión 2.</li>
+    <li>Cuatro roles creados con los valores exactos.</li>
+    <li>Consentimiento de administrador concedido.</li>
+    <li>«¿Se requiere asignación?» en Sí y personas o grupos asignados.</li>
+    <li>Identificadores entregados y <code>.env</code> actualizado; servicios reiniciados.</li>
+    <li>Prueba con una cuenta de cada rol y con una sin rol.</li>
+  </ul>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Codigo de la plataforma local de Recibos de servicios: se distribuye en zip, no se publica en el sitio
+plataforma-recibos
+# Codigo de la plataforma local de Viáticos: tambien se distribuye en zip
+plataforma-viaticos
+# Codigo de Power Meor (API, interfaz y modo local): se distribuye en zip
+plataforma-power-meor
+# Documentación y herramientas de empaquetado: no se publican
+README.md
+.gitattributes
+.gitignore
+empaquetar_plataformas.py
+dist-descargas
+# Compilación automática de la app de escritorio (GitHub Actions): no se publica
+.github

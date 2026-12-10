@@ -307,6 +307,8 @@ class Slide(_Model):
     elements: list[Element] = Field(default_factory=list)
     notes: str = ""
     hidden: bool = False
+    area: str | None = Field(None, max_length=40, description="Área responsable de la lámina (reportes colaborativos).")
+    status: Literal["pendiente", "en-proceso", "lista", "aprobada"] | None = Field(None, description="Avance del área sobre la lámina. «aprobada» solo la asigna quien revisa el reporte.")
 
     @field_validator("id")
     @classmethod
@@ -319,7 +321,7 @@ class Slide(_Model):
 class DocumentMeta(_Model):
     title: str = Field(min_length=1, max_length=200)
     subtitle: str | None = None
-    family: Literal["comercial", "ficha", "libre"] = "libre"
+    family: Literal["comercial", "ficha", "reporte", "onepager", "libre"] = "libre"
     language: Literal["es", "en"] = "es"
 
 

@@ -22,14 +22,14 @@ class DevLoginIn(BaseModel):
 
 
 class AuthConfigOut(BaseModel):
-    mode: Literal["dev", "entra"]
+    mode: Literal["dev", "entra", "local"]
     tenantId: str | None = None
     audience: str | None = None
 
 
 class PresentationCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
-    family: Literal["comercial", "ficha", "libre"] = "comercial"
+    family: Literal["comercial", "ficha", "reporte", "onepager", "libre"] = "comercial"
     language: Literal["es", "en"] = "es"
     folder: str | None = Field(None, max_length=200)
     templateId: str | None = Field(None, max_length=80, description="Plantilla de la biblioteca; por omisión, solo portada.")
@@ -57,6 +57,9 @@ class PresentationSummary(BaseModel):
     created_at: datetime
     cover: dict | None = Field(None, description="Primera lámina, para la miniatura.")
     can_edit: bool
+    progress: dict | None = Field(None, description="Avance por área en reportes colaborativos: {total, listas, aprobadas, areas: {id: [listas, total]}}. «listas» incluye las aprobadas.")
+    period: str | None = Field(None, description="Periodo del reporte (AAAA-MM).")
+    edit_areas: list[str] = Field(default_factory=list, description="Áreas que la persona puede editar sin ser propietaria (reporte colaborativo).")
 
 
 class PresentationOut(PresentationSummary):

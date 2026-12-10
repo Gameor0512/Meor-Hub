@@ -1,0 +1,12 @@
+{
+  "name": "power-meor-escritorio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "App de escritorio de Power Meor (Tauri). Se compila con escritorio/compilar_app.py.",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

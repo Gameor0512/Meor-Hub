@@ -1,5 +1,6 @@
 import { fontStack, useBrand } from "../brand/BrandContext";
 import "../styles/library.css";
+import { CULTURA, PageBanner } from "../ui/cultura";
 
 const SAMPLE: Record<string, string> = {
   "numeral-xl": "3",
@@ -24,13 +25,22 @@ export function BrandPage() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <span className="eyebrow eyebrow-rule">Biblioteca</span>
-          <h1>Tema de láminas</h1>
-          <p className="lead">{theme.name}. Colores del Brand Book y escala tipográfica medida en The Right Ground (1920 × 1080).</p>
+      <PageBanner section="marca" eyebrow="Biblioteca" title="Marca y colores"
+        lead={`${theme.name}. Colores del Brand Book, paleta Meor Cultura y escala tipográfica medida en The Right Ground.`} />
+
+      <section className="brand-section">
+        <h2>Paleta Meor Cultura</h2>
+        <p className="muted-note" style={{ marginTop: -12, marginBottom: 20 }}>Brand Book, página 35. Da color a la interfaz de Power Meor; las láminas conservan la identidad corporativa navy y amarillo.</p>
+        <div className="cultura-row">
+          {([["Azul brillante", CULTURA.azul], ["Morado profundo", CULTURA.morado], ["Aqua", CULTURA.aqua], ["Rojo intenso", CULTURA.rojo], ["Verde", CULTURA.verde],
+             ["Salmón", CULTURA.salmon], ["Ámbar", CULTURA.ambar], ["Azul profundo", CULTURA.azulProfundo], ["Rosa", CULTURA.rosa], ["Verde bosque", CULTURA.bosque]] as const).map(([n, c], i) => (
+            <div key={n} className={`cultura-chip ${i < 5 ? "main" : ""}`} style={{ background: c }}>
+              <span>{n}</span>
+              <code>{c}</code>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
       <section className="brand-section">
         <h2>Colores</h2>

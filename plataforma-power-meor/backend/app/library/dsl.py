@@ -58,7 +58,7 @@ def tok(color: str | None) -> str | None:
 
 
 class SlideBuilder:
-    def __init__(self, lang: str, fmt: dict, layout_id: str, name: str, bg: str = "white"):
+    def __init__(self, lang: str, fmt: dict, layout_id: str, name: str, bg: str = "white", area: str | None = None):
         self.lang = lang
         self.fmt = fmt
         self.W = fmt["width"]
@@ -68,6 +68,7 @@ class SlideBuilder:
         self.bg = bg
         self.elements: list[dict] = []
         self.notes = ""
+        self.area = area
 
     # --- utilidades ---------------------------------------------------------
     def t(self, es: str, en: str) -> str:
@@ -147,7 +148,7 @@ class SlideBuilder:
         return self.photo(x, y, w, h, self.t("Insertar logotipo", "Insert logo"),
                           fit="contain", head=self.t("LOGOTIPO", "LOGO"), name=self.t("Logotipo del cliente", "Client logo"))
 
-    def icon(self, x: float, y: float, size: float, icon_id: str, *, color: str = "navy", name: str | None = None, stroke: float = 2) -> dict:
+    def icon(self, x: float, y: float, size: float, icon_id: str, *, color: str = "yellow", name: str | None = None, stroke: float = 2) -> dict:
         el = self._base("ico", name or icon_id, x, y, size, size)
         el.update({"type": "icon", "iconId": icon_id, "color": tok(color), "strokeWidth": stroke})
         return self._add(el)
@@ -160,16 +161,24 @@ class SlideBuilder:
         return self._add(el)
 
     def table(self, x: float, y: float, columns: list[float], rows: list[list[str]], *, row_h: float, preset: str = "meor-rules",
-              header_rows: int = 1, size: float = 22, color: str = "navy", name: str = "Tabla") -> dict:
+              header_rows: int = 1, size: float = 22, color: str = "navy", name: str = "Tabla", head_fill: str | None = None,
+              fills: dict | None = None, text_colors: dict | None = None) -> dict:
+        """`head_fill`: relleno de las filas de encabezado (texto blanco). `fills` y
+        `text_colors`: {(fila, columna): color} para celdas puntuales."""
+        base_style = {"typeStyle": "body", "fontRole": None, "fontFamily": None, "fontSize": size, "fontWeight": None,
+                      "italic": False, "color": tok(color), "lineHeight": 1.3, "letterSpacing": None, "uppercase": None, "align": "left"}
+
+        def cell(ri: int, ci: int, text: str) -> dict:
+            fill = (fills or {}).get((ri, ci)) or (head_fill if ri < header_rows else None)
+            tcolor = (text_colors or {}).get((ri, ci)) or ("white" if head_fill and ri < header_rows else None)
+            return {"paragraphs": paragraphs(text), "colSpan": 1, "rowSpan": 1,
+                    "fill": {"color": tok(fill), "opacity": 1} if fill else None,
+                    "style": {**base_style, "color": tok(tcolor), "fontWeight": 700 if ri < header_rows else None} if tcolor else None}
+
         el = self._base("tbl", name, x, y, sum(columns), row_h * len(rows))
         el.update({
-            "type": "table", "columns": columns, "headerRows": header_rows, "preset": preset,
-            "style": {"typeStyle": "body", "fontRole": None, "fontFamily": None, "fontSize": size, "fontWeight": None,
-                      "italic": False, "color": tok(color), "lineHeight": 1.3, "letterSpacing": None, "uppercase": None, "align": "left"},
-            "rows": [
-                {"height": row_h, "cells": [{"paragraphs": paragraphs(c), "colSpan": 1, "rowSpan": 1, "fill": None, "style": None} for c in r]}
-                for r in rows
-            ],
+            "type": "table", "columns": columns, "headerRows": header_rows, "preset": preset, "style": base_style,
+            "rows": [{"height": row_h, "cells": [cell(ri, ci, c) for ci, c in enumerate(r)]} for ri, r in enumerate(rows)],
         })
         return self._add(el)
 
@@ -211,6 +220,8 @@ class SlideBuilder:
             "elements": self.elements,
             "notes": self.notes,
             "hidden": False,
+            "area": self.area,
+            "status": "pendiente" if self.area else None,
         }
 
 

@@ -5,7 +5,7 @@
   "rules": {
     "style": "Solo contorno, puntas y uniones redondeadas, sin relleno.",
     "colorOnDark": "token:yellow",
-    "colorOnLight": "token:navy"
+    "colorOnLight": "token:yellow"
   },
   "categories": {
     "inmueble": {

@@ -27,6 +27,8 @@ from ..schemas.api import (
 from ..schemas.document import SCHEMA_VERSION, PresentationDocument, parse_document
 from ..services.activity import log
 from ..services.brand import brand_problems
+from ..services.collab import area_violations, user_areas
+from ..services.notify import notify
 from ..services.starter import starter_document
 
 router = APIRouter(prefix="/api/presentations", tags=["presentations"])
@@ -84,8 +86,34 @@ def locked_violations(old: dict, new: dict) -> list[str]:
     return out
 
 
+def _notify_deliveries(db: Session, p: Presentation, old: dict, new: dict, user: User) -> None:
+    """Avisa a quien administra el reporte cuando un área entrega una lámina (pasa a «lista»)."""
+    from ..library.areas import AREA_BY_ID
+
+    before = {s["id"]: s.get("status") for s in old.get("slides", [])}
+    for i, s in enumerate(new.get("slides", [])):
+        if s.get("area") in AREA_BY_ID and s.get("status") == "lista" and before.get(s["id"]) != "lista":
+            name = AREA_BY_ID[s["area"]]["en" if p.language == "en" else "es"]
+            notify(db, [str(p.owner_id)], "entrega", f"{name} entregó la lámina {i + 1:02d} de «{p.title}»",
+                   body=f"Entregada por {user.display_name}. Revísela y apruébela o devuélvala.",
+                   link=f"/p/{p.id}?l={i + 1}&panel=reporte", presentation_id=p.id, actor=user)
+
+
 def _latest_version(db: Session, pid: uuid.UUID) -> int | None:
     return db.scalar(select(func.max(PresentationVersion.number)).where(PresentationVersion.presentation_id == pid))
+
+
+def _progress(slides: list[dict]) -> dict | None:
+    owned = [s for s in slides if s.get("area")]
+    if not owned:
+        return None
+    areas: dict[str, list[int]] = {}
+    for s in owned:
+        a = areas.setdefault(s["area"], [0, 0])
+        a[1] += 1
+        a[0] += s.get("status") in ("lista", "aprobada")
+    aprobadas = sum(1 for s in owned if s.get("status") == "aprobada")
+    return {"total": len(owned), "listas": sum(v[0] for v in areas.values()), "aprobadas": aprobadas, "areas": areas}
 
 
 def _summary(db: Session, p: Presentation, user: User, include_doc: bool = False):
@@ -96,6 +124,9 @@ def _summary(db: Session, p: Presentation, user: User, include_doc: bool = False
         latest_version=_latest_version(db, p.id), updated_at=p.updated_at, created_at=p.created_at,
         cover={"format": p.document.get("format"), "fontSetId": p.document.get("fontSetId"), "slide": slides[0]} if slides else None,
         can_edit=can_edit(user, p),
+        progress=_progress(slides),
+        period=p.period,
+        edit_areas=user_areas(p.collab, user.id) if has_role(user, Role.editor) else [],
     )
     if include_doc:
         return PresentationOut(**data, document=p.document)
@@ -193,15 +224,26 @@ def patch(pid: uuid.UUID, body: PresentationPatch, db: DB, user: CurrentUser) ->
 def save_document(pid: uuid.UUID, body: DocumentSave, db: DB, user: CurrentUser) -> SaveResult:
     """Guardado de la copia de trabajo (autoguardado). Rechaza con 409 si otra
     sesión guardó después de la revisión que se editó."""
-    p = _get_editable(db, pid, user)
+    p = _get(db, pid)
+    full = can_edit(user, p)
+    areas = user_areas(p.collab, user.id) if has_role(user, Role.editor) else []
+    if not full and not areas:
+        raise HTTPException(403, "No tiene permiso para editar esta presentación.")
     if body.revision != p.revision:
         raise HTTPException(409, {"message": "La presentación cambió en otra sesión.", "revision": p.revision})
     doc, warnings = _validate(body.document)
+    if not full:
+        old = parse_document(p.document).model_dump(mode="json")  # misma normalización en ambos lados
+        problems = area_violations(old, doc.model_dump(mode="json"), areas, may_approve=False)
+        if problems:
+            raise HTTPException(403, {"message": problems[0], "problems": problems})
     if not has_role(user, Role.brand):
         violations = locked_violations(p.document, doc.model_dump(mode="json"))
         if violations:
             raise HTTPException(403, {"message": "Hay elementos corporativos bloqueados que solo Marca puede modificar.", "elements": violations})
-    p.document = doc.model_dump(mode="json")
+    new_doc = doc.model_dump(mode="json")
+    _notify_deliveries(db, p, p.document, new_doc, user)
+    p.document = new_doc
     p.schema_version = doc.schemaVersion
     p.title = doc.meta.title
     p.revision += 1

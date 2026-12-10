@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { api, ApiError, type RoleId, type User } from "../api/client";
 
 interface AuthConfig {
-  mode: "dev" | "entra";
+  /** local: Power Meor en una sola PC (MEOR Hub); la persona es la cuenta de Windows. */
+  mode: "dev" | "entra" | "local";
   tenantId: string | null;
   audience: string | null;
 }

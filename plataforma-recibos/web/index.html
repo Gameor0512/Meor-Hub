@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recibos de servicios · MEOR Hub</title>
+<meta name="theme-color" content="#f4f4f5">
+<script>(function(){var d=document.documentElement;function a(){var p;try{p=localStorage.getItem('meor-tema')}catch(e){}if(p!=='claro'&&p!=='oscuro')p='auto';var h=new Date().getHours();var t=p==='auto'?((h>=19||h<6)?'oscuro':'claro'):p;d.dataset.tema=t;d.dataset.pref=p;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#12152a':'#f4f4f5'}window.meorTema=a;a();setInterval(a,60000)})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322263e'/%3E%3Cpath fill='%23ffcc03' d='M32 10c-9.4 0-17 7.4-17 16.6 0 4.7 2 8.9 5.1 11.9L32 50l11.9-11.5c3.2-3 5.1-7.2 5.1-11.9C49 17.4 41.4 10 32 10zm0 26.8c-5.6 0-10.2-4.6-10.2-10.2S26.4 16.4 32 16.4s10.2 4.6 10.2 10.2S37.6 36.8 32 36.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#22263e;--amarillo:#ffcc03;--fondo:#f4f4f5;--texto:#22263e;--texto-2:#4a4e62;--texto-3:#5b5f73;--linea:#dcdde0;--suave:#e0e1e2;--radio:32px;--f-titulo:"Halyard Display","Outfit",system-ui,sans-serif;--f-texto:"Myriad Pro","Lato",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--superficie:#fff;--barra:rgba(244,244,245,.82);--azul-tarjeta:#22263e;--ok:#3f7a2a;--ok-f:#e3f0dc;--av:#8a6400;--av-f:#fff4cc;--err:#b3261e;--err-f:#fbe3e1;color-scheme:light}
+html[data-tema=oscuro]{--fondo:#12152a;--texto:#f1f2f7;--texto-2:#b7bbcf;--texto-3:#9298b0;--linea:#2c3152;--suave:#2a2f52;--superficie:#1b1f3b;--barra:rgba(18,21,42,.82);--azul-tarjeta:#272c4e;--ok:#8fc46f;--ok-f:#1f3320;--av:#ffd65a;--av-f:#3a3214;--err:#ff8a80;--err-f:#3d1d22;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+
+/* Encabezado (igual que MEOR Hub) */
+.top{position:sticky;top:0;z-index:20;background:var(--barra);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--linea)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:88px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:12px}
+.brand img{height:30px;width:auto}
+.brand .sep{width:1px;height:22px;background:#c9cace}
+.brand .hub{font:500 18px var(--f-titulo);letter-spacing:.02em}
+.brand .app{font:500 15px var(--f-titulo);color:var(--texto-3)}
+html[data-tema=oscuro] .brand img{filter:brightness(0) invert(1)}
+html[data-tema=oscuro] .brand .sep{background:#3a4066}
+.actions{display:flex;align-items:center;gap:8px}
+.tema{display:flex;gap:2px;padding:3px;border:1px solid var(--linea);border-radius:999px;background:var(--superficie)}
+.tema button{width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:var(--texto-2);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+.tema button:hover{color:var(--texto)}
+.tema button[aria-pressed=true]{background:var(--amarillo);color:#22263e}
+.iconbtn{height:44px;min-width:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:var(--superficie);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:600 14px var(--f-titulo);text-decoration:none;transition:border-color .25s,transform .2s}
+.iconbtn:hover{border-color:var(--azul)}
+html[data-tema=oscuro] .iconbtn:hover{border-color:var(--amarillo)}
+.iconbtn:active{transform:scale(.96)}
+
+/* Portada */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(28px,5vw,72px);align-items:start;padding:32px 0 48px}
+.eyebrow{margin:0 0 16px;display:inline-flex;align-items:center;gap:10px;font:700 12px var(--f-texto);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-3)}
+.eyebrow::before{content:"";width:24px;height:3px;border-radius:2px;background:var(--amarillo)}
+.hero h1{font-size:clamp(40px,5vw,62px);font-weight:600;line-height:1.04;letter-spacing:-.03em}
+.lead{margin:18px 0 0;max-width:30em;font-size:17px;color:var(--texto-2)}
+.portales-mini{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0;list-style:none}
+.portales-mini li{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--linea);background:var(--superficie);font-size:14px}
+.portales-mini li b{font:600 14px var(--f-titulo)}
+.portales-mini li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarillo)}
+.carpeta{margin-top:28px;display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:20px;border:1px solid var(--linea);background:var(--superficie)}
+.carpeta .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ok-f);color:var(--ok)}
+.carpeta.mal .ic{background:var(--err-f);color:var(--err)}
+.carpeta strong{display:block;font:600 16px var(--f-titulo)}
+.carpeta span{display:block;font-size:13px;color:var(--texto-3);overflow-wrap:anywhere}
+.carpeta button{margin-top:8px}
+
+/* Tarjeta de acceso */
+.card{position:relative;border-radius:var(--radio);padding:32px;animation:entra .8s var(--ease) backwards}
+.t-blanco{background:var(--superficie);box-shadow:0 1px 2px rgba(34,38,62,.06),0 12px 32px -20px rgba(34,38,62,.25)}
+html[data-tema=oscuro] .t-blanco{box-shadow:inset 0 0 0 1px var(--linea)}
+.t-azul{background:var(--azul-tarjeta);color:#fff}
+html[data-tema=oscuro] .t-azul{box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.card h2{font-size:28px;font-weight:600}
+.card .sub{margin:6px 0 22px;color:var(--texto-3);font-size:15px}
+.campo{display:grid;gap:6px;margin-bottom:14px}
+.campo label,.grupo-t{font:700 12px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2)}
+.campo input,.campo select{height:50px;width:100%;padding:0 16px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font-size:16px;transition:border-color .25s,box-shadow .25s}
+.campo input::placeholder{color:var(--texto-3)}
+.campo input:focus,.campo select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(255,204,3,.45)}
+html[data-tema=oscuro] .campo input:focus,html[data-tema=oscuro] .campo select:focus{border-color:var(--amarillo);box-shadow:0 0 0 4px rgba(255,204,3,.3)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.portal-cred{border-top:1px solid var(--linea);padding-top:18px;margin-top:4px}
+.portal-cred .cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.portal-cred .cab b{font:600 18px var(--f-titulo)}
+.portal-cred .cab small{color:var(--texto-3);font-size:13px}
+details.mas{border-top:1px solid var(--linea);margin-top:6px}
+details.mas summary{cursor:pointer;list-style:none;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;font:600 16px var(--f-titulo)}
+details.mas summary::-webkit-details-marker{display:none}
+details.mas summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--suave);display:grid;place-items:center;font-size:19px;transition:transform .3s}
+details.mas[open] summary::after{transform:rotate(45deg)}
+details.mas summary small{font:400 13px var(--f-texto);color:var(--texto-3);margin-left:auto}
+.nota-jmas{margin:4px 0 14px;font-size:13px;color:var(--texto-3)}
+.check{display:flex;align-items:center;gap:10px;margin:18px 0 0;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--azul)}
+html[data-tema=oscuro] .check input{accent-color:var(--amarillo)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 10px 0 26px;border:0;border-radius:999px;background:var(--amarillo);color:#22263e;font:600 17px var(--f-titulo);cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,opacity .2s}
+.btn i{width:40px;height:40px;border-radius:50%;background:#22263e;color:var(--amarillo);display:grid;place-items:center}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,204,3,.6)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.6;cursor:default;transform:none;box-shadow:none}
+.btn.ancho{width:100%;margin-top:22px;justify-content:space-between}
+.btn.sec{background:transparent;color:inherit;border:1px solid currentColor;padding:0 22px;min-height:48px;font-size:15px}
+.btn.sec:hover{box-shadow:none}
+.aviso-n{margin:14px 0 0;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--texto-3)}
+.error{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--err-f);color:var(--err);font-size:15px}
+
+/* Corrida */
+.estado{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:36px 40px}
+.estado .eyebrow{color:#c9cbd6}
+.estado h1{font-size:clamp(34px,4vw,50px);font-weight:600}
+.estado .lead{color:#c9cbd6;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font:700 11px var(--f-texto);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.1);color:#fff}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amarillo)}
+.pill.vivo::before{animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{transform:scale(1.7);opacity:.4}}
+.cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cifra{padding:18px 20px;border-radius:20px;background:rgba(255,255,255,.07)}
+.cifra b{display:block;font:600 40px/1 var(--f-titulo);letter-spacing:-.02em}
+.cifra span{display:block;margin-top:8px;font-size:13px;color:#c9cbd6}
+.cifra.acento{background:var(--amarillo);color:#22263e}.cifra.acento span{color:#3a3d4f}
+.botones{display:flex;flex-wrap:wrap;gap:10px}
+.t-azul .btn.sec{color:#fff;border-color:rgba(255,255,255,.35)}
+.t-azul .btn.sec:hover{background:rgba(255,255,255,.08)}
+.verif{display:flex;gap:16px;align-items:center;margin-top:20px;padding:20px 24px;border-radius:24px;background:var(--amarillo);color:#22263e;animation:entra .4s var(--ease)}
+.verif .ic{width:44px;height:44px;border-radius:50%;background:#22263e;color:var(--amarillo);display:grid;place-items:center}
+.verif strong{display:block;font:600 19px var(--f-titulo)}
+.verif span{font-size:15px}
+.titulo-sec{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:44px 0 16px}
+.titulo-sec h2{font-size:clamp(24px,2.6vw,30px);font-weight:600}
+.titulo-sec small{color:var(--texto-3);font-size:14px}
+.grid-p{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.portal{padding:22px;border-radius:24px;background:var(--superficie);border:1px solid var(--linea);display:flex;flex-direction:column;gap:6px;min-height:170px;transition:border-color .3s,transform .3s var(--ease)}
+.portal .n{font:500 13px var(--f-titulo);letter-spacing:.14em;color:#8a7000}
+html[data-tema=oscuro] .portal .n{color:var(--amarillo)}
+.portal h3{font-size:22px;font-weight:600}
+.portal p{margin:0;color:var(--texto-3);font-size:14px}
+.portal .e{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:5px 11px;border-radius:999px;font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;background:var(--suave);color:var(--texto-2)}
+.portal .e::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.portal .det{font-size:13px;color:var(--texto-2)}
+.portal[data-e=proceso]{border-color:var(--amarillo);transform:translateY(-4px)}
+.portal[data-e=proceso] .e{background:var(--amarillo);color:#22263e}
+.portal[data-e=proceso] .e::before{animation:latido 1.6s ease-in-out infinite}
+.portal[data-e=listo] .e{background:var(--ok-f);color:var(--ok)}
+.portal[data-e=alertas] .e{background:var(--av-f);color:var(--av)}
+.portal[data-e=acceso] .e,.portal[data-e=error] .e{background:var(--err-f);color:var(--err)}
+.portal[data-e=fuera]{opacity:.5}
+.tabla-w{background:var(--superficie);border:1px solid var(--linea);border-radius:24px;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--linea);vertical-align:top;font-size:15px}
+th{font:700 12px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);background:var(--suave);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td .arch{font:600 14px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+td .ruta{display:block;font-size:12px;color:var(--texto-3);overflow-wrap:anywhere}
+tbody tr.clic{cursor:pointer;transition:background .2s}
+tbody tr.clic:hover{background:var(--fondo)}
+tr.nuevo-f{animation:fila 1.2s var(--ease)}
+@keyframes fila{from{background:rgba(255,204,3,.35)}}
+.razon{display:inline-block;padding:3px 9px;border-radius:999px;font:700 11px var(--f-texto);letter-spacing:.06em;text-transform:uppercase;background:var(--suave);color:var(--texto-2);white-space:nowrap}
+.razon.alerta{background:var(--err-f);color:var(--err)}
+.vacio{padding:28px;text-align:center;color:var(--texto-3)}
+.filtro{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--texto-2);cursor:pointer}
+.bitacora{margin-top:16px;max-height:340px;overflow:auto;padding:18px 22px;border-radius:24px;background:var(--azul-tarjeta);color:#e9ebf2;font:13px/1.8 ui-monospace,Consolas,monospace}
+.bitacora div{white-space:pre-wrap;overflow-wrap:anywhere}
+.bitacora .h{color:#9ea2b5;margin-right:10px}
+.bitacora .alerta{color:#ff9b93}.bitacora .hallazgo{color:#c9cbd6}.bitacora .correccion{color:#b5dd9c}.bitacora .nuevo{color:var(--amarillo)}
+.listas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lista{padding:22px;border-radius:24px;background:var(--superficie);border:1px solid var(--linea)}
+.lista h3{font-size:18px;margin-bottom:10px}
+.lista ul{margin:0;padding-left:18px;color:var(--texto-2);font-size:14px;display:grid;gap:6px;max-height:260px;overflow:auto}
+
+/* Configuracion */
+dialog{width:min(560px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;border-radius:var(--radio);background:var(--superficie);color:var(--texto);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(18,21,42,.55)}
+dialog[open]{animation:entra .35s var(--ease)}
+.dlg{padding:32px}
+.dlg-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dlg-cab h2{font-size:26px}
+.opc{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--linea);cursor:pointer}
+.opc input{margin-top:3px;width:20px;height:20px;accent-color:var(--azul)}
+html[data-tema=oscuro] .opc input{accent-color:var(--amarillo)}
+.opc b{display:block;font:600 16px var(--f-titulo)}
+.opc span{display:block;font-size:14px;color:var(--texto-3)}
+.fila-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.peligro{color:var(--err)}
+
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-block:24px 40px;margin-top:56px;border-top:1px solid var(--linea);font-size:13px;color:var(--texto-3)}
+footer a{color:var(--texto);font-weight:700;text-decoration:none}
+footer a:hover{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--azul-tarjeta);color:#fff;padding:14px 22px;border-radius:999px;font:500 15px var(--f-texto);box-shadow:0 18px 40px -12px rgba(34,38,62,.5);transition:opacity .3s,transform .4s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@keyframes entra{from{opacity:0;transform:translateY(18px)}}
+.fade{animation:entra .8s var(--ease) backwards}
+
+@media (max-width:1100px){.grid-p{grid-template-columns:repeat(3,minmax(0,1fr))}.listas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:960px){.hero{grid-template-columns:minmax(0,1fr)}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:720px){.wrap{padding-inline:20px}.top .wrap{height:72px}.brand img{height:24px}.brand .app{display:none}.card,.estado{padding:26px}.grid-p{grid-template-columns:repeat(2,minmax(0,1fr))}.par{grid-template-columns:minmax(0,1fr)}.iconbtn .txt{display:none}}
+@media (max-width:420px){.brand .sep,.brand .hub{display:none}.grid-p{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" id="hubLink" href="#" aria-label="MEOR Hub, inicio">
+      <img src="/logo.svg" alt="meor" width="96" height="20">
+      <span class="sep" aria-hidden="true"></span>
+      <span class="hub">Hub</span>
+      <span class="app">/ Recibos de servicios</span>
+    </a>
+    <div class="actions">
+      <div class="tema" id="tema" role="group" aria-label="Tema de la página">
+        <button type="button" data-t="auto" title="Automático: oscuro de 7 p.m. a 6 a.m." aria-label="Automático"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
+        <button type="button" data-t="claro" title="Claro" aria-label="Claro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-t="oscuro" title="Oscuro" aria-label="Oscuro"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+      </div>
+      <button class="iconbtn" type="button" id="btnConfig" aria-label="Configuración"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="txt">Configuración</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ACCESO -->
+  <section id="vAcceso" hidden>
+    <div class="hero">
+      <div class="fade">
+        <p class="eyebrow">Recibos de servicios</p>
+        <h1>Inicia sesión y los recibos se descargan solos.</h1>
+        <p class="lead">Entramos a cada portal con tus credenciales, bajamos los recibos más recientes en PDF y XML y los guardamos en la carpeta de cada inmueble, ya renombrados y ordenados por año.</p>
+        <ul class="portales-mini" aria-label="Portales">
+          <li><b>CFE</b> Luz</li><li><b>CESPM</b> Agua</li><li><b>JMAS</b> Agua</li><li><b>SADM</b> Agua</li><li><b>Telmex</b> Internet</li>
+        </ul>
+        <div class="carpeta" id="carpeta">
+          <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>
+          <div><strong id="carpetaT">Carpeta 01. - Inmuebles</strong><span id="carpetaR">Buscando…</span><button class="iconbtn" type="button" id="carpetaBtn" hidden>Elegir carpeta</button></div>
+        </div>
+      </div>
+
+      <form class="card t-blanco" id="fAcceso" autocomplete="on" novalidate>
+        <h2>Acceso a portales</h2>
+        <p class="sub">Con el acceso a CFE basta para empezar. Agua e internet son opcionales.</p>
+        <div class="portal-cred" style="border-top:0;padding-top:0">
+          <div class="cab"><b>CFE</b><small>Luz · 6 inmuebles</small></div>
+          <div class="campo"><label for="u-CFE">Usuario</label><input id="u-CFE" name="cfe-usuario" autocomplete="username" required></div>
+          <div class="campo"><label for="p-CFE">Contraseña</label><input id="p-CFE" name="cfe-password" type="password" autocomplete="current-password"></div>
+        </div>
+        <details class="mas" id="masPortales">
+          <summary>Agua e internet <small id="masResumen">opcional</small></summary>
+          <div class="portal-cred">
+            <div class="cab"><b>CESPM</b><small>Agua · Mexicali</small></div>
+            <div class="par"><div class="campo"><label for="u-CESPM">Usuario</label><input id="u-CESPM" autocomplete="off"></div><div class="campo"><label for="p-CESPM">Contraseña</label><input id="p-CESPM" type="password" autocomplete="off"></div></div>
+          </div>
+          <div class="portal-cred">
+            <div class="cab"><b>SADM</b><small>Agua · HP Apodaca</small></div>
+            <div class="par"><div class="campo"><label for="u-SADM">Usuario</label><input id="u-SADM" autocomplete="off"></div><div class="campo"><label for="p-SADM">Contraseña</label><input id="p-SADM" type="password" autocomplete="off"></div></div>
+          </div>
+          <div class="portal-cred">
+            <div class="cab"><b>Telmex</b><small>Internet · HP Apodaca</small></div>
+            <div class="par"><div class="campo"><label for="u-TELMEX">Usuario</label><input id="u-TELMEX" autocomplete="off"></div><div class="campo"><label for="p-TELMEX">Contraseña</label><input id="p-TELMEX" type="password" autocomplete="off"></div></div>
+          </div>
+          <p class="nota-jmas">JMAS (agua HP Victoria) se consulta sin usuario.</p>
+        </details>
+        <div class="campo" style="margin-top:14px"><label for="solo">Qué descargar</label>
+          <select id="solo">
+            <option value="">Todos los portales</option>
+            <optgroup label="Un portal"><option value="CFE">Solo CFE (luz)</option><option value="CESPM">Solo CESPM</option><option value="JMAS">Solo JMAS</option><option value="SADM">Solo SADM</option><option value="TELMEX">Solo Telmex</option></optgroup>
+            <optgroup label="Un inmueble de CFE" id="optInm"></optgroup>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="recordar"> Recordar en este equipo</label>
+        <div class="error" id="errAcceso" role="alert" hidden></div>
+        <button class="btn ancho" type="submit" id="btnEntrar">Iniciar sesión y descargar<i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>
+        <p class="aviso-n"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Se abrirá una ventana de Edge. Si CFE pide CAPTCHA o código, resuélvelo ahí. Las contraseñas solo se guardan en este equipo.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- CORRIDA -->
+  <section id="vCorrida" hidden>
+    <div class="card t-azul estado" style="margin-top:32px">
+      <div>
+        <p class="eyebrow" id="cEyebrow">Descarga en curso</p>
+        <h1 id="cTitulo">Descargando recibos</h1>
+        <p class="lead" id="cLead">No cierres la ventana del navegador que se abrió.</p>
+        <p style="margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px"><span class="pill vivo" id="cPill">En curso</span><span class="pill" id="cTiempo" style="background:transparent;border:1px solid rgba(255,255,255,.2)">0:00</span></p>
+      </div>
+      <div class="botones" id="cBotones"></div>
+      <div class="cifras">
+        <div class="cifra acento"><b id="kNuevos">0</b><span>Recibos nuevos</span></div>
+        <div class="cifra"><b id="kExist">0</b><span>Ya existían</span></div>
+        <div class="cifra"><b id="kPend">0</b><span>Aún no disponibles</span></div>
+        <div class="cifra"><b id="kAlertas">0</b><span>Alertas</span></div>
+      </div>
+    </div>
+    <div class="verif" id="verif" role="alert" hidden>
+      <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg></span>
+      <div><strong>El portal pide una verificación</strong><span id="verifT">Resuelve el CAPTCHA o el código en la ventana del navegador. Esperamos hasta 3 minutos.</span></div>
+    </div>
+
+    <div class="titulo-sec"><h2>Portales</h2><small id="cBase"></small></div>
+    <div class="grid-p" id="gridP"></div>
+
+    <div class="titulo-sec"><h2>Recibos nuevos</h2><small>Clic en un renglón para verlo en su carpeta</small></div>
+    <div class="tabla-w"><table><thead><tr><th>Inmueble</th><th>Servicio</th><th>Periodo</th><th>Archivo</th></tr></thead><tbody id="tNuevos"></tbody></table></div>
+
+    <div class="titulo-sec"><h2>No descargados</h2><label class="filtro"><input type="checkbox" id="verExist"> Mostrar los que ya existían</label></div>
+    <div class="tabla-w"><table><thead><tr><th>Inmueble</th><th>Servicio</th><th>Razón</th><th>Detalle</th></tr></thead><tbody id="tNo"></tbody></table></div>
+
+    <div class="titulo-sec"><h2>Detalle de la corrida</h2></div>
+    <div class="listas">
+      <div class="lista"><h3>Alertas</h3><ul id="lAlertas"></ul></div>
+      <div class="lista"><h3>Correcciones</h3><ul id="lCorr"></ul></div>
+      <div class="lista"><h3>Hallazgos</h3><ul id="lHall"></ul></div>
+    </div>
+    <details class="mas" style="margin-top:20px"><summary>Bitácora en vivo <small>lo que hace el programa, paso a paso</small></summary><div class="bitacora" id="bitacora" aria-live="off"></div></details>
+  </section>
+</main>
+
+<dialog id="dConfig" aria-labelledby="dConfigT">
+  <form class="dlg" method="dialog" id="fConfig">
+    <div class="dlg-cab"><h2 id="dConfigT">Configuración</h2><button class="iconbtn" value="cerrar" aria-label="Cerrar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="campo"><label>Carpeta 01. - Inmuebles</label><div class="mono" id="cfgBase" style="font-size:13px;overflow-wrap:anywhere;color:var(--texto-2)"></div>
+      <div class="fila-btn"><button class="iconbtn" type="button" id="cfgElegir">Cambiar…</button><button class="iconbtn" type="button" id="cfgDetectar">Detectar sola</button><button class="iconbtn" type="button" id="cfgAbrir">Abrir</button></div></div>
+    <div class="campo" style="margin-top:8px"><label for="cfgNav">Navegador</label><select id="cfgNav"><option value="msedge">Microsoft Edge (recomendado)</option><option value="chrome">Google Chrome</option><option value="chromium">Chromium de Playwright</option></select></div>
+    <label class="opc"><input type="checkbox" id="cfgHeadless"><div><b>Sin mostrar el navegador</b><span>Descarga en segundo plano. Déjalo apagado si CFE pide CAPTCHA o código.</span></div></label>
+    <label class="opc"><input type="checkbox" id="cfgCrear"><div><b>Crear carpetas faltantes</b><span>Crea el árbol 04. - Recuperaciones de cada inmueble si no existe.</span></div></label>
+    <label class="opc"><input type="checkbox" id="cfgOrdenar"><div><b>Copiar recibos viejos al orden nuevo</b><span>Al terminar, copia los recibos de CFE guardados a mano antes (no los mueve ni los borra).</span></div></label>
+    <label class="opc"><input type="checkbox" id="cfgDiag"><div><b>Modo diagnóstico</b><span>Guarda capturas y HTML de los portales para calibrar el programa.</span></div></label>
+    <div class="opc" style="cursor:default;display:block"><b style="font:600 16px var(--f-titulo)">Reportes</b><div class="fila-btn"><button class="iconbtn" type="button" id="cfgReporte">Último reporte</button><button class="iconbtn" type="button" id="cfgReportes">Carpeta de reportes</button></div></div>
+    <div class="opc" style="cursor:default;display:block"><b style="font:600 16px var(--f-titulo)">Sesión y plataforma</b><div class="fila-btn"><button class="iconbtn peligro" type="button" id="cfgOlvidar">Olvidar contraseñas guardadas</button><button class="iconbtn" type="button" id="cfgApagar">Cerrar la plataforma</button></div></div>
+    <p style="margin:18px 0 0;font-size:13px;color:var(--texto-3)" id="cfgVersion"></p>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><span>© <span id="year">2026</span> Meor · Recibos de servicios · Uso interno</span><a href="#" id="hubLink2">Volver a MEOR Hub</a></div></footer>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ALERTA = ["error", "requiere verificación", "error de login", "portal no responde", "ruta no existe", "archivo vacío"];
+const PORTALES = {
+  CFE:    {n: "01", t: "CFE",    d: "Luz · 6 inmuebles"},
+  CESPM:  {n: "02", t: "CESPM",  d: "Agua · Mexicali"},
+  JMAS:   {n: "03", t: "JMAS",   d: "Agua · HP Victoria"},
+  SADM:   {n: "04", t: "SADM",   d: "Agua · HP Apodaca"},
+  TELMEX: {n: "05", t: "Telmex", d: "Internet · HP Apodaca"},
+};
+const ESTADOS = {espera: "En espera", proceso: "En proceso", listo: "Listo", alertas: "Con alertas", acceso: "Acceso rechazado", sincred: "Sin credenciales", fuera: "No incluido", error: "Error"};
+let CFG = null;
+
+async function api(ruta, datos) {
+  const r = await fetch(ruta, {method: datos === undefined ? "GET" : "POST", headers: {"X-Token": TOKEN, "Content-Type": "application/json"}, body: datos === undefined ? undefined : JSON.stringify(datos)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("Error " + r.status));
+  return j;
+}
+let tt; function avisar(m) { const t = $("toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 3000); }
+
+/* ---------- enlace de regreso a MEOR Hub (la guía lo manda en ?hub=) ---------- */
+(function () {
+  const p = new URLSearchParams(location.search).get("hub");
+  if (p && /^https?:\/\//.test(p)) { try { localStorage.setItem("meor-hub-url", p); } catch (_) {} history.replaceState(null, "", "/"); }
+  let u = ""; try { u = localStorage.getItem("meor-hub-url") || ""; } catch (_) {}
+  for (const a of [$("hubLink"), $("hubLink2")]) { if (u) a.href = u; else a.removeAttribute("href"); }
+  if (!u) $("hubLink2").hidden = true;
+})();
+
+/* ---------- tema (igual que MEOR Hub) ---------- */
+const temaEl = $("tema");
+function marcarTema() { temaEl.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === document.documentElement.dataset.pref))); }
+temaEl.addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if (!b) return; try { localStorage.setItem("meor-tema", b.dataset.t); } catch (_) {} window.meorTema(); marcarTema(); });
+marcarTema();
+$("year").textContent = new Date().getFullYear();
+addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 8), {passive: true});
+
+/* ---------- configuración ---------- */
+function pintarCarpeta() {
+  const ok = CFG.base_existe, c = $("carpeta");
+  c.classList.toggle("mal", !ok);
+  $("carpetaT").textContent = ok ? "Carpeta 01. - Inmuebles lista" : "No encuentro la carpeta 01. - Inmuebles";
+  $("carpetaR").textContent = ok ? CFG.base : "Sincronízala con OneDrive desde SharePoint o elígela aquí.";
+  $("carpetaBtn").hidden = ok;
+  $("cfgBase").textContent = CFG.base + (CFG.base_existe ? "" : "  (no existe)");
+  $("cfgNav").value = CFG.navegador; $("cfgHeadless").checked = CFG.headless; $("cfgCrear").checked = CFG.crear_rutas;
+  $("cfgOrdenar").checked = CFG.ordenar_viejos; $("cfgDiag").checked = CFG.diag;
+  $("cfgVersion").textContent = "Motor " + CFG.version + " · las contraseñas se guardan solo en este equipo.";
+  $("cfgReporte").disabled = !CFG.ultimo_reporte;
+}
+async function cargarConfig() { CFG = await api("/api/config"); pintarCarpeta(); return CFG; }
+async function guardarConfig(cambios) { CFG = await api("/api/config", cambios); pintarCarpeta(); }
+async function elegirCarpeta() {
+  avisar("Elige la carpeta en la ventana que se abrió.");
+  const r = await api("/api/elegir-carpeta", {});
+  if (r.ruta) { await guardarConfig({base: r.ruta}); avisar("Carpeta actualizada."); }
+}
+$("btnConfig").addEventListener("click", () => { pintarCarpeta(); $("dConfig").showModal(); });
+$("carpetaBtn").addEventListener("click", elegirCarpeta);
+$("cfgElegir").addEventListener("click", elegirCarpeta);
+$("cfgDetectar").addEventListener("click", async () => { await guardarConfig({base: ""}); avisar(CFG.base_existe ? "Carpeta detectada." : "No la encontré: elígela con Cambiar."); });
+$("cfgAbrir").addEventListener("click", () => abrir({que: "base"}));
+$("cfgNav").addEventListener("change", e => guardarConfig({navegador: e.target.value}));
+$("cfgHeadless").addEventListener("change", e => guardarConfig({headless: e.target.checked}));
+$("cfgCrear").addEventListener("change", e => guardarConfig({crear_rutas: e.target.checked}));
+$("cfgOrdenar").addEventListener("change", e => guardarConfig({ordenar_viejos: e.target.checked}));
+$("cfgDiag").addEventListener("change", e => guardarConfig({diag: e.target.checked}));
+$("cfgReporte").addEventListener("click", () => CFG.ultimo_reporte && abrir({ruta: CFG.ultimo_reporte}));
+$("cfgReportes").addEventListener("click", () => abrir({que: "reportes"}));
+$("cfgOlvidar").addEventListener("click", async () => {
+  if (!confirm("¿Olvidar los usuarios y contraseñas guardados en este equipo?")) return;
+  await api("/api/olvidar", {}); await cargarConfig(); llenarAcceso(); avisar("Credenciales borradas de este equipo.");
+});
+$("cfgApagar").addEventListener("click", async () => {
+  try { await api("/api/apagar", {}); document.body.innerHTML = '<main class="wrap" style="padding:120px 0;text-align:center"><h1 style="font-size:40px">La plataforma se cerró.</h1><p class="lead" style="margin:16px auto">Para volver a usarla, abre <strong>Recibos Meor</strong> desde el Escritorio o desde MEOR Hub.</p></main>'; }
+  catch (e) { avisar(e.message); }
+});
+async function abrir(d) { try { await api("/api/abrir", d); } catch (e) { avisar(e.message); } }
+
+/* ---------- acceso ---------- */
+function llenarAcceso() {
+  const inm = CFG.inmuebles_cfe, og = $("optInm");
+  og.innerHTML = Object.keys(inm).map(k => `<option value="${k}">CFE · ${esc(inm[k])}</option>`).join("");
+  let alguno = false, extra = 0;
+  for (const p of CFG.con_credenciales) {
+    const c = CFG.credenciales[p] || {}; $("u-" + p).value = c.usuario || ""; $("p-" + p).value = "";
+    $("p-" + p).placeholder = c.guardada ? "Guardada en este equipo" : "";
+    if (c.guardada) { alguno = true; if (p !== "CFE") extra++; }
+  }
+  $("recordar").checked = alguno;
+  $("masResumen").textContent = extra ? `${extra} guardado${extra > 1 ? "s" : ""}` : "opcional";
+}
+$("fAcceso").addEventListener("submit", async e => {
+  e.preventDefault();
+  const err = $("errAcceso"); err.hidden = true;
+  const cred = {};
+  for (const p of CFG.con_credenciales) cred[p] = {usuario: $("u-" + p).value.trim(), password: $("p-" + p).value};
+  const solo = $("solo").value;
+  const b = $("btnEntrar"); b.disabled = true;
+  try {
+    await api("/api/acceso", {cred, solo, recordar: $("recordar").checked});
+    for (const p of CFG.con_credenciales) $("p-" + p).value = "";
+    iniciarVistaCorrida(solo || null);
+  } catch (x) { err.textContent = x.message; err.hidden = false; }
+  finally { b.disabled = false; }
+});
+
+/* ---------- corrida ---------- */
+let S = null, pollT = null, relojT = null;
+function nuevoEstado(solo) {
+  const incluido = p => !solo || solo === p || (p === "CFE" && CFG && solo in CFG.inmuebles_cfe);
+  const portales = {};
+  for (const p in PORTALES) portales[p] = {e: incluido(p) ? "espera" : "fuera", nuevos: 0, alertas: 0, razon: ""};
+  return {solo, n: 0, portales, actual: null, nuevos: [], no: [], alertas: [], corr: [], hall: [], log: [], verif: false, fin: null, inicio: null, accesoCFE: null};
+}
+function aplicar(ev) {
+  const P = S.portales;
+  switch (ev.tipo) {
+    case "corrida": if (ev.base) $("cBase").textContent = ev.base; break;
+    case "portal": {
+      const p = P[ev.nombre]; if (!p) break;
+      if (ev.estado === "inicio") { p.e = "proceso"; S.actual = ev.nombre; }
+      else if (ev.estado === "omitido") { p.e = "sincred"; }
+      else if (ev.estado === "fin") { if (p.e === "proceso") p.e = p.alertas ? "alertas" : "listo"; S.actual = null; }
+      break;
+    }
+    case "acceso": { const p = P[ev.portal]; if (p && !ev.ok) { p.e = "acceso"; p.razon = ev.razon || ""; } if (ev.portal === "CFE") S.accesoCFE = ev.ok ? true : (ev.razon || "error de login"); break; }
+    case "nuevo": S.nuevos.push(ev); if (S.actual) P[S.actual].nuevos++; S.log.push({c: "nuevo", h: ev.hora, t: `Nuevo: ${ev.archivo} (${ev.inmueble}, ${ev.periodo})`}); break;
+    case "omitido": S.no.push(ev); if (ALERTA.includes(ev.razon) && S.actual) P[S.actual].alertas++; break;
+    case "alerta": S.alertas.push(ev.texto); S.log.push({c: "alerta", h: ev.hora, t: ev.texto}); break;
+    case "correccion": S.corr.push(ev.texto); S.log.push({c: "correccion", h: ev.hora, t: ev.texto}); break;
+    case "hallazgo": S.hall.push(ev.texto); S.log.push({c: "hallazgo", h: ev.hora, t: ev.texto}); break;
+    case "verificacion": S.verif = !!ev.activa; break;
+    case "log": S.log.push({c: "", h: ev.hora, t: ev.texto}); break;
+  }
+}
+function pintar() {
+  const P = S.portales;
+  $("gridP").innerHTML = Object.keys(PORTALES).map(k => {
+    const m = PORTALES[k], p = P[k];
+    let det = "";
+    if (p.e === "acceso") det = p.razon === "requiere verificación" ? "No se resolvió la verificación a tiempo." : "Revisa usuario y contraseña.";
+    else if (p.e === "sincred") det = "No se capturó usuario.";
+    else if (p.nuevos || p.alertas) det = `${p.nuevos} nuevo${p.nuevos === 1 ? "" : "s"}` + (p.alertas ? ` · ${p.alertas} alerta${p.alertas === 1 ? "" : "s"}` : "");
+    return `<article class="portal" data-e="${p.e}"><span class="n">${m.n}</span><h3>${esc(m.t)}</h3><p>${esc(m.d)}</p>${det ? `<span class="det">${esc(det)}</span>` : ""}<span class="e">${ESTADOS[p.e]}</span></article>`;
+  }).join("");
+  const exist = S.no.filter(x => x.razon === "ya existía").length;
+  const pend = S.no.filter(x => x.razon === "aún no disponible").length;
+  const alertas = S.no.filter(x => ALERTA.includes(x.razon)).length + S.alertas.length;
+  $("kNuevos").textContent = S.nuevos.length.toLocaleString("es-MX"); $("kExist").textContent = exist.toLocaleString("es-MX");
+  $("kPend").textContent = pend.toLocaleString("es-MX"); $("kAlertas").textContent = alertas.toLocaleString("es-MX");
+  const tn = $("tNuevos"), prev = tn.dataset.n | 0;
+  tn.innerHTML = S.nuevos.length ? S.nuevos.map((x, i) => `<tr class="clic${i >= prev && prev ? " nuevo-f" : ""}" data-ruta="${esc(x.ruta)}" tabindex="0"><td>${esc(x.inmueble)}</td><td>${esc(x.servicio)}</td><td>${esc(x.periodo)}</td><td><span class="arch">${esc(x.archivo)}</span><span class="ruta">${esc(x.ruta)}</span></td></tr>`).join("") : `<tr><td colspan="4" class="vacio">${S.fin ? "No hubo recibos nuevos en esta corrida." : "Aquí aparecen los recibos conforme se descargan."}</td></tr>`;
+  tn.dataset.n = S.nuevos.length;
+  const ver = $("verExist").checked, filas = S.no.filter(x => ver || x.razon !== "ya existía");
+  $("tNo").innerHTML = filas.length ? filas.map(x => `<tr><td>${esc(x.inmueble)}</td><td>${esc(x.servicio)}</td><td><span class="razon${ALERTA.includes(x.razon) ? " alerta" : ""}">${esc(x.razon)}</span></td><td>${esc(x.detalle)}</td></tr>`).join("") : `<tr><td colspan="4" class="vacio">${exist && !ver ? `${exist} recibos ya estaban en su carpeta.` : "Sin pendientes."}</td></tr>`;
+  const li = (a, v) => a.length ? a.map(x => `<li>${esc(x)}</li>`).join("") : `<li style="list-style:none;margin-left:-18px">${v}</li>`;
+  $("lAlertas").innerHTML = li(S.alertas, "Ninguna"); $("lCorr").innerHTML = li(S.corr, "Ninguna"); $("lHall").innerHTML = li(S.hall, "Ninguno");
+  const bit = $("bitacora"), abajo = bit.scrollTop + bit.clientHeight >= bit.scrollHeight - 30;
+  bit.innerHTML = S.log.slice(-400).map(l => `<div class="${l.c}"><span class="h">${esc(l.h)}</span>${esc(l.t)}</div>`).join("");
+  if (abajo) bit.scrollTop = bit.scrollHeight;
+  $("verif").hidden = !S.verif || !!S.fin;
+  pintarCabecera();
+}
+function pintarCabecera() {
+  const r = S.fin, pill = $("cPill"), btn = $("cBotones");
+  const flecha = '<i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></i>';
+  if (!r) {
+    $("cEyebrow").textContent = "Descarga en curso"; $("cTitulo").textContent = S.actual ? `Descargando ${PORTALES[S.actual].t}` : "Preparando la descarga";
+    $("cLead").textContent = "No cierres la ventana del navegador que se abrió. Puedes seguir trabajando mientras tanto.";
+    pill.textContent = "En curso"; pill.classList.add("vivo");
+    if (!btn.dataset.m || btn.dataset.m !== "vivo") { btn.dataset.m = "vivo"; btn.innerHTML = `<button class="btn sec" type="button" id="bDetener">Detener</button>`; $("bDetener").onclick = detener; }
+    return;
+  }
+  pill.classList.remove("vivo");
+  const n = r.nuevos.length;
+  const textos = {
+    ok: ["Descarga terminada", n ? `${n} recibo${n === 1 ? "" : "s"} nuevo${n === 1 ? "" : "s"} guardado${n === 1 ? "" : "s"} en 01. - Inmuebles.` : "Todo estaba al día: no hubo recibos nuevos.", "Terminado"],
+    con_alertas: ["Descarga terminada con alertas", `${n} recibo${n === 1 ? "" : "s"} nuevo${n === 1 ? "" : "s"}. Revisa abajo lo que no se pudo descargar.`, "Con alertas"],
+    cancelado: ["Descarga detenida", `Se guardaron ${n} recibo${n === 1 ? "" : "s"} antes de detenerla.`, "Detenida"],
+    error_fatal: ["La descarga no pudo terminar", (r.error || "").split("\n").filter(Boolean).slice(-1)[0] || "Error inesperado.", "Error"],
+  }[r.estado] || ["Descarga terminada", "", "Terminado"];
+  let [t, l, p] = textos;
+  if (typeof S.accesoCFE === "string" && S.portales.CFE.e === "acceso") { t = "CFE no aceptó el acceso"; l = S.accesoCFE === "requiere verificación" ? "No se resolvió el CAPTCHA o el código a tiempo. Vuelve a intentarlo." : "Revisa el usuario y la contraseña de CFE y vuelve a entrar."; }
+  $("cEyebrow").textContent = "Resultado de la corrida"; $("cTitulo").textContent = t; $("cLead").textContent = l; pill.textContent = p;
+  if (btn.dataset.m !== "fin") {
+    btn.dataset.m = "fin";
+    btn.innerHTML = `${r.reporte ? '<button class="btn sec" type="button" id="bReporte">Ver reporte</button>' : ""}<button class="btn sec" type="button" id="bCarpeta">Abrir 01. - Inmuebles</button><button class="btn sec" type="button" id="bSalir">Cerrar sesión</button><button class="btn" type="button" id="bOtra">Volver a descargar${flecha}</button>`;
+    if (r.reporte) $("bReporte").onclick = () => abrir({ruta: r.reporte});
+    $("bCarpeta").onclick = () => abrir({que: "base"});
+    $("bSalir").onclick = salir;
+    $("bOtra").onclick = otraVez;
+  }
+}
+function reloj() { if (!S || !S.inicio) return; const s = Math.max(0, Math.round((S.fin ? S.finT : Date.now() / 1000) - S.inicio)); $("cTiempo").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+async function sondear() {
+  clearTimeout(pollT);
+  try {
+    const r = await api("/api/estado?desde=" + S.n);
+    S.inicio = r.inicio;
+    for (const ev of r.eventos) aplicar(ev);
+    S.n = r.total;
+    if (!r.corriendo && r.resumen) { S.fin = r.resumen; S.finT = (r.inicio || 0) + (r.resumen.duracion_s || 0); pintar(); reloj(); clearInterval(relojT); cargarConfig(); return; }
+    pintar();
+  } catch (e) { /* la plataforma pudo cerrarse; se reintenta */ }
+  pollT = setTimeout(sondear, 1000);
+}
+function iniciarVistaCorrida(solo) {
+  S = nuevoEstado(solo);
+  $("cBotones").dataset.m = ""; $("tNuevos").dataset.n = 0; $("cBase").textContent = CFG ? CFG.base : "";
+  $("vAcceso").hidden = true; $("vCorrida").hidden = false; scrollTo({top: 0});
+  pintar(); clearInterval(relojT); relojT = setInterval(reloj, 1000); sondear();
+}
+async function detener() { if (!confirm("¿Detener la descarga? Lo que ya se guardó se queda en su carpeta.")) return; await api("/api/cancelar", {}); avisar("Deteniendo… termina el paso en curso."); }
+async function otraVez() { try { await api("/api/ejecutar", {solo: S.solo}); iniciarVistaCorrida(S.solo); } catch (e) { avisar(e.message); } }
+async function salir() { try { await api("/api/salir", {}); } catch (e) { return avisar(e.message); } mostrarAcceso(); }
+function mostrarAcceso(msg) {
+  clearTimeout(pollT); clearInterval(relojT);
+  $("vCorrida").hidden = true; $("vAcceso").hidden = false; llenarAcceso();
+  if (msg) { $("errAcceso").textContent = msg; $("errAcceso").hidden = false; }
+}
+$("verExist").addEventListener("change", () => S && pintar());
+$("tNuevos").addEventListener("click", e => { const tr = e.target.closest("tr[data-ruta]"); if (tr) abrir({ruta: tr.dataset.ruta, seleccionar: true}); });
+$("tNuevos").addEventListener("keydown", e => { if (e.key === "Enter") { const tr = e.target.closest("tr[data-ruta]"); if (tr) abrir({ruta: tr.dataset.ruta, seleccionar: true}); } });
+addEventListener("beforeunload", e => { if (S && !S.fin) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- arranque ---------- */
+(async function () {
+  try { await cargarConfig(); } catch (e) { document.body.insertAdjacentHTML("afterbegin", `<p class="error wrap">No se pudo conectar con la plataforma: ${esc(e.message)}. Ábrela otra vez desde el acceso del Escritorio.</p>`); return; }
+  llenarAcceso();
+  const r = await api("/api/estado?desde=0").catch(() => null);
+  if (r && r.sesion && (r.corriendo || r.resumen)) iniciarVistaCorrida(r.solo);   // se recargó la página a media corrida
+  else $("vAcceso").hidden = false;
+})();
+</script>
+</body>
+</html>

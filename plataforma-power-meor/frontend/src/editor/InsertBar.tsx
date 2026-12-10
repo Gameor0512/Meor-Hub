@@ -48,6 +48,8 @@ export function InsertBar(p: {
   onGuides: (v: boolean) => void;
   zoom: string;
   onZoom: (z: string) => void;
+  /** Modo «Mi área»: solo texto, imagen, tabla y gráfica. */
+  simple?: boolean;
 }) {
   const dis = !p.editable;
   return (
@@ -60,11 +62,13 @@ export function InsertBar(p: {
           <button key={t.id} role="menuitem" onClick={() => { p.onText(t.id); close(); }}>{t.label}</button>
         ))}
       </Menu>
+      {!p.simple && (
       <Menu label="Forma" icon={<Square size={14} />} disabled={dis}>
         {(close) => SHAPE_PRESETS.map((s) => (
           <button key={s.id} role="menuitem" onClick={() => { p.onShape(s.id); close(); }}>{s.label}</button>
         ))}
       </Menu>
+      )}
       <Menu label="Imagen" icon={<Image size={14} />} disabled={dis}>
         {(close) => (
           <>
@@ -81,12 +85,14 @@ export function InsertBar(p: {
           <button key={t.id} role="menuitem" onClick={() => { p.onChart(t.id); close(); }}>{t.label}</button>
         ))}
       </Menu>
+      {!p.simple && (<>
       <button className="btn btn-ghost btn-sm" disabled={dis} onClick={p.onIcons}><Shapes size={14} /> Ícono</button>
       <Menu label="Logotipo" icon={<Stamp size={14} />} disabled={dis}>
         {(close) => LOGO_VARIANTS.map((l) => (
           <button key={l.id} role="menuitem" onClick={() => { p.onLogo(l.id); close(); }}>{l.label}</button>
         ))}
       </Menu>
+      </>)}
       <span className="bar-grow" />
       <button className={`icon-btn ${p.showGuides ? "toggled" : ""}`} onClick={() => p.onGuides(!p.showGuides)} title="Márgenes y centros" aria-pressed={p.showGuides}>
         <Grid3x3 size={16} />

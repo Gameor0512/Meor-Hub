@@ -5,12 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..schemas.document import PAGE_FORMATS, PresentationDocument
-from . import comercial, ficha  # noqa: F401  (registran sus layouts)
+from . import comercial, ficha, onepager, reporte  # noqa: F401  (registran sus layouts)
+from .areas import AREAS
 from .base import CATEGORIES, LAYOUTS, Layout
 from .dsl import SlideBuilder
 
-FAMILY_FORMAT = {"comercial": "wide-16x9", "ficha": "letter-portrait"}
-FAMILY_FONTS = {"comercial": "right-ground", "ficha": "ficha"}
+FAMILY_FORMAT = {"comercial": "wide-16x9", "ficha": "letter-portrait", "reporte": "wide-16x9", "onepager": "letter-portrait"}
+FAMILY_FONTS = {"comercial": "right-ground", "ficha": "ficha", "reporte": "reporte", "onepager": "halyard"}
 
 
 @dataclass(frozen=True)
@@ -19,7 +20,15 @@ class Template:
     family: str
     name: tuple[str, str]
     description: tuple[str, str]
-    layouts: tuple[str, ...]
+    layouts: tuple  # id del layout o (id, área)
+
+
+def _lid(entry) -> str:
+    return entry if isinstance(entry, str) else entry[0]
+
+
+def _area(entry) -> str | None:
+    return None if isinstance(entry, str) else entry[1]
 
 
 TEMPLATES: dict[str, Template] = {t.id: t for t in [
@@ -62,13 +71,16 @@ TEMPLATES: dict[str, Template] = {t.id: t for t in [
              ("ficha/portada",)),
 ]}
 
-DEFAULT_TEMPLATE = {"comercial": "comercial-portada", "ficha": "ficha-portada", "libre": None}
+TEMPLATES.update({t["id"]: Template(**t) for t in reporte.TEMPLATES})
+TEMPLATES.update({t["id"]: Template(**t) for t in onepager.TEMPLATES})
+
+DEFAULT_TEMPLATE = {"comercial": "comercial-portada", "ficha": "ficha-portada", "reporte": "reporte-portada", "onepager": "onepager-fondo", "libre": None}
 
 
-def build_slide(layout_id: str, lang: str) -> dict:
+def build_slide(layout_id: str, lang: str, area: str | None = None) -> dict:
     lay = LAYOUTS[layout_id]
     fmt = PAGE_FORMATS[FAMILY_FORMAT[lay.family]].model_dump()
-    s = SlideBuilder(lang, fmt, lay.id, lay.name[0 if lang == "es" else 1])
+    s = SlideBuilder(lang, fmt, lay.id, lay.name[0 if lang == "es" else 1], area=area or lay.area)
     lay.build(s)
     return s.build()
 
@@ -81,14 +93,14 @@ def build_document(template_id: str, title: str, lang: str) -> PresentationDocum
         "themeId": "meor-brandbook",
         "fontSetId": FAMILY_FONTS[tpl.family],
         "meta": {"title": title, "family": tpl.family, "language": lang},
-        "slides": [build_slide(lid, lang) for lid in tpl.layouts],
+        "slides": [build_slide(_lid(e), lang, _area(e)) for e in tpl.layouts],
     })
 
 
 def layout_info(lay: Layout, lang: str, with_slide: bool = True) -> dict:
     i = 0 if lang == "es" else 1
     out = {
-        "id": lay.id, "family": lay.family, "category": lay.category, "categoryLabel": CATEGORIES[lay.category][i],
+        "id": lay.id, "family": lay.family, "category": lay.category, "categoryLabel": CATEGORIES[lay.category][i], "area": lay.area,
         "name": lay.name[i], "description": lay.description[i], "accentException": lay.accent_exception, "source": lay.source,
         "format": FAMILY_FORMAT[lay.family], "fontSetId": FAMILY_FONTS[lay.family],
     }
@@ -101,8 +113,13 @@ def template_info(tpl: Template, lang: str) -> dict:
     i = 0 if lang == "es" else 1
     return {
         "id": tpl.id, "family": tpl.family, "name": tpl.name[i], "description": tpl.description[i],
-        "layouts": list(tpl.layouts), "slideCount": len(tpl.layouts),
+        "layouts": [_lid(e) for e in tpl.layouts], "slideCount": len(tpl.layouts),
         "format": FAMILY_FORMAT[tpl.family], "fontSetId": FAMILY_FONTS[tpl.family],
-        "cover": build_slide(tpl.layouts[0], lang),
-        "slides": [build_slide(lid, lang) for lid in tpl.layouts],
+        "cover": build_slide(_lid(tpl.layouts[0]), lang, _area(tpl.layouts[0])),
+        "slides": [build_slide(_lid(e), lang, _area(e)) for e in tpl.layouts],
     }
+
+
+def areas_info(lang: str) -> list[dict]:
+    i = 0 if lang == "es" else 1
+    return [{"id": a["id"], "num": a["num"], "name": a["es"] if i == 0 else a["en"], "color": a["color"], "description": a["desc"][i]} for a in AREAS]

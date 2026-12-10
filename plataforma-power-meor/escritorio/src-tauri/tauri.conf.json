@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Power Meor",
+  "mainBinaryName": "Power Meor",
+  "version": "1.0.0",
+  "identifier": "mx.com.meor.powermeor",
+  "build": {
+    "frontendDist": "../pagina"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Power Meor",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 680,
+        "center": true,
+        "maximized": true,
+        "backgroundColor": "#22263e"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
+    "publisher": "MEOR",
+    "copyright": "MEOR",
+    "category": "Productivity",
+    "shortDescription": "Reportes mensuales y one pagers con el diseño MEOR",
+    "longDescription": "Power Meor arma los reportes mensuales a inversionistas y los one pagers con el diseño de MEOR y los exporta a PowerPoint y PDF.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": ["servidor/**/*"],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["Spanish"],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZGRjFENEQwQkNERkI4NUEKUldSYXVOKzgwTlR4L3dQWTJQdDJhbTZrcFAvRG9sdktWT2JFMkdNeUJ4bTY0OUVzRVZYRHlFM1gK",
+      "endpoints": [
+        "https://github.com/meor-plataforma/power-meor-releases/releases/latest/download/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    },
+    "deep-link": {
+      "desktop": {
+        "schemes": ["meor-powermeor"]
+      }
+    }
+  }
+}

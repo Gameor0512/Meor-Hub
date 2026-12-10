@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Solo la pantalla de carga (local) puede llamar a la app. La interfaz de Power Meor (http://127.0.0.1) no tiene acceso a funciones de la app.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

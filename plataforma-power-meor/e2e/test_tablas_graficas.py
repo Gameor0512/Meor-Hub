@@ -40,12 +40,16 @@ with sync_playwright() as p:
 
     def saved():
         pg.wait_for_timeout(200)
-        pg.wait_for_selector("text=/Guardado · rev/", timeout=10000)
+        pg.wait_for_selector("text=/^Guardado$/", timeout=10000)
 
     # Lámina en blanco
     pg.click(".rail-head .icon-btn")
     pg.click("text=Lámina en blanco")
     saved()
+    for _ in range(40):  # confirmar en el servidor (el indicador puede adelantarse)
+        if len(api.get(f"/api/presentations/{pid}").json()["document"]["slides"]) == 2:
+            break
+        pg.wait_for_timeout(250)
     surf = pg.locator(".editor-surface").bounding_box()
     sc = surf["width"] / 1920
     scr = lambda x, y: (surf["x"] + x * sc, surf["y"] + y * sc)

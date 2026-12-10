@@ -38,3 +38,22 @@
   .icon-detail { position: static; }
   .type-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* Rediseño Cultura */
+.icon-grid { border-radius: var(--r-lg); overflow: hidden; gap: 2px; padding: 2px; }
+.icon-cell { transition: transform var(--dur-base) var(--spring), box-shadow var(--dur-base); border-radius: 0; }
+.icon-cell:hover { transform: scale(1.04); z-index: 1; box-shadow: 0 0 0 2px #FFC400, var(--shadow-2); }
+.icon-cell svg { transition: transform var(--dur-base) var(--spring); }
+.icon-cell:hover svg { transform: rotate(-8deg) scale(1.1); }
+.icon-detail { border-radius: var(--r-lg); background: var(--white); box-shadow: var(--shadow-1); }
+.icon-specimen { border-radius: var(--r-md); overflow: hidden; }
+.brand-section { background: var(--white); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 28px; margin-bottom: 20px; }
+.sw .chip { border-radius: 12px; }
+.fontset { border-radius: var(--r-md); }
+.cultura-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.cultura-chip { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; min-height: 96px; padding: 14px; border-radius: 16px; color: #fff; transition: transform var(--dur-base) var(--spring); }
+.cultura-chip:hover { transform: translateY(-4px) rotate(-1deg); }
+.cultura-chip.main { min-height: 140px; }
+.cultura-chip span { font: 900 15px/1.1 var(--font-display); }
+.cultura-chip code { font-size: 12px; opacity: .85; }
+@media (max-width: 860px) { .cultura-row { grid-template-columns: repeat(2, 1fr); } }

@@ -176,7 +176,7 @@ def tres_columnas(s: SlideBuilder) -> None:
     for i, (ic, head, body) in enumerate(cols):
         x = M + i * 592
         s.line(x, 360, 540, 1, color="gray-200")
-        s.icon(x, 400, 72, ic, color="navy")
+        s.icon(x, 400, 72, ic, color="yellow")
         s.text(x, 500, 540, 44, head, style="h3", color="navy", size=30, name=f"Encabezado {i + 1}")
         s.text(x, 552, 540, 180, body, style="body", color="gray-700", size=24, name=f"Texto {i + 1}")
     s.folio(dark=False)
@@ -200,7 +200,7 @@ def servicios(s: SlideBuilder) -> None:
     for i, (ic, head, body) in enumerate(items):
         x = M + i * 444
         s.line(x, 400, 400, 1, color="gray-200")
-        s.icon(x, 436, 64, ic, color="navy")
+        s.icon(x, 436, 64, ic, color="yellow")
         s.text(x, 530, 60, 30, f"{i + 1:02d}", style="eyebrow", color="yellow-600", size=24, name=f"Número {i + 1}")
         s.text(x, 566, 400, 42, head, style="h3", color="navy", size=30, name=f"Servicio {i + 1}")
         s.text(x, 616, 400, 170, body, style="body", color="gray-700", size=22, name=f"Descripción {i + 1}")
@@ -278,7 +278,7 @@ def especificaciones(s: SlideBuilder) -> None:
         col, row = i % 3, i // 3
         x, y = M + col * 592, 320 + row * 160
         s.line(x, y, 560, 1, color="gray-200")
-        s.icon(x, y + 30, 48, ic, color="navy")
+        s.icon(x, y + 30, 48, ic, color="yellow")
         s.text(x + 72, y + 30, 480, 26, lab, style="eyebrow", color="gray-600", size=17, ls=0.14, name=f"Etiqueta {i + 1}")
         s.text(x + 72, y + 62, 480, 44, val, style="h3", color="navy", size=32, name=f"Valor {i + 1}")
     s.folio(dark=False)
@@ -562,12 +562,12 @@ def contacto(s: SlideBuilder) -> None:
     for i in range(3):
         x = M + i * 592
         s.line(x, 360, 540, 1, color="gray-200")
-        s.icon(x, 400, 56, "usuario", color="navy")
+        s.icon(x, 400, 56, "usuario", color="yellow")
         s.text(x, 480, 540, 42, s.t("Nombre y apellido", "Full name"), style="h3", color="navy", size=30, name=f"Nombre {i + 1}")
         s.text(x, 526, 540, 32, s.t("Cargo · Mercado", "Title · Market"), style="body", color="gray-600", size=22, name=f"Cargo {i + 1}")
-        s.icon(x, 600, 32, "telefono", color="navy")
+        s.icon(x, 600, 32, "telefono", color="yellow")
         s.text(x + 48, 600, 480, 32, "+52 000 000 0000", style="body", color="navy", size=22, valign="middle", name=f"Teléfono {i + 1}")
-        s.icon(x, 650, 32, "correo", color="navy")
+        s.icon(x, 650, 32, "correo", color="yellow")
         s.text(x + 48, 650, 480, 32, "nombre@meor.com.mx", style="body", color="navy", size=22, valign="middle", name=f"Correo {i + 1}")
     s.logo(M, 960, 200, "meor-blue")
     s.folio(dark=False)

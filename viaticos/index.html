@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viáticos · Guía</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322263e'/%3E%3Cpath fill='%23ffcc03' d='M32 10c-9.4 0-17 7.4-17 16.6 0 4.7 2 8.9 5.1 11.9L32 50l11.9-11.5c3.2-3 5.1-7.2 5.1-11.9C49 17.4 41.4 10 32 10zm0 26.8c-5.6 0-10.2-4.6-10.2-10.2S26.4 16.4 32 16.4s10.2 4.6 10.2 10.2S37.6 36.8 32 36.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia.css">
+<script src="/descargas.js"></script>
+<style>
+.acciones{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
+.acciones .dl{margin-top:0}
+.acciones .dl i{color:var(--am)}
+.dl.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);padding:0 24px}
+.dl.sec:hover{background:rgba(255,255,255,.08);box-shadow:none}
+html[data-tema=oscuro] .dl.sec{color:#fff}
+.estado-p{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:#c9cbd6}
+.estado-p::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--am)}
+.estado-p strong{color:#fff}.estado-p a{color:var(--am);text-decoration:underline;text-underline-offset:3px}
+.win{width:min(100%,460px);justify-self:center}
+.wbar{border-bottom:5px solid var(--am)}
+.wpasos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 18px 0}
+.wpasos span{height:30px;border-radius:999px;background:#f4f4f5;font:600 11px Outfit,sans-serif;color:#5b5f73;display:grid;place-items:center}
+.wpasos span.on{background:#22263e;color:#fff}.wpasos span.ok{background:#e3f0dc;color:#3f7a2a}
+.wc{padding:14px 18px 6px;display:grid;gap:8px}
+.wc div{display:grid;grid-template-columns:34px 1fr auto auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:1px solid #dcdde0;font-size:13px;color:#22263e}
+.wc div.rev{border-left:4px solid var(--am)}
+.wc i{font-style:normal;width:34px;height:34px;border-radius:10px;background:#f4f4f5;display:grid;place-items:center;font:600 13px Outfit,sans-serif}
+.wc b{font:600 14px Outfit,sans-serif}
+.wc small{display:block;color:#5b5f73;font-size:11px}
+.wc em{font-style:normal;font:700 9px Lato,sans-serif;letter-spacing:.08em;padding:4px 8px;border-radius:999px;background:#e3f0dc;color:#3f7a2a}
+.wc div.rev em{background:#fff4cc;color:#8a6400}
+.wtot{margin:10px 18px 18px;padding:14px 16px;border-radius:14px;background:#22263e;color:#fff;display:flex;justify-content:space-between;align-items:center}
+.wtot span{font-size:12px;color:#c9cbd6}.wtot b{font:600 22px Outfit,sans-serif}
+.hojas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px;padding:0;list-style:none}
+.hojas li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.hojas li b{display:block;font:600 19px Outfit,sans-serif;margin-bottom:6px;color:var(--ink)}
+.hojas li span{color:var(--ink2);font-size:14px}
+.hojas li small{display:inline-block;margin-bottom:10px;font:700 11px Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a7000}
+html[data-tema=oscuro] .hojas li small{color:var(--am)}
+.hojas li.d{background:var(--az);border-color:var(--az)}
+.hojas li.d b{color:#fff}.hojas li.d span{color:#c9cbd6}.hojas li.d small{color:var(--am)}
+@media (max-width:900px){.hojas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.hojas{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap top">
+    <img src="/logo-blanco.svg" alt="meor" width="96" height="20">
+    <a class="back" href="/">← MEOR Hub</a>
+  </div>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Viáticos</h1>
+      <p class="lead">Comprueba un viaje en tres pasos: datos del viaje, facturas y Excel. La plataforma lee los XML, los PDF y las fotos con el OCR de Windows, verifica cada total con el QR del SAT y entrega un Excel desglosado y explicado.</p>
+      <ul class="req" aria-label="Requisitos">
+        <li>Windows 10 u 11</li><li>Python</li><li>Excel</li>
+      </ul>
+      <div class="acciones">
+        <a class="dl" id="abrir" href="meor-viaticos://abrir">Abrir plataforma<i><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="dl sec" data-dl>Descargar plataforma</a>
+      </div>
+      <span class="estado-p"><span>La primera vez el navegador pregunta si puede abrir Python: elige <strong>Abrir</strong>. Si ya está abierta, <a id="directo" href="http://127.0.0.1:8767/">entra aquí</a>.</span></span>
+      <span class="dlnote" data-dlnote>Archivo .zip · menos de 1 MB · Windows</span>
+    </div>
+    <figure class="win" aria-label="Así se ve la plataforma">
+      <div class="wbar"><svg aria-hidden="true" width="20" height="24" viewBox="0 0 59 69"><path fill="#ffcc03" d="M41.79 2.85C37.89 1.23 31.86 0 29.07 0 24.43.26 20.24 1.23 16.34 2.85 6.67 7.51 0 17.4 0 28.86c0 8.13 3.36 15.47 8.77 20.72L29.06 68.75 49.36 49.58c5.41-5.25 8.77-12.59 8.77-20.72C58.13 17.4 51.46 7.51 41.79 2.85M29.06 46.33c-9.65 0-17.47-7.82-17.47-17.47S19.41 11.38 29.06 11.38s17.48 7.83 17.48 17.48-7.83 17.47-17.48 17.47"/></svg><div><b>Viáticos</b><small>MEOR Hub · en este equipo</small></div></div>
+      <div class="wpasos" aria-hidden="true"><span class="ok">1 · Viaje</span><span class="on">2 · Comprobantes</span><span>3 · Excel</span></div>
+      <div class="wc" aria-hidden="true">
+        <div><i>01</i><span><b>Hotel Centro</b><small>Hospedaje · XML</small></span><span>$3,480.00</span><em>VERIFICADO</em></div>
+        <div><i>02</i><span><b>El Museo del Pastor</b><small>Alimentos · QR del SAT</small></span><span>$408.00</span><em>VERIFICADO</em></div>
+        <div class="rev"><i>03</i><span><b>Puerta Cero Parking</b><small>Estacionamiento · foto con OCR</small></span><span>$924.00</span><em>REVISA</em></div>
+      </div>
+      <div class="wtot"><span>Total comprobado</span><b>$4,812.00</b></div>
+    </figure>
+  </div>
+</header>
+
+<main>
+<section class="band sec" id="instalar">
+  <div class="wrap">
+    <h2>Instalar en una computadora</h2>
+    <p class="intro">Se hace una sola vez. Primero baja la plataforma con el botón <strong>Descargar plataforma</strong>.</p>
+    <ol class="steps">
+      <li><h3>Instala Python</h3><p>Desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. En la primera pantalla marca <strong>“Add python.exe to PATH”</strong>.</p></li>
+      <li><h3>Descomprime el zip</h3><p>En <span class="file">Documentos</span>. Queda la carpeta <span class="file">Viaticos Meor</span>.</p></li>
+      <li><h3>Instala requisitos</h3><p>Doble clic en <span class="file">Instalar requisitos.bat</span>. Baja unos 60 MB, revisa el OCR de Windows y crea el acceso <strong>Viáticos Meor</strong> en el Escritorio. También activa el botón <strong>Abrir plataforma</strong> de esta página.</p></li>
+      <li><h3>Abre la plataforma</h3><p>Doble clic en <strong>Viáticos Meor</strong>. Se abre en el navegador; también puedes entrar con <strong>Abrir plataforma</strong> desde esta página.</p></li>
+    </ol>
+    <div class="note"><b>i</b><p><strong>Las facturas no salen de tu computadora.</strong> La lectura usa el OCR que trae Windows, sin servicios en internet. Por eso la plataforma corre en <span class="file">127.0.0.1:8767</span> y solo responde a este equipo. Es independiente de Control de viáticos: las dos pueden estar abiertas al mismo tiempo.</p></div>
+  </div>
+</section>
+
+<section class="band sec alt" id="usar">
+  <div class="wrap">
+    <h2>Cómo se comprueba un viaje</h2>
+    <p class="intro">Tres pasos. Lo único que se captura a mano son los datos del viaje.</p>
+    <div class="use">
+      <article style="background:var(--am);color:#22263e"><span class="k">1 · Datos del viaje</span><h3>Quién, a dónde y cuándo</h3><p>Colaborador, destino, fechas de salida y regreso y, si hubo, el anticipo. Con las fechas se detectan facturas fuera del periodo y con el anticipo se calcula cuánto se devuelve o se reembolsa.</p></article>
+      <article style="background:var(--az)"><span class="k">2 · Comprobantes</span><h3>Arrastra las facturas</h3><p>XML, PDF y fotos, todo junto. Cada una se lee sola y su total se verifica con el XML o el QR del SAT. Lo que necesita tu revisión queda en amarillo: un clic muestra la factura junto a sus datos.</p></article>
+      <article style="background:var(--pe)"><span class="k">3 · Resumen y Excel</span><h3>Revisa y descarga</h3><p>Total, deducible, IVA acreditable y diferencia contra el anticipo, por concepto y por día. Un botón genera el Excel en la carpeta del viaje.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="excel">
+  <div class="wrap">
+    <h2>Qué trae el Excel</h2>
+    <p class="intro">Siete hojas. Todas salen del Detalle, así que cada importe se puede rastrear hasta su factura. Las fórmulas se recalculan si alguien corrige un dato en Excel.</p>
+    <ul class="hojas">
+      <li class="d"><small>Para firmar</small><b>Resumen</b><span>Datos del viaje, total comprobado, deducible, no deducible, IVA acreditable, anticipo contra lo gastado, gasto por concepto con gráfica y firmas.</span></li>
+      <li><small>Un renglón por gasto</small><b>Detalle</b><span>Fecha, día del viaje, concepto, proveedor, RFC, folio, tipo de IVA, subtotal, IVA, IEPS, ISH, TUA, total, folio fiscal y enlace a la factura.</span></li>
+      <li><small>Hospedaje, alimentos…</small><b>Por concepto</b><span>Cuánto se gastó en cada concepto, con su porcentaje y la explicación de qué incluye.</span></li>
+      <li><small>Día 1, día 2…</small><b>Por día</b><span>El gasto de cada día del viaje, por concepto, incluidos los días sin gasto.</span></li>
+      <li><small>Para contabilidad</small><b>Impuestos</b><span>Bases al 16 % y 8 %, IVA acreditable, tasa 0 %, IEPS, ISH, TUA y no deducible, con la comprobación de que cuadra.</span></li>
+      <li><small>Uno por factura</small><b>Comprobantes</b><span>Total de la factura contra lo registrado, de dónde salió el total, cómo se leyó y si quedó verificado.</span></li>
+      <li><small>Cómo leerlo</small><b>Guía</b><span>Qué significa cada hoja, cada columna, cada concepto y cada impuesto, y cómo se calculó cada importe.</span></li>
+      <li class="d"><small>Además</small><b>Facturas renombradas</b><span>En la carpeta del viaje, con el mismo número del Excel: “03 - 2026-11-13 - Alimentos - El Museo del Pastor.pdf”.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band sec alt" id="archivos">
+  <div class="wrap">
+    <h2>Dónde quedan los archivos</h2>
+    <p class="intro">Cada viaje tiene su carpeta dentro de <span class="file">Documentos\Viáticos MEOR</span>. Se puede cambiar en Configuración, por ejemplo a una carpeta sincronizada con OneDrive.</p>
+    <div class="tree">
+      <figure><figcaption>Un viaje</figcaption><pre>Viáticos MEOR\
+└ 2026-11-12 Claudia - Ciudad de México\
+  Comprobación de viáticos - Claudia - … .xlsx
+  comprobacion.json
+  └ comprobantes\
+    01 - 2026-11-12 - Vuelo - Aerolínea.xml
+    01 - 2026-11-12 - Vuelo - Aerolínea.pdf
+    02 - 2026-11-13 - Hospedaje - Hotel….xml</pre></figure>
+      <figure style="background:var(--pe)"><figcaption>Nada se borra</figcaption><pre>Viáticos MEOR\
+└ _eliminadas\      comprobaciones eliminadas
+└ 2026-11-12 …\
+  └ comprobantes\
+    └ _quitados\    comprobantes eliminados
+    └ _no_leidos\   archivos que no se pudieron leer</pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="problemas">
+  <div class="wrap">
+    <h2>Si algo falla</h2>
+    <div class="faq">
+      <details><summary>“Abrir plataforma” no hace nada</summary><p>La plataforma no está instalada en este equipo, o se instaló antes de que existiera este botón. Descárgala y vuelve a abrir <span class="file">Instalar requisitos.bat</span>: registra el botón y conserva tus datos. Mientras tanto, ábrela con el acceso <strong>Viáticos Meor</strong> del Escritorio.</p></details>
+      <details><summary>Arriba dice “OCR no disponible”</summary><p>Windows no tiene un idioma con OCR. En Configuración de Windows › Hora e idioma › Idioma y región agrega <strong>Español (México)</strong> y vuelve a abrir la plataforma. Mientras tanto, los XML y los PDF con texto se leen igual; las fotos se capturan a mano.</p></details>
+      <details><summary>Una foto se leyó con importes equivocados</summary><p>Abre el comprobante: a la izquierda ves la foto y a la derecha sus datos. Corrige el subtotal o el tipo de IVA; el total se recalcula al momento y te dice si cuadra con la factura. Después pulsa <strong>Guardar y confirmar</strong>.</p></details>
+      <details><summary>Marca un comprobante como posible duplicado</summary><p>Tiene el mismo folio que otro de este viaje o de otra comprobación. Si está repetido, elimínalo. Si no, marca <strong>No está repetido, consérvalo</strong> en el comprobante.</p></details>
+      <details><summary>¿Y la propina?</summary><p>En el comprobante pulsa <strong>Agregar propina</strong>. Se registra aparte como no deducible y no cuenta como diferencia contra la factura.</p></details>
+      <details><summary>El Excel estaba abierto al generarlo</summary><p>No se pierde nada: se guarda una copia nueva con la hora en el nombre. Cierra el anterior cuando termines.</p></details>
+      <details><summary>Quiero cerrar la plataforma</summary><p>Configuración › <strong>Cerrar la plataforma</strong>. Tus comprobaciones quedan guardadas y la próxima vez se abre desde el Escritorio.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Meor · Viáticos · Uso interno</span><a href="/">Volver a MEOR Hub</a></div></footer>
+<script>{
+  activarDescarga("viaticos");
+  // «Abrir» usa el vínculo meor-viaticos:// que registra el instalador: abre la plataforma aunque esté cerrada.
+  // «entra aquí» va directo a la dirección local. Ninguno consulta 127.0.0.1 desde esta página.
+  const HUB = encodeURIComponent(location.origin + "/");
+  document.getElementById("abrir").href = "meor-viaticos://abrir?hub=" + HUB;
+  document.getElementById("directo").href = "http://127.0.0.1:8767/?hub=" + HUB;
+}</script>
+</body>
+</html>

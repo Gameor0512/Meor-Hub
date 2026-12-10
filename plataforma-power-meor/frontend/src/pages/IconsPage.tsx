@@ -4,6 +4,7 @@ import { BrandIcon, iconSvgSource } from "../brand/BrandIcon";
 import { useBrand, type IconDef } from "../brand/BrandContext";
 import { useToast } from "../components/Toasts";
 import "../styles/library.css";
+import { PageBanner } from "../ui/cultura";
 
 const NAVY = "#22263E";
 const YELLOW = "#FFCC03";
@@ -27,7 +28,7 @@ export function IconsPage() {
     );
   }, [icons, q, cat]);
 
-  const color = bg === "navy" ? YELLOW : NAVY;
+  const color = YELLOW; // regla de marca: el contorno siempre es amarillo
   const current = sel ?? list[0] ?? null;
 
   function download(icon: IconDef, c: string, suffix: string) {
@@ -48,15 +49,8 @@ export function IconsPage() {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <span className="eyebrow eyebrow-rule">Biblioteca</span>
-          <h1>Íconos MEOR</h1>
-          <p className="lead">
-            {icons?.icons.length ?? 0} íconos de contorno en retícula de 48, trazo 2, puntas redondeadas y sin relleno. Amarillo sobre navy, navy sobre blanco.
-          </p>
-        </div>
-      </div>
+      <PageBanner section="iconos" eyebrow="Biblioteca" title="Íconos MEOR"
+        lead={`${icons?.icons.length ?? 0} íconos de contorno: retícula de 48, trazo 2, puntas redondeadas y sin relleno. El contorno siempre es amarillo, sobre fondo claro u oscuro.`} />
 
       <div className="toolbar">
         <input className="input grow" placeholder="Buscar en español o inglés" value={q} onChange={(e) => setQ(e.target.value)} />
@@ -107,13 +101,13 @@ export function IconsPage() {
                 <BrandIcon icon={current} size={120} color={YELLOW} />
               </div>
               <div style={{ background: "#fff" }}>
-                <BrandIcon icon={current} size={120} color={NAVY} />
+                <BrandIcon icon={current} size={120} color={YELLOW} />
               </div>
             </div>
             <div className="icon-sizes">
               {[24, 32, 48, 64].map((s) => (
                 <div key={s}>
-                  <BrandIcon icon={current} size={s} color={NAVY} />
+                  <BrandIcon icon={current} size={s} color={YELLOW} />
                   <small>{s}</small>
                 </div>
               ))}
@@ -129,10 +123,7 @@ export function IconsPage() {
                 {copied ? <Check size={14} /> : <Copy size={14} />} Copiar SVG
               </button>
               <button className="btn btn-outline btn-sm" onClick={() => download(current, YELLOW, "amarillo")}>
-                <Download size={14} /> Amarillo
-              </button>
-              <button className="btn btn-outline btn-sm" onClick={() => download(current, NAVY, "navy")}>
-                <Download size={14} /> Navy
+                <Download size={14} /> Descargar SVG
               </button>
             </div>
           </aside>

@@ -1,7 +1,7 @@
-/* Tokens de la INTERFAZ de la plataforma (MEOR Design System).
-   Las láminas usan el tema del Brand Book (brand/themes/meor-brandbook.json), no estos tokens.
-   Halyard Display se carga desde Adobe Fonts solo en dominios autorizados; On-Premise
-   la interfaz cae a Myriad Pro → Lato, que se sirven localmente. */
+/* Tokens de la INTERFAZ de Power Meor.
+   Base: navy y amarillo MEOR (Design System). Acentos: paleta Meor Cultura
+   (Brand Book, p. 35), cuyo tono es «inspirador, cohesivo y amigable».
+   Las láminas NO usan estos tokens: usan el tema del Brand Book. */
 
 @font-face { font-family: "Lato"; src: url("/api/library/fonts/Lato-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Lato"; src: url("/api/library/fonts/Lato-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
@@ -9,62 +9,119 @@
 @font-face { font-family: "Myriad Pro"; src: url("/api/library/fonts/MyriadPro-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
 
 :root {
-  --navy-900: #0C1C33;
-  --navy-800: #142D4E;
-  --navy-700: #1F3D63;
-  --navy-600: #2E5079;
-  --navy-300: #8FA3BD;
-  --navy-100: #DCE3EC;
-  --navy-50: #EEF2F6;
+  /* Tinta navy */
+  --ink-950: #07121F;
+  --ink-900: #0C1C33;
+  --ink-800: #142D4E;
+  --ink-700: #1F3D63;
+  --ink-600: #2E5079;
+  --ink-400: #6E86A6;
+  --ink-300: #9FB0C6;
+  --ink-200: #C9D3E0;
+  --ink-100: #E3E9F1;
+  --ink-50: #F1F4F9;
+
+  /* Amarillo MEOR */
   --yellow-600: #E0AC00;
   --yellow-500: #FFC400;
-  --yellow-100: #FFF3CC;
+  --yellow-300: #FFDC66;
+  --yellow-100: #FFF4CC;
+
+  /* Meor Cultura */
+  --c-azul: #0072BA;
+  --c-morado: #542375;
+  --c-aqua: #15BBBB;
+  --c-rojo: #C12616;
+  --c-verde: #8CC63F;
+  --c-salmon: #F07F5F;
+  --c-ambar: #FEC24E;
+  --c-azulp: #1E3F8C;
+  --c-rosa: #F6B2B6;
+  --c-bosque: #398563;
+  /* Mismos colores con el nombre del token del tema (áreas del reporte) */
+  --cultura-azul: #0072BA;
+  --cultura-morado: #542375;
+  --cultura-aqua: #15BBBB;
+  --cultura-rojo: #C12616;
+  --cultura-verde: #8CC63F;
+  --cultura-salmon: #F07F5F;
+  --cultura-ambar: #FEC24E;
+  --cultura-azul-profundo: #1E3F8C;
+  --cultura-rosa: #F6B2B6;
+  --cultura-verde-bosque: #398563;
+
+  /* Grises fríos */
   --gray-900: #1E242C;
   --gray-700: #4D5763;
-  --gray-600: #6B7684;
+  --gray-600: #626D7B;
   --gray-500: #8C96A3;
   --gray-400: #AEB7C2;
-  --gray-300: #C9D0D8;
-  --gray-200: #E0E1E2;
-  --gray-100: #EEF0F2;
-  --gray-50: #F6F7F8;
+  --gray-300: #CDD4DD;
+  --gray-200: #E3E7EC;
+  --gray-100: #EEF1F4;
+  --gray-50: #F7F8FA;
   --white: #FFFFFF;
-  --success: #3F7A2A;
-  --success-bg: #E8F1E2;
-  --warning: #8A6400;
-  --warning-bg: #FFF3CC;
-  --danger: #B3261E;
-  --danger-bg: #FBE9E7;
 
-  --surface-page: var(--white);
+  --success: #2E7D4F;
+  --success-bg: #E5F4EC;
+  --warning: #8A6400;
+  --warning-bg: #FFF4CC;
+  --danger: #B3261E;
+  --danger-bg: #FCEAE8;
+
+  /* Compatibilidad con los nombres anteriores */
+  --navy-900: var(--ink-900);
+  --navy-800: var(--ink-800);
+  --navy-700: var(--ink-700);
+  --navy-600: var(--ink-600);
+  --navy-300: var(--ink-300);
+  --navy-100: var(--ink-100);
+  --navy-50: var(--ink-50);
+
+  --canvas: #F3F5F9;
+  --surface-page: var(--canvas);
   --surface-subtle: var(--gray-50);
   --surface-muted: var(--gray-100);
-  --surface-inverse: var(--navy-800);
-  --surface-canvas: #E9ECEF;
-  --text-strong: var(--navy-800);
-  --text-body: var(--gray-900);
+  --surface-card: var(--white);
+  --surface-inverse: var(--ink-800);
+  --surface-canvas: #E8ECF2;
+  --text-strong: var(--ink-800);
+  --text-body: #1C2633;
   --text-muted: var(--gray-600);
   --text-inverse: var(--white);
-  --text-inverse-muted: var(--gray-400);
-  --border-subtle: var(--gray-200);
-  --border-default: var(--gray-300);
-  --border-inverse: rgba(255, 255, 255, .18);
+  --text-inverse-muted: #A9B8CC;
+  --border-subtle: #E4E8EE;
+  --border-default: #D3DAE3;
+  --border-inverse: rgba(255, 255, 255, .14);
   --accent: var(--yellow-500);
 
-  /* Sin Halyard (Adobe Fonts no carga On-Premise) se usa Lato Bold real; Myriad Pro solo trae Regular y su negrita sintética se ve comprimida. */
   --font-display: "halyard-display", "Halyard Display", "Lato", "Helvetica Neue", Arial, sans-serif;
-  --font-sans: "Myriad Pro", "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Lato", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Lato", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
 
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
   --space-6: 32px; --space-7: 48px; --space-8: 64px;
-  --radius-1: 2px;
-  --radius-2: 4px;
-  --shadow-2: 0 8px 24px -8px rgba(20, 45, 78, .18);
-  --shadow-3: 0 24px 48px -16px rgba(12, 28, 51, .28);
-  --ease: cubic-bezier(.2, 0, 0, 1);
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
-  --header-h: 64px;
+
+  --radius-1: 8px;
+  --radius-2: 12px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 28px;
+  --r-pill: 999px;
+
+  --shadow-1: 0 1px 2px rgba(7, 18, 31, .05), 0 2px 6px -2px rgba(7, 18, 31, .06);
+  --shadow-2: 0 12px 28px -12px rgba(7, 18, 31, .22), 0 2px 6px -2px rgba(7, 18, 31, .06);
+  --shadow-3: 0 32px 64px -24px rgba(7, 18, 31, .38), 0 8px 16px -8px rgba(7, 18, 31, .12);
+  --glow-yellow: 0 10px 24px -10px rgba(255, 196, 0, .75);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.5, .64, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --header-h: 0px;
+  --sidebar-w: 248px;
+  --sidebar-compact: 76px;
   --focus-ring: 0 0 0 3px rgba(255, 196, 0, .55);
 }

@@ -49,4 +49,6 @@ def brand_problems(doc: PresentationDocument) -> list[str]:
         for e in s.elements:
             if isinstance(e, IconElement) and e.iconId not in known:
                 problems.append(f"Ícono desconocido {e.iconId!r} en la lámina {s.id}.")
+            if isinstance(e, IconElement) and e.color != "token:yellow":
+                problems.append(f"El ícono {e.name or e.iconId!r} debe ir en amarillo (regla de marca).")
     return problems

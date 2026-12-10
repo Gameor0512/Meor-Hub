@@ -1,0 +1,93 @@
+# Power Meor: compila el instalador de Windows y lo publica para que las apps instaladas
+# se actualicen solas.
+#
+# Se activa con una etiqueta power-meor-vX.Y.Z (ver plataforma-power-meor/local/version.py).
+# "Run workflow" a mano compila sin publicar y deja el instalador como artefacto descargable.
+#
+# Secretos del repositorio (Settings > Secrets and variables > Actions):
+#   TAURI_SIGNING_PRIVATE_KEY           contenido de %USERPROFILE%\.meor\power-meor-updater.key
+#   TAURI_SIGNING_PRIVATE_KEY_PASSWORD  contenido de %USERPROFILE%\.meor\power-meor-updater.password
+#   POWER_MEOR_RELEASES_TOKEN           token fine-grained con Contents: Read and write
+#                                       solo sobre meor-plataforma/power-meor-releases
+name: Power Meor escritorio
+
+on:
+  push:
+    tags: ["power-meor-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: power-meor-escritorio
+  cancel-in-progress: false
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: plataforma-power-meor
+    env:
+      PYTHONUTF8: "1"
+      REPO_VERSIONES: meor-plataforma/power-meor-releases
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Versión y notas
+        run: |
+          $v = (Get-Content escritorio/src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          "VERSION=$v" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          $notas = "Mejoras y correcciones."
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+            if ($tag -ne "power-meor-v$v") {
+              throw "La etiqueta $tag no coincide con la versión $v de tauri.conf.json. Use py local/version.py antes de etiquetar."
+            }
+            git fetch --force origin "refs/tags/${tag}:refs/tags/${tag}"
+            $texto = (git tag -l --format='%(contents)' $tag | Out-String).Trim()
+            if ($texto) { $notas = $texto }
+          }
+          "NOTAS<<FIN_DE_NOTAS`n$notas`nFIN_DE_NOTAS" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Pruebas del servidor
+        working-directory: plataforma-power-meor/backend
+        run: |
+          python -m pip install --quiet -r requirements.txt
+          python -m pytest -q
+
+      - name: Compilar instalador
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { throw "Falta el secreto TAURI_SIGNING_PRIVATE_KEY." }
+          python escritorio/compilar_app.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: power-meor-${{ env.VERSION }}
+          path: plataforma-power-meor/dist/escritorio/
+          retention-days: 14
+
+      - name: Publicar versión
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.POWER_MEOR_RELEASES_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw "Falta el secreto POWER_MEOR_RELEASES_TOKEN." }
+          $archivos = (Get-ChildItem dist/escritorio -File).FullName
+          gh release create "v$env:VERSION" $archivos --repo $env:REPO_VERSIONES --title "Power Meor $env:VERSION" --notes "$env:NOTAS" --latest

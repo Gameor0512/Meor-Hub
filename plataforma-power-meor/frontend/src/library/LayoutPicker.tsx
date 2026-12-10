@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { api, FORMATS, type LayoutInfo } from "../api/client";
+import { api, FORMATS, type LayoutInfo, isLetter, type Family } from "../api/client";
 import { SlideThumb } from "../components/SlideThumb";
 import { useToast } from "../components/Toasts";
 import type { Slide } from "../model/document";
@@ -7,7 +7,7 @@ import { useLayouts } from "./useLibrary";
 
 /** Diálogo para insertar una lámina desde la biblioteca de layouts. */
 export function LayoutPicker({ family, lang, onPick, onBlank, onClose }: {
-  family: "comercial" | "ficha";
+  family: Family;
   lang: "es" | "en";
   onPick: (slide: Slide) => void;
   onBlank: () => void;
@@ -17,8 +17,8 @@ export function LayoutPicker({ family, lang, onPick, onBlank, onClose }: {
   const data = useLayouts(family, lang);
   const [cat, setCat] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
-  const fmt = FORMATS[family === "ficha" ? "letter-portrait" : "wide-16x9"];
-  const unit = family === "ficha" ? "página" : "lámina";
+  const fmt = FORMATS[isLetter(family) ? "letter-portrait" : "wide-16x9"];
+  const unit = isLetter(family) ? "página" : "lámina";
 
   const groups = useMemo(() => {
     const out = new Map<string, LayoutInfo[]>();
@@ -69,7 +69,7 @@ export function LayoutPicker({ family, lang, onPick, onBlank, onClose }: {
             {[...groups.entries()].map(([label, items]) => (
               <section key={label}>
                 <h4 className="layout-group">{label}</h4>
-                <div className={`layout-grid ${family}`}>
+                <div className={`layout-grid ${isLetter(family) ? "ficha" : family}`}>
                   {items.map((l) => (
                     <button key={l.id} className="layout-card" disabled={busy !== null} onClick={() => pick(l)} title={l.description}>
                       <div className="tpl-thumb">{l.slide && <SlideThumb slide={l.slide} format={fmt} fontSetId={l.fontSetId} />}</div>

@@ -181,13 +181,13 @@ export function logoElement(variant: LogoElement["variant"], format: PageFormat)
   return { ...base("logo", v.label, (format.width - width) / 2, (format.height - height) / 2, width, height), type: "logo", variant };
 }
 
-export function iconElement(iconId: string, label: string, format: PageFormat, dark: boolean, at?: { x: number; y: number }): IconElement {
+export function iconElement(iconId: string, label: string, format: PageFormat, _dark: boolean, at?: { x: number; y: number }): IconElement {
   const size = Math.round(format.width / 20);
   return {
     ...base("ico", label, (at?.x ?? format.width / 2) - size / 2, (at?.y ?? format.height / 2) - size / 2, size, size),
     type: "icon",
     iconId,
-    color: dark ? "token:yellow" : "token:navy",
+    color: "token:yellow", // regla de marca: siempre amarillo
     strokeWidth: 2,
   };
 }

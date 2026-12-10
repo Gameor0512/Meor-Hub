@@ -83,6 +83,50 @@
     "green-asg": {
       "value": "#589132",
       "label": "Verde ASG (solo eje ASG)"
+    },
+    "gray-panel": {
+      "value": "#EEF1F5",
+      "label": "Panel claro (reporte)"
+    },
+    "cultura-azul": {
+      "value": "#0072BA",
+      "label": "Cultura · Azul brillante"
+    },
+    "cultura-morado": {
+      "value": "#542375",
+      "label": "Cultura · Morado profundo"
+    },
+    "cultura-aqua": {
+      "value": "#15BBBB",
+      "label": "Cultura · Aqua"
+    },
+    "cultura-rojo": {
+      "value": "#C12616",
+      "label": "Cultura · Rojo intenso"
+    },
+    "cultura-verde": {
+      "value": "#8CC63F",
+      "label": "Cultura · Verde"
+    },
+    "cultura-salmon": {
+      "value": "#F07F5F",
+      "label": "Cultura · Salmón (complementario)"
+    },
+    "cultura-ambar": {
+      "value": "#FEC24E",
+      "label": "Cultura · Ámbar (complementario)"
+    },
+    "cultura-azul-profundo": {
+      "value": "#1E3F8C",
+      "label": "Cultura · Azul profundo (complementario)"
+    },
+    "cultura-rosa": {
+      "value": "#F6B2B6",
+      "label": "Cultura · Rosa (complementario)"
+    },
+    "cultura-verde-bosque": {
+      "value": "#398563",
+      "label": "Cultura · Verde bosque (complementario)"
     }
   },
   "fontSets": {
@@ -208,6 +252,44 @@
           "Arial"
         ],
         "weight": 700
+      }
+    },
+    "reporte": {
+      "label": "Reporte mensual (Lato)",
+      "display": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "subhead": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "body": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 400
+      },
+      "eyebrow": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "numeral": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 900
       }
     }
   },
@@ -386,7 +468,7 @@
     },
     "maxAccentCoverage": 0.05,
     "iconColorOnDark": "yellow",
-    "iconColorOnLight": "navy",
+    "iconColorOnLight": "yellow",
     "logoRecolor": false
   }
 }

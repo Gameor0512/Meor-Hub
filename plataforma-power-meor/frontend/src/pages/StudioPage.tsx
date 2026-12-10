@@ -1,13 +1,15 @@
-import { ArrowDown, ArrowLeft, ArrowUp, Copy, Download, History, Layers, Plus, Shapes, SlidersHorizontal, Sparkles, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, ClipboardList, LayoutDashboard, Copy, Download, History, Layers, Plus, Shapes, SlidersHorizontal, Sparkles, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import { api, type Asset, type Presentation } from "../api/client";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { api, type Asset, type Collab, type Presentation, type SlideStatus } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { BrandIcon } from "../brand/BrandIcon";
 import { resolveColor, useBrand } from "../brand/BrandContext";
 import { SlideThumb } from "../components/SlideThumb";
 import { useToast } from "../components/Toasts";
+import { LoadError } from "../components/LoadError";
 import { AssetPicker } from "../editor/AssetPicker";
+import { ExportDialog } from "../editor/ExportDialog";
 import { ChartDataDialog } from "../editor/ChartDataDialog";
 import { chartElement } from "../editor/chartOps";
 import { insertRow, pasteGrid, setCell, tableElement } from "../editor/tableOps";
@@ -18,14 +20,19 @@ import { InsertBar } from "../editor/InsertBar";
 import { Inspector } from "../editor/Inspector";
 import { LayersPanel } from "../editor/LayersPanel";
 import { align, cloneElements, distribute, els, mapElements, newId, removeElements, reorder, type AlignMode, type LayerMove } from "../editor/ops";
-import { AIPanel } from "../editor/panels/AIPanel";
+import { AssistantPanel, type Finding } from "../editor/panels/AssistantPanel";
 import { VersionsPanel } from "../editor/panels/VersionsPanel";
+import { ReportPanel, STATUS } from "../editor/panels/ReportPanel";
+import { AreaActionBar } from "../editor/panels/AreaActionBar";
 import { useDocumentEditor, type SaveState } from "../editor/useDocumentEditor";
+import { useAreas } from "../library/useLibrary";
+import { AreaProgress } from "../components/PresentationCard";
+import type { CSSProperties } from "react";
 import type { Paragraph, PresentationDocument, Slide, SlideElement } from "../model/document";
 import "../styles/studio.css";
 import "../styles/editor.css";
 
-type Panel = "propiedades" | "capas" | "biblioteca" | "versiones" | "ia";
+type Panel = "propiedades" | "capas" | "biblioteca" | "versiones" | "ia" | "reporte";
 type PickTarget = { mode: "insert"; at?: { x: number; y: number } } | { mode: "replace"; id: string };
 
 function cloneSlide(s: Slide): Slide {
@@ -37,6 +44,8 @@ const isTyping = (t: EventTarget | null) =>
 
 export function StudioPage() {
   const { id } = useParams<{ id: string }>();
+  // ?l=5&panel=reporte abre directo la lámina 5 con el panel de Reporte (enlaces de «Mis pendientes»).
+  const [search] = useSearchParams();
   const nav = useNavigate();
   const toast = useToast();
   const { can } = useAuth();
@@ -45,10 +54,10 @@ export function StudioPage() {
   const ed = useDocumentEditor(id, onError);
   const { doc, presentation: p } = ed;
 
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(() => Math.max(0, (Number(search.get("l")) || 1) - 1));
   const [selection, setSelection] = useState<string[]>([]);
   const [editingText, setEditingText] = useState<string | null>(null);
-  const [panel, setPanel] = useState<Panel>("propiedades");
+  const [panel, setPanel] = useState<Panel>(() => (search.get("panel") === "reporte" ? "reporte" : "propiedades"));
   const [showGuides, setShowGuides] = useState(false);
   const [zoom, setZoom] = useState("fit");
   const [pick, setPick] = useState<PickTarget | null>(null);
@@ -56,6 +65,13 @@ export function StudioPage() {
   const [editingCell, setEditingCell] = useState<{ id: string; r: number; c: number } | null>(null);
   const [selectedCell, setSelectedCell] = useState<{ id: string; r: number; c: number } | null>(null);
   const [chartEditor, setChartEditor] = useState<string | null>(null);
+  const [exporting, setExporting] = useState(false);
+  const [areaFilter, setAreaFilter] = useState("");
+  const areas = useAreas();
+  const areaColor = (id: string | null | undefined) => {
+    const a = areas.find((x) => x.id === id);
+    return a ? `var(--${a.color.replace("token:", "")})` : undefined;
+  };
 
   useEffect(() => {
     // La celda seleccionada solo vale mientras su tabla siga seleccionada.
@@ -80,7 +96,27 @@ export function StudioPage() {
 
   const slide = doc?.slides[Math.min(current, (doc?.slides.length ?? 1) - 1)];
   const format = doc?.format;
-  const editable = !!p?.can_edit && ed.saveState !== "conflicto";
+  // Edita todo quien administra; quien colabora edita solo las láminas de su área que no estén aprobadas.
+  const fullEdit = !!p?.can_edit;
+  const areaEdit = !fullEdit && !!slide?.area && (p?.edit_areas ?? []).includes(slide.area) && slide.status !== "aprobada";
+  const editable = (fullEdit || areaEdit) && ed.saveState !== "conflicto";
+  const isReport = !!doc && (p?.family === "reporte" || doc.slides.some((s) => s.area));
+  // Modo «Mi área»: quien colabora sin administrar ve solo lo que necesita.
+  const collaborator = !fullEdit && (p?.edit_areas ?? []).length > 0;
+  const modeSet = useRef(false);
+  useEffect(() => {
+    if (!p || modeSet.current) return;
+    modeSet.current = true;
+    if (collaborator) {
+      setAreaFilter("mias");
+      if (!search.get("panel")) setPanel("reporte");
+    }
+  }, [p]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [collab, setCollab] = useState<Collab | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  useEffect(() => {
+    if (isReport && p?.id) api.get<Collab>(`/api/presentations/${p.id}/collab`).then(setCollab).catch(() => {});
+  }, [isReport, p?.id]);
   const canEditLocked = can("marca");
   const unit = format?.id === "letter-portrait" ? "página" : "lámina";
 
@@ -231,7 +267,8 @@ export function StudioPage() {
     },
     add: () => {
       setLayoutPicker(false);
-      const blank: Slide = { id: newId("sl"), name: null, layoutId: null, background: { color: "token:white", assetId: null, scrim: null }, elements: [], notes: "", hidden: false };
+      const area = doc?.slides[current]?.area ?? null; // la lámina nueva hereda el área
+      const blank: Slide = { id: newId("sl"), name: null, layoutId: null, background: { color: "token:white", assetId: null, scrim: null }, elements: [], notes: "", hidden: false, area, status: area ? "pendiente" : null };
       ed.commit((d) => ({ ...d, slides: [...d.slides.slice(0, current + 1), blank, ...d.slides.slice(current + 1)] }));
       goSlide(current + 1);
     },
@@ -291,11 +328,31 @@ export function StudioPage() {
     return () => window.removeEventListener("keydown", h);
   }, []);
 
-  if (ed.loadError) return <div className="page"><div className="error-box">{ed.loadError}</div></div>;
+  if (ed.loadError) return <LoadError message={ed.loadError} />;
   if (!p || !doc || !slide || !format) return <div className="page"><p className="eyebrow">Cargando…</p></div>;
 
   const selected = els(slide).filter((e) => selection.includes(e.id));
+  // Avance en vivo por área (reportes colaborativos).
+  const owned = doc.slides.filter((s) => s.area);
+  const liveProgress = owned.length
+    ? owned.reduce(
+        (acc, s) => {
+          const a = (acc.areas[s.area!] ??= [0, 0]);
+          a[1] += 1;
+          if (s.status === "lista" || s.status === "aprobada") { a[0] += 1; acc.listas += 1; }
+          return acc;
+        },
+        { total: owned.length, listas: 0, areas: {} as Record<string, [number, number]> },
+      )
+    : null;
 
+  // Aprobar o devolver: guarda lo pendiente, llama a la API y recarga el documento.
+  async function reviewSlide(action: "aprobar" | "devolver", comment: string) {
+    await ed.flush();
+    await api.post<Presentation>(`/api/presentations/${p!.id}/slides/${slide!.id}/review`, { action, comment: comment || null, revision: ed.revRef.current });
+    ed.reload();
+    api.get<Collab>(`/api/presentations/${p!.id}/collab`).then(setCollab).catch(() => {});
+  }
   async function rename(title: string) {
     const t = title.trim();
     if (!t || t === doc!.meta.title) return;
@@ -312,20 +369,27 @@ export function StudioPage() {
   return (
     <div className="studio">
       <div className="studio-top">
-        <Link to="/" className="icon-btn" title="Volver a presentaciones" onClick={() => void ed.flush()}>
+        <Link to="/presentaciones" className="icon-btn back-btn" title="Volver a presentaciones" onClick={() => void ed.flush()}>
           <ArrowLeft size={18} />
         </Link>
-        <TitleField value={doc.meta.title} disabled={!editable} onCommit={rename} />
+        <TitleField value={doc.meta.title} disabled={!editable || !fullEdit} onCommit={rename} />
         <SaveBadge state={ed.saveState} revision={ed.revision} />
-        {!p.can_edit && <span className="badge badge-muted">Solo lectura</span>}
+        {!fullEdit && ((p.edit_areas ?? []).length > 0
+          ? <span className="badge" title="Puede editar las láminas de sus áreas">Edita: {(p.edit_areas ?? []).map((a) => areas.find((x) => x.id === a)?.name ?? a).join(", ")}</span>
+          : <span className="badge badge-muted">Solo lectura</span>)}
         <div className="spacer" />
+        {isReport && (
+          <Link to={`/p/${p.id}/tablero`} className="btn btn-ghost btn-sm" onClick={() => void ed.flush()} title="Ver el avance de todas las áreas">
+            <LayoutDashboard size={14} /> Tablero
+          </Link>
+        )}
         <button className="btn btn-ghost btn-sm" onClick={duplicatePresentation}>
           <Copy size={14} /> Duplicar
         </button>
         <button className="btn btn-outline btn-sm" onClick={() => setPanel("versiones")}>
           <History size={14} /> Versiones
         </button>
-        <button className="btn btn-accent btn-sm" disabled title="La exportación a PPTX y PDF llega en la Parte 5">
+        <button className="btn btn-accent btn-sm" onClick={() => setExporting(true)} title="Exportar a PPTX o PDF">
           <Download size={14} /> Exportar
         </button>
       </div>
@@ -335,20 +399,44 @@ export function StudioPage() {
           <div className="rail-head">
             <span className="eyebrow">{doc.slides.length} {doc.slides.length === 1 ? unit : `${unit}s`}</span>
             {editable && (
-              <button className="icon-btn" onClick={() => setLayoutPicker(true)} title={`Nueva ${unit} desde la biblioteca`}>
+              <button className="icon-btn add-slide" onClick={() => setLayoutPicker(true)} title={`Nueva ${unit} desde la biblioteca`}>
                 <Plus size={16} />
               </button>
             )}
           </div>
+          {liveProgress && (
+            <div className="rail-areas">
+              <AreaProgress p={liveProgress} compact />
+              <select className="select select-sm" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)} aria-label="Filtrar por área">
+                <option value="">Todas las áreas</option>
+                {(p.edit_areas ?? []).length > 0 && <option value="mias">Solo mis áreas</option>}
+                {areas.map((a) => <option key={a.id} value={a.id}>{a.num} · {a.name}</option>)}
+              </select>
+              <div className="status-legend" aria-label="Estados de las láminas">
+                {(Object.keys(STATUS) as (keyof typeof STATUS)[]).map((k) => (
+                  <span key={k}><i style={{ background: STATUS[k].color }} />{k === "lista" ? "Lista" : STATUS[k].label}</span>
+                ))}
+              </div>
+            </div>
+          )}
           <ol className="rail-list">
-            {doc.slides.map((s, i) => (
+            {doc.slides.map((s, i) => (areaFilter && (areaFilter === "mias" ? !(p.edit_areas ?? []).includes(s.area ?? "") : s.area !== areaFilter) ? null : (
               <li key={s.id}>
-                <button className={`rail-item ${i === current ? "on" : ""}`} onClick={() => goSlide(i)}>
+                <button className={`rail-item ${i === current ? "on" : ""}`} onClick={() => goSlide(i)} style={{ "--area": areaColor(s.area) } as CSSProperties}>
                   <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                  <SlideThumb slide={s} format={format} fontSetId={doc.fontSetId} folio={i + 1} />
+                  <span className="rail-thumb">
+                    <SlideThumb slide={s} format={format} fontSetId={doc.fontSetId} folio={i + 1} />
+                    {s.area && (
+                      <span className="slide-chip" style={{ "--st": STATUS[s.status ?? "pendiente"].color } as CSSProperties}
+                        title={`${areas.find((a) => a.id === s.area)?.name ?? s.area} · ${STATUS[s.status ?? "pendiente"].label}`}>
+                        {s.status === "lista" ? "Lista" : STATUS[s.status ?? "pendiente"].label}
+                      </span>
+                    )}
+                    {!!collab?.openBySlide[s.id] && <span className="slide-comments" title={`${collab.openBySlide[s.id]} comentario(s) abierto(s)`}>{collab.openBySlide[s.id]}</span>}
+                  </span>
                 </button>
               </li>
-            ))}
+            )))}
           </ol>
           {editable && (
             <div className="rail-actions">
@@ -363,6 +451,7 @@ export function StudioPage() {
         <section className="canvas-col">
           <InsertBar
             editable={editable}
+            simple={collaborator}
             canUndo={ed.canUndo}
             canRedo={ed.canRedo}
             onUndo={ed.undo}
@@ -380,6 +469,38 @@ export function StudioPage() {
             zoom={zoom}
             onZoom={setZoom}
           />
+          {isReport && slide.area && (() => {
+            const mineAreas = p.edit_areas ?? [];
+            const isMine = mineAreas.includes(slide.area);
+            const manage = fullEdit;
+            // Siguiente lámina que espera a esta persona (entregar o, si administra, revisar).
+            const waiting = (s: Slide) => (mineAreas.includes(s.area ?? "") && s.status !== "lista" && s.status !== "aprobada") || (manage && s.status === "lista");
+            const order = [...doc.slides.keys()].map((k) => (current + 1 + k) % doc.slides.length).filter((k) => k !== current);
+            const next = order.find((k) => waiting(doc.slides[k]));
+            const a = areas.find((x) => x.id === slide.area);
+            return (
+              <AreaActionBar
+                areaName={a?.name ?? slide.area}
+                areaColor={areaColor(slide.area) ?? "var(--gray-400)"}
+                status={(slide.status ?? "pendiente") as SlideStatus}
+                mine={isMine && editable}
+                manage={manage}
+                busy={reviewing}
+                nextLabel={next === undefined ? null : `Siguiente: ${String(next + 1).padStart(2, "0")}`}
+                onStatus={(st) => {
+                  // Entregar es una decisión: se guarda de inmediato, sin esperar el autoguardado.
+                  commitSlide((s) => ({ ...s, status: st }));
+                  void ed.flush().then(() => toast(st === "lista" ? "Entregada. Quien revisa ya la ve en sus pendientes." : "Lámina reabierta para edición."));
+                }}
+                onApprove={async () => {
+                  setReviewing(true);
+                  try { await reviewSlide("aprobar", ""); toast("Lámina aprobada."); } catch (e) { toast((e as Error).message, "error"); } finally { setReviewing(false); }
+                }}
+                onComment={() => setPanel("reporte")}
+                onNext={() => next !== undefined && goSlide(next)}
+              />
+            );
+          })()}
           <div className="canvas" ref={canvasRef}>
             <div className="canvas-page">
               <EditorCanvas
@@ -414,13 +535,12 @@ export function StudioPage() {
         </section>
 
         <aside className="side">
-          <nav className="side-tabs five" role="tablist">
+          <nav className={`side-tabs ${collaborator ? "three" : isReport ? "six" : "five"}`} role="tablist">
             {([
               ["propiedades", "Propiedades", SlidersHorizontal],
-              ["capas", "Capas", Layers],
-              ["biblioteca", "Íconos", Shapes],
-              ["versiones", "Versiones", History],
+              ...(collaborator ? [] : ([["capas", "Capas", Layers], ["biblioteca", "Íconos", Shapes], ["versiones", "Versiones", History]] as const)),
               ["ia", "Asistente", Sparkles],
+              ...(isReport ? [["reporte", "Reporte", ClipboardList] as const] : []),
             ] as const).map(([k, label, Icon]) => (
               <button key={k} role="tab" aria-selected={panel === k} className={panel === k ? "on" : ""} onClick={() => setPanel(k)}>
                 <Icon size={16} />
@@ -435,6 +555,7 @@ export function StudioPage() {
                 selected={selected}
                 format={format}
                 editable={editable}
+                areaLocked={!fullEdit}
                 canEditLocked={canEditLocked}
                 unit={unit}
                 onElements={(ids, fn, key) => commitSlide((s) => mapElements(s, canEditLocked ? ids : allowed(ids), fn), key)}
@@ -483,12 +604,58 @@ export function StudioPage() {
                 }}
               />
             )}
+            {panel === "reporte" && isReport && (
+              <ReportPanel
+                pres={p}
+                slide={slide}
+                slideEditable={editable}
+                areaFilter={areaFilter}
+                onFilterArea={setAreaFilter}
+                onCollab={setCollab}
+                onStatus={(st) => { commitSlide((s) => ({ ...s, status: st })); void ed.flush(); }}
+                onReview={reviewSlide}
+              />
+            )}
             {panel === "ia" && (
-              <AIPanel
+              <AssistantPanel
+                doc={doc}
                 element={selected.length === 1 ? selected[0] : null}
                 editable={editable && (selected.length !== 1 || allowed([selected[0].id]).length === 1)}
-                language={doc.meta.language}
-                onApply={(text) =>
+                onGoto={(i, elId) => {
+                  goSlide(i);
+                  if (elId) setTimeout(() => setSelection([elId]), 0);
+                }}
+                onFix={(findings: Finding[]) => {
+                  ed.commit((d) => ({
+                    ...d,
+                    slides: d.slides.map((s) => {
+                      const mine = findings.filter((f) => f.slideId === s.id && f.elementId && f.fix);
+                      if (!mine.length) return s;
+                      return {
+                        ...s,
+                        elements: (s.elements as SlideElement[]).map((e) => {
+                          const f = mine.find((x) => x.elementId === e.id);
+                          if (!f || !f.fix || (e.locked && !canEditLocked)) return e;
+                          if (f.fix.type === "paragraphs" && e.type === "text") return { ...e, paragraphs: f.fix.paragraphs as Paragraph[] };
+                          if (f.fix.type === "patch") return { ...e, ...f.fix.patch } as SlideElement;
+                          return e;
+                        }),
+                      };
+                    }),
+                  }));
+                  toast(`Se aplicaron ${findings.length} corrección(es) del Asistente MEOR.`);
+                }}
+                onInsert={(elements, newSlide) => {
+                  if (newSlide) {
+                    const area = slide.area ?? null;
+                    slideOps.insertSlide({ id: newId("sl"), name: "Datos", layoutId: null, background: { color: "token:white", assetId: null, scrim: null },
+                      elements, notes: "", hidden: false, area, status: area ? "pendiente" : null });
+                  } else {
+                    commitSlide((s) => ({ ...s, elements: [...s.elements, ...elements] }));
+                    setSelection(elements.map((e) => e.id));
+                  }
+                }}
+                onApplyText={(text) =>
                   commitSlide((s) =>
                     mapElements(s, allowed(selection), (e) =>
                       e.type === "text"
@@ -502,6 +669,17 @@ export function StudioPage() {
           </div>
         </aside>
       </div>
+
+      {exporting && (
+        <ExportDialog
+          presentationId={p.id}
+          canEdit={editable}
+          pendingPhotos={doc.slides.reduce((n, s) => n + els(s).filter((e) => e.type === "image" && !e.assetId && !e.hidden).length, 0)}
+          beforeExport={ed.flush}
+          onClose={() => setExporting(false)}
+          onVersionCreated={() => setVersionsKey((k) => k + 1)}
+        />
+      )}
 
       {chartEditor && (() => {
         const ch = els(slide).find((e) => e.id === chartEditor);
@@ -520,7 +698,7 @@ export function StudioPage() {
 
       {layoutPicker && (
         <LayoutPicker
-          family={doc.meta.family === "ficha" ? "ficha" : "comercial"}
+          family={doc.meta.family === "ficha" || doc.meta.family === "onepager" || doc.meta.family === "reporte" ? doc.meta.family : "comercial"}
           lang={doc.meta.language}
           onPick={slideOps.insertSlide}
           onBlank={slideOps.add}
@@ -563,20 +741,21 @@ function TitleField({ value, disabled, onCommit }: { value: string; disabled: bo
 
 function SaveBadge({ state, revision }: { state: SaveState; revision: number }) {
   const map: Record<SaveState, [string, string]> = {
-    guardado: ["badge-success", `Guardado · rev. ${revision}`],
+    guardado: ["badge-success", "Guardado"],
     pendiente: ["badge-muted", "Cambios sin guardar"],
     guardando: ["badge-muted", "Guardando…"],
-    error: ["badge-accent", "Error al guardar · reintentará"],
-    conflicto: ["badge-accent", "Conflicto · recargue"],
+    error: ["badge-accent", "Sin conexión · se reintentará"],
+    conflicto: ["badge-accent", "Otra persona hizo cambios · recargue la página"],
   };
   const [cls, label] = map[state];
-  return <span className={`badge ${cls}`}>{label}</span>;
+  return <span className={`badge ${cls}`} title={`Versión de trabajo ${revision}. Los cambios se guardan solos.`} data-rev={revision}>{label}</span>;
 }
 
-function IconLibrary({ editable, dark, onInsert }: { editable: boolean; dark: boolean; onInsert: (id: string, label: string) => void }) {
+function IconLibrary({ editable, onInsert }: { editable: boolean; dark: boolean; onInsert: (id: string, label: string) => void }) {
+  const dark = true; // los íconos se muestran sobre navy para apreciar el amarillo
   const { theme, icons } = useBrand();
   const [q, setQ] = useState("");
-  const color = dark ? "token:yellow" : "token:navy";
+  const color = "token:yellow"; // regla de marca: siempre amarillo
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     return (icons?.icons ?? []).filter((i) => !t || i.label.es.toLowerCase().includes(t) || i.label.en.toLowerCase().includes(t) || i.keywords.some((k) => k.includes(t)));
@@ -586,7 +765,7 @@ function IconLibrary({ editable, dark, onInsert }: { editable: boolean; dark: bo
       <div>
         <span className="eyebrow">Íconos MEOR</span>
         <p className="muted-note" style={{ marginTop: 8 }}>
-          El centro de la {"lámina"} es {dark ? "oscuro: se insertan en amarillo" : "claro: se insertan en navy"}. Puede cambiar el color en Propiedades.
+          Regla de marca: el contorno siempre es amarillo, sobre fondo claro u oscuro.
         </p>
       </div>
       <input className="input" placeholder="Buscar ícono" value={q} onChange={(e) => setQ(e.target.value)} />

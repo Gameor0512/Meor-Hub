@@ -9,6 +9,9 @@ export default defineConfig({
     port: 5173,
     proxy: { "/api": { target: apiTarget, changeOrigin: false } },
     // En Docker sobre Windows los cambios de archivos no llegan por eventos.
-    watch: process.env.VITE_USE_POLLING ? { usePolling: true, interval: 300 } : undefined,
+    // Sondeo moderado: cada 300 ms consumía ~90 % de un núcleo sin hacer nada.
+    watch: process.env.VITE_USE_POLLING
+      ? { usePolling: true, interval: 1000, binaryInterval: 5000, ignored: ["**/node_modules/**", "**/dist/**", "**/public/**"] }
+      : undefined,
   },
 });

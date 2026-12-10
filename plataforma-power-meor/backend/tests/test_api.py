@@ -109,7 +109,7 @@ def test_library_and_ai(client):
     assert len(icons["icons"]) >= 40
     assert client.get("/api/library/themes/meor-brandbook").json()["colors"]["navy"]["value"] == "#22263E"
     r = client.post("/api/ai/rewrite", json={"text": "hola mundo!", "maxWords": 5}, headers=H)
-    assert r.json()["simulated"] is True and "!" not in r.json()["text"]
+    assert r.json()["simulated"] is False and "!" not in r.json()["text"]
 
 
 def test_locked_elements_protected(client):

@@ -8,7 +8,7 @@ export type Themeid = string;
 export type Fontsetid = string;
 export type Title = string;
 export type Subtitle = string | null;
-export type Family = "comercial" | "ficha" | "libre";
+export type Family = "comercial" | "ficha" | "reporte" | "onepager" | "libre";
 export type Language = "es" | "en";
 export type Id1 = string;
 export type Name = string | null;
@@ -279,6 +279,14 @@ export type Elements = (
 export type Notes = string;
 export type Hidden7 = boolean;
 /**
+ * Área responsable de la lámina (reportes colaborativos).
+ */
+export type Area = string | null;
+/**
+ * Avance del área sobre la lámina. «aprobada» solo la asigna quien revisa el reporte.
+ */
+export type Status = ("pendiente" | "en-proceso" | "lista" | "aprobada") | null;
+/**
  * @maxItems 500
  */
 export type Slides = Slide[];
@@ -310,6 +318,8 @@ export interface Slide {
   elements: Elements;
   notes: Notes;
   hidden: Hidden7;
+  area: Area;
+  status: Status;
 }
 export interface Background {
   color: Color;

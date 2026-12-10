@@ -1,5 +1,38 @@
 {
   "redirects": [
-    { "source": "/agua", "destination": "https://claude.ai/artifact/2B6std5ovgJUFdjwZokMk1", "permanent": false }
+    {
+      "source": "/agua",
+      "destination": "https://claude.ai/artifact/2B6std5ovgJUFdjwZokMk1",
+      "permanent": false
+    },
+    {
+      "source": "/recibos-luz",
+      "destination": "/recibos/",
+      "permanent": false
+    },
+    {
+      "source": "/recibos-luz/(.*)",
+      "destination": "/recibos/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
   ]
 }

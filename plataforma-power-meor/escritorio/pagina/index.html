@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Meor</title>
+<style>
+  :root { --navy: #22263e; --navy-2: #2d3252; --amarillo: #ffcc03; --gris: #aeb7c2; --linea: rgba(255,255,255,.12); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--navy); color: #fff;
+    font-family: "Lato", "Segoe UI", system-ui, sans-serif;
+    display: grid; place-items: center; user-select: none; cursor: default;
+  }
+  main { width: min(560px, 90vw); text-align: center; }
+  img { width: 72px; height: 72px; display: block; margin: 0 auto 28px; }
+  h1 { font-family: "Outfit", "Lato", "Segoe UI", sans-serif; font-weight: 600; font-size: 28px; letter-spacing: .2px; }
+  .regla { width: 40px; height: 3px; background: var(--amarillo); margin: 16px auto 22px; }
+  p { color: var(--gris); font-size: 15px; line-height: 1.6; }
+  .barra { position: relative; height: 2px; background: var(--linea); overflow: hidden; margin: 30px auto 0; width: 220px; }
+  .barra::after {
+    content: ""; position: absolute; inset: 0 auto 0 0; width: 35%; background: var(--amarillo);
+    animation: avance 1.4s cubic-bezier(.4,0,.2,1) infinite;
+  }
+  @keyframes avance { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
+  #nota { margin-top: 22px; font-size: 13px; }
+  .falla { display: none; text-align: left; }
+  .falla h1 { text-align: center; }
+  pre {
+    margin: 4px 0 24px; padding: 16px 18px; background: var(--navy-2); border: 1px solid var(--linea);
+    color: #e6e9ef; font: 13px/1.55 "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; word-break: break-word;
+    max-height: 40vh; overflow: auto; user-select: text; cursor: text;
+  }
+  .acciones { display: flex; justify-content: center; }
+  button {
+    font: 600 14px "Lato", "Segoe UI", sans-serif; border: 0; border-radius: 2px; cursor: pointer;
+    background: var(--amarillo); color: var(--navy); padding: 11px 26px; transition: filter .15s;
+  }
+  button:hover { filter: brightness(1.06); }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .ayuda { margin-top: 18px; text-align: center; font-size: 13px; }
+  body.error .cargando { display: none; }
+  body.error .falla { display: block; }
+  @media (prefers-reduced-motion: reduce) { .barra::after { animation-duration: 4s; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="cargando" aria-live="polite">
+    <img src="icono.png" alt="">
+    <h1>Power Meor</h1>
+    <div class="regla"></div>
+    <p>Abriendo tu espacio de trabajo.</p>
+    <div class="barra" role="progressbar" aria-label="Abriendo Power Meor"></div>
+    <p id="nota" hidden>La primera apertura después de instalar o actualizar tarda un poco más.</p>
+  </section>
+  <section class="falla" role="alert">
+    <img src="icono.png" alt="">
+    <h1>No fue posible abrir Power Meor</h1>
+    <div class="regla"></div>
+    <pre id="detalle"></pre>
+    <div class="acciones"><button id="reintentar" type="button">Reintentar</button></div>
+    <p class="ayuda">Si el problema continúa, comparte este mensaje con el área de sistemas.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

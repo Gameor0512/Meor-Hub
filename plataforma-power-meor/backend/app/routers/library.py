@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, Response
 
 from ..auth import CurrentUser
 from ..library.base import CATEGORIES, LAYOUTS
-from ..library.registry import TEMPLATES, build_slide, layout_info, template_info
+from ..library.registry import TEMPLATES, areas_info, build_slide, layout_info, template_info
 from ..services.brand import brand_dir, load_icons, load_theme
 
 router = APIRouter(prefix="/api/library", tags=["library"])
@@ -86,3 +86,9 @@ def layout_slide(family: str, name: str, user: CurrentUser, lang: str = "es") ->
 def templates(user: CurrentUser, family: str | None = None, lang: str = "es") -> list[dict]:
     lang = _lang(lang)
     return [template_info(t, lang) for t in TEMPLATES.values() if not family or t.family == family]
+
+
+@router.get("/areas")
+def areas(user: CurrentUser, lang: str = "es") -> list[dict]:
+    """Áreas que colaboran en el reporte mensual (con su color de la paleta Cultura)."""
+    return areas_info(_lang(lang))
