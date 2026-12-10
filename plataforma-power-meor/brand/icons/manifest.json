@@ -1,0 +1,1141 @@
+{
+  "version": 1,
+  "grid": 48,
+  "strokeWidth": 2,
+  "rules": {
+    "style": "Solo contorno, puntas y uniones redondeadas, sin relleno.",
+    "colorOnDark": "token:yellow",
+    "colorOnLight": "token:navy"
+  },
+  "categories": {
+    "inmueble": {
+      "es": "Inmueble",
+      "en": "Building"
+    },
+    "infraestructura": {
+      "es": "Infraestructura",
+      "en": "Infrastructure"
+    },
+    "ubicacion": {
+      "es": "Ubicación",
+      "en": "Location"
+    },
+    "one-hub": {
+      "es": "One Hub Solution",
+      "en": "One Hub Solution"
+    },
+    "asg": {
+      "es": "ASG",
+      "en": "ESG"
+    },
+    "contacto": {
+      "es": "Contacto",
+      "en": "Contact"
+    }
+  },
+  "icons": [
+    {
+      "id": "nave-industrial",
+      "label": {
+        "es": "Nave industrial",
+        "en": "Industrial building"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "nave",
+        "warehouse",
+        "bodega",
+        "edificio",
+        "gla"
+      ],
+      "paths": [
+        "M4 42h40",
+        "M7 42V20l17-10 17 10v22",
+        "M12 42V31h9v11",
+        "M12 35.5h9",
+        "M27 42V31h9v11",
+        "M27 35.5h9"
+      ],
+      "transform": null
+    },
+    {
+      "id": "fabrica-engrane",
+      "label": {
+        "es": "Manufactura",
+        "en": "Manufacturing"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "fábrica",
+        "industria",
+        "operación",
+        "engrane",
+        "factory"
+      ],
+      "paths": [
+        "M11 16V4h4v12",
+        "M15 16V9l7 3.5V9l7 3.5V9l7 3.5V16",
+        "M8 16h32v3H8z",
+        "M41 25A17 17 0 0 1 40.87 27.07L37.25 27.58A13.5 13.5 0 0 1 35.19 32.55L37.4 35.47A17 17 0 0 1 34.47 38.4L31.55 36.19A13.5 13.5 0 0 1 26.58 38.25L26.07 41.87A17 17 0 0 1 21.93 41.87L21.42 38.25A13.5 13.5 0 0 1 16.45 36.19L13.53 38.4A17 17 0 0 1 10.6 35.47L12.81 32.55A13.5 13.5 0 0 1 10.75 27.58L7.13 27.07A17 17 0 0 1 7 25Z",
+        "M17 25a7 7 0 0 0 14 0"
+      ],
+      "transform": null
+    },
+    {
+      "id": "anden-carga",
+      "label": {
+        "es": "Andenes de carga",
+        "en": "Dock doors"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "andén",
+        "dock",
+        "puerta",
+        "cortina",
+        "carga"
+      ],
+      "paths": [
+        "M4 42h40",
+        "M8 42V8h32v34",
+        "M14 42V16h20v26",
+        "M14 23h20",
+        "M14 30h20",
+        "M11 36v5",
+        "M37 36v5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "rampa",
+      "label": {
+        "es": "Rampa",
+        "en": "Drive-in ramp"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "rampa",
+        "drive-in",
+        "acceso",
+        "ramp"
+      ],
+      "paths": [
+        "M4 42h40",
+        "M42 42V12",
+        "M6 42l22-12h14",
+        "M30 30V18h12"
+      ],
+      "transform": null
+    },
+    {
+      "id": "altura-libre",
+      "label": {
+        "es": "Altura libre",
+        "en": "Clear height"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "altura",
+        "clear height",
+        "libre",
+        "metros"
+      ],
+      "paths": [
+        "M6 6h36",
+        "M6 42h36",
+        "M24 12v24",
+        "M19 16l5-5 5 5",
+        "M19 32l5 5 5-5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "superficie",
+      "label": {
+        "es": "Superficie",
+        "en": "Area"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "m²",
+        "área",
+        "superficie",
+        "sf",
+        "gla"
+      ],
+      "paths": [
+        "M14 14h28v28H14z",
+        "M14 6h28",
+        "M14 4v4",
+        "M42 4v4",
+        "M6 14v28",
+        "M4 14h4",
+        "M4 42h4"
+      ],
+      "transform": null
+    },
+    {
+      "id": "terreno",
+      "label": {
+        "es": "Terreno",
+        "en": "Land"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "terreno",
+        "land",
+        "predio",
+        "lote"
+      ],
+      "paths": [
+        "M8 15 22 8l18 8-4 24-24 2z",
+        "M5.5 15a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z",
+        "M19.5 8a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z",
+        "M37.5 16a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z",
+        "M33.5 40a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z",
+        "M9.5 42a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "piso-concreto",
+      "label": {
+        "es": "Piso de concreto",
+        "en": "Concrete floor"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "piso",
+        "losa",
+        "concreto",
+        "floor",
+        "slab"
+      ],
+      "paths": [
+        "M4 28l20-10 20 10-20 10z",
+        "M4 28v6l20 10 20-10v-6",
+        "M24 38v6"
+      ],
+      "transform": null
+    },
+    {
+      "id": "techo-tragaluz",
+      "label": {
+        "es": "Techo con tragaluces",
+        "en": "Roof with skylights"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "techo",
+        "roof",
+        "tragaluz",
+        "skylight",
+        "luz natural"
+      ],
+      "paths": [
+        "M19.5 13a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z",
+        "M24 3v2",
+        "M14 13h2",
+        "M32 13h2",
+        "M17 6l1.4 1.4",
+        "M31 6l-1.4 1.4",
+        "M4 42l20-14 20 14",
+        "M11 37.1V42",
+        "M37 37.1V42"
+      ],
+      "transform": null
+    },
+    {
+      "id": "muros",
+      "label": {
+        "es": "Muros",
+        "en": "Walls"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "muro",
+        "block",
+        "panel",
+        "wall",
+        "tilt-up"
+      ],
+      "paths": [
+        "M6 10h36v28H6z",
+        "M6 19.33h36",
+        "M6 28.67h36",
+        "M18 10v9.33",
+        "M30 10v9.33",
+        "M12 19.33v9.34",
+        "M24 19.33v9.34",
+        "M36 19.33v9.34",
+        "M18 28.67V38",
+        "M30 28.67V38"
+      ],
+      "transform": null
+    },
+    {
+      "id": "estructura",
+      "label": {
+        "es": "Estructura",
+        "en": "Structure"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "estructura",
+        "acero",
+        "armadura",
+        "steel",
+        "truss"
+      ],
+      "paths": [
+        "M6 34h36",
+        "M6 18h36",
+        "M6 18v16",
+        "M42 18v16",
+        "M6 34l9-16 9 16 9-16 9 16",
+        "M10 34v8",
+        "M38 34v8"
+      ],
+      "transform": null
+    },
+    {
+      "id": "grua",
+      "label": {
+        "es": "Grúa viajera",
+        "en": "Overhead crane"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "grúa",
+        "crane",
+        "puente grúa",
+        "carga"
+      ],
+      "paths": [
+        "M4 10h40",
+        "M8 10v32",
+        "M40 10v32",
+        "M19 10v6h10v-6",
+        "M24 16v13",
+        "M24 29a4 4 0 1 1-4 4"
+      ],
+      "transform": null
+    },
+    {
+      "id": "oficinas",
+      "label": {
+        "es": "Oficinas",
+        "en": "Offices"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "oficinas",
+        "office",
+        "mezzanine"
+      ],
+      "paths": [
+        "M6 42h36",
+        "M12 42V6h24v36",
+        "M18 12h4v4h-4z",
+        "M26 12h4v4h-4z",
+        "M18 20h4v4h-4z",
+        "M26 20h4v4h-4z",
+        "M18 28h4v4h-4z",
+        "M26 28h4v4h-4z",
+        "M21 42v-5h6v5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "claro",
+      "label": {
+        "es": "Claro entre columnas",
+        "en": "Bay size"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "claro",
+        "bay",
+        "columnas",
+        "crujía",
+        "modulación"
+      ],
+      "paths": [
+        "M7.5 7.5h5v5h-5z",
+        "M7.5 21.5h5v5h-5z",
+        "M7.5 35.5h5v5h-5z",
+        "M21.5 7.5h5v5h-5z",
+        "M21.5 21.5h5v5h-5z",
+        "M21.5 35.5h5v5h-5z",
+        "M35.5 7.5h5v5h-5z",
+        "M35.5 21.5h5v5h-5z",
+        "M35.5 35.5h5v5h-5z",
+        "M12.5 10H21.5",
+        "M10 12.5V21.5",
+        "M26.5 10H35.5",
+        "M10 26.5V35.5",
+        "M12.5 24H21.5",
+        "M24 12.5V21.5",
+        "M26.5 24H35.5",
+        "M24 26.5V35.5",
+        "M12.5 38H21.5",
+        "M38 12.5V21.5",
+        "M26.5 38H35.5",
+        "M38 26.5V35.5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "estacionamiento",
+      "label": {
+        "es": "Estacionamiento",
+        "en": "Parking"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "estacionamiento",
+        "parking",
+        "cajones"
+      ],
+      "paths": [
+        "M8 8h32v32H8z",
+        "M19 34V14h7a6 6 0 0 1 0 12h-7"
+      ],
+      "transform": null
+    },
+    {
+      "id": "seguridad",
+      "label": {
+        "es": "Seguridad",
+        "en": "Security"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "seguridad",
+        "caseta",
+        "vigilancia",
+        "security"
+      ],
+      "paths": [
+        "M24 4l16 6v12c0 10-7 17-16 22C15 39 8 32 8 22V10z",
+        "M17 23l5 5 9-10"
+      ],
+      "transform": null
+    },
+    {
+      "id": "proteccion-incendios",
+      "label": {
+        "es": "Protección contra incendios",
+        "en": "Fire protection"
+      },
+      "category": "inmueble",
+      "keywords": [
+        "incendio",
+        "extintor",
+        "fire",
+        "hidrante",
+        "rociadores"
+      ],
+      "paths": [
+        "M17 42V22a6 6 0 0 1 12 0v20z",
+        "M21 16v-4h4v4",
+        "M18 12h10",
+        "M25 12h6a5 5 0 0 1 5 5v7",
+        "M17 30h12"
+      ],
+      "transform": null
+    },
+    {
+      "id": "energia",
+      "label": {
+        "es": "Energía",
+        "en": "Power"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "energía",
+        "kva",
+        "electricidad",
+        "power",
+        "rayo"
+      ],
+      "paths": [
+        "M27 4 11 27h12l-3 17 17-24H25l2-16z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "subestacion",
+      "label": {
+        "es": "Subestación",
+        "en": "Substation"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "subestación",
+        "torre",
+        "alta tensión",
+        "substation"
+      ],
+      "paths": [
+        "M20 8 14 44",
+        "M28 8 34 44",
+        "M20 8h8",
+        "M8 14h32",
+        "M10 14v4",
+        "M38 14v4",
+        "M17.33 24H30.67",
+        "M15.5 35H32.5",
+        "M17.33 24L32.5 35",
+        "M30.67 24L15.5 35"
+      ],
+      "transform": null
+    },
+    {
+      "id": "agua",
+      "label": {
+        "es": "Agua",
+        "en": "Water"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "agua",
+        "water",
+        "suministro"
+      ],
+      "paths": [
+        "M24 5c-7 10-12 16-12 23a12 12 0 0 0 24 0c0-7-5-13-12-23z",
+        "M18.5 30a5.5 5.5 0 0 0 5.5 5.5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "drenaje",
+      "label": {
+        "es": "Drenaje",
+        "en": "Sewer"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "drenaje",
+        "sewer",
+        "tubería",
+        "servicios"
+      ],
+      "paths": [
+        "M6 12h20a10 10 0 0 1 10 10v10",
+        "M6 20h20a2 2 0 0 1 2 2v10",
+        "M4 9v14",
+        "M25 32h14",
+        "M32 37c-1.5 2-2.5 3.2-2.5 4.5a2.5 2.5 0 0 0 5 0c0-1.3-1-2.5-2.5-4.5z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "gas",
+      "label": {
+        "es": "Gas natural",
+        "en": "Natural gas"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "gas",
+        "flama",
+        "combustible"
+      ],
+      "paths": [
+        "M24 4c2 8 12 12 12 24a12 12 0 0 1-24 0c0-6 3-9 6-12 0 4 2 6 4 7 0-7 0-13 2-19z",
+        "M24 44a5 5 0 0 1-5-5c0-3 3-5 5-8 2 3 5 5 5 8a5 5 0 0 1-5 5z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "telecom",
+      "label": {
+        "es": "Telecomunicaciones",
+        "en": "Telecom"
+      },
+      "category": "infraestructura",
+      "keywords": [
+        "fibra",
+        "internet",
+        "telecom",
+        "conectividad"
+      ],
+      "paths": [
+        "M21.5 21a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0z",
+        "M24 23.5V42",
+        "M17 42h14",
+        "M18.5 15.5a8 8 0 0 0 0 11",
+        "M29.5 15.5a8 8 0 0 1 0 11",
+        "M13 10a15.5 15.5 0 0 0 0 22",
+        "M35 10a15.5 15.5 0 0 1 0 22"
+      ],
+      "transform": null
+    },
+    {
+      "id": "carretera",
+      "label": {
+        "es": "Carretera",
+        "en": "Highway"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "carretera",
+        "autopista",
+        "highway",
+        "vialidad"
+      ],
+      "paths": [
+        "M16 6 11 42",
+        "M32 6l5 36",
+        "M24 7v4",
+        "M24 16v4",
+        "M24 25v4",
+        "M24 34v6"
+      ],
+      "transform": null
+    },
+    {
+      "id": "ubicacion",
+      "label": {
+        "es": "Ubicación",
+        "en": "Location"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "ubicación",
+        "location",
+        "pin",
+        "mapa"
+      ],
+      "paths": [
+        "M24 44s14-12 14-24a14 14 0 0 0-28 0c0 12 14 24 14 24z",
+        "M19 20a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "frontera",
+      "label": {
+        "es": "Cruce fronterizo",
+        "en": "Border crossing"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "frontera",
+        "border",
+        "garita",
+        "aduana",
+        "cruce"
+      ],
+      "paths": [
+        "M8 44h8",
+        "M12 44V16",
+        "M12 18h30v6H12z",
+        "M20 24l4-6",
+        "M28 24l4-6",
+        "M36 24l4-6"
+      ],
+      "transform": null
+    },
+    {
+      "id": "aeropuerto",
+      "label": {
+        "es": "Aeropuerto",
+        "en": "Airport"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "aeropuerto",
+        "airport",
+        "avión",
+        "carga aérea"
+      ],
+      "paths": [
+        "M24 4c2 0 3 3 3 6v8l15 9v4l-15-4v9l5 4v3l-8-2-8 2v-3l5-4v-9L6 31v-4l15-9v-8c0-3 1-6 3-6z"
+      ],
+      "transform": "rotate(45 24 24)"
+    },
+    {
+      "id": "puerto",
+      "label": {
+        "es": "Puerto marítimo",
+        "en": "Seaport"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "puerto",
+        "port",
+        "barco",
+        "marítimo"
+      ],
+      "paths": [
+        "M4 28h40l-5 10H9z",
+        "M12 28V18h12v10",
+        "M16 18v-6h4v6",
+        "M28 28v-6h10v6",
+        "M33 22v6",
+        "M6 44c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"
+      ],
+      "transform": null
+    },
+    {
+      "id": "ferrocarril",
+      "label": {
+        "es": "Ferrocarril",
+        "en": "Railroad"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "tren",
+        "ferrocarril",
+        "rail",
+        "spur"
+      ],
+      "paths": [
+        "M12 6h24a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z",
+        "M8 21h32",
+        "M14 12h20",
+        "M14 28.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "M30 28.5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z",
+        "M16 36l-6 8",
+        "M32 36l6 8",
+        "M13 40h22"
+      ],
+      "transform": null
+    },
+    {
+      "id": "mano-de-obra",
+      "label": {
+        "es": "Mano de obra",
+        "en": "Labor"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "talento",
+        "personal",
+        "labor",
+        "empleo",
+        "gente"
+      ],
+      "paths": [
+        "M12 15a6 6 0 1 0 12 0a6 6 0 1 0 -12 0z",
+        "M6 40v-3a10 10 0 0 1 10-10h4a10 10 0 0 1 10 10v3",
+        "M28 17a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z",
+        "M33 27h1a9 9 0 0 1 9 9v4"
+      ],
+      "transform": null
+    },
+    {
+      "id": "cluster",
+      "label": {
+        "es": "Clúster consolidado",
+        "en": "Established cluster"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "clúster",
+        "cluster",
+        "líder",
+        "podio"
+      ],
+      "paths": [
+        "M4 42h40",
+        "M7 42V32h11v10",
+        "M18 42V24h12v18",
+        "M30 42V35h11v7",
+        "M24 5.5L25.65 9.73L30.18 9.99L26.66 12.87L27.82 17.26L24 14.8L20.18 17.26L21.34 12.87L17.82 9.99L22.35 9.73Z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "tiempo",
+      "label": {
+        "es": "Tiempo de traslado",
+        "en": "Travel time"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "tiempo",
+        "minutos",
+        "reloj",
+        "time"
+      ],
+      "paths": [
+        "M6 24a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z",
+        "M24 13v11l7 5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "mapa",
+      "label": {
+        "es": "Mapa",
+        "en": "Map"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "mapa",
+        "map",
+        "zona",
+        "submercado"
+      ],
+      "paths": [
+        "M4 10l12-4 16 6 12-4v30l-12 4-16-6-12 4z",
+        "M16 6v30",
+        "M32 12v30"
+      ],
+      "transform": null
+    },
+    {
+      "id": "camion",
+      "label": {
+        "es": "Autotransporte",
+        "en": "Trucking"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "camión",
+        "truck",
+        "transporte",
+        "tráiler"
+      ],
+      "paths": [
+        "M4 34V12h26v22",
+        "M30 34V20h8l6 8v6",
+        "M4 34h4",
+        "M16 34h16",
+        "M40 34h4",
+        "M8 38a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z",
+        "M32 38a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "global",
+      "label": {
+        "es": "Mercados",
+        "en": "Markets"
+      },
+      "category": "ubicacion",
+      "keywords": [
+        "global",
+        "mercados",
+        "internacional",
+        "mundo"
+      ],
+      "paths": [
+        "M6 24a18 18 0 1 0 36 0a18 18 0 1 0 -36 0z",
+        "M6 24h36",
+        "M24 6c-6 5-8 11-8 18s2 13 8 18c6-5 8-11 8-18s-2-13-8-18z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "permisos",
+      "label": {
+        "es": "Permisos",
+        "en": "Permits"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "permisos",
+        "licencias",
+        "cumplimiento",
+        "permits",
+        "trámites"
+      ],
+      "paths": [
+        "M12 4h16l10 10v30H12z",
+        "M28 4v10h10",
+        "M18 28l5 5 9-10"
+      ],
+      "transform": null
+    },
+    {
+      "id": "logistica",
+      "label": {
+        "es": "Logística",
+        "en": "Logistics"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "logística",
+        "cajas",
+        "cadena de suministro",
+        "smart logistics"
+      ],
+      "paths": [
+        "M6 26h16v16H6z",
+        "M26 26h16v16H26z",
+        "M16 10h16v16H16z",
+        "M14 26v5",
+        "M34 26v5",
+        "M24 10v5"
+      ],
+      "transform": null
+    },
+    {
+      "id": "comunidad",
+      "label": {
+        "es": "Comunidad",
+        "en": "Community"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "comunidad",
+        "red",
+        "networking",
+        "integrated community"
+      ],
+      "paths": [
+        "M18.5 24a5.5 5.5 0 1 0 11 0a5.5 5.5 0 1 0 -11 0z",
+        "M5.5 11a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z",
+        "M19.84 20.4L11.64 13.29",
+        "M35.5 11a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z",
+        "M28.16 20.4L36.36 13.29",
+        "M5.5 37a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z",
+        "M19.84 27.6L11.64 34.71",
+        "M35.5 37a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0z",
+        "M28.16 27.6L36.36 34.71"
+      ],
+      "transform": null
+    },
+    {
+      "id": "soporte",
+      "label": {
+        "es": "Soporte",
+        "en": "Support"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "soporte",
+        "atención",
+        "business support",
+        "servicio"
+      ],
+      "paths": [
+        "M9 26v-2a15 15 0 0 1 30 0v2",
+        "M6 26h6v12H6z",
+        "M36 26h6v12h-6z",
+        "M39 38v2a4 4 0 0 1-4 4h-7"
+      ],
+      "transform": null
+    },
+    {
+      "id": "contrato",
+      "label": {
+        "es": "Contrato",
+        "en": "Lease"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "contrato",
+        "arrendamiento",
+        "lease",
+        "firma"
+      ],
+      "paths": [
+        "M38 20v-8l-8-8H10v40h14",
+        "M30 4v8h8",
+        "M16 16h14",
+        "M16 22h14",
+        "M16 28h8",
+        "M28 40l10-10 4 4-10 10h-4z",
+        "M14 38c2-3 4-3 5 0s3 2 4 0"
+      ],
+      "transform": null
+    },
+    {
+      "id": "inversion",
+      "label": {
+        "es": "Inversión",
+        "en": "Investment"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "inversión",
+        "rendimiento",
+        "crecimiento",
+        "moic",
+        "investment"
+      ],
+      "paths": [
+        "M6 6v36h36",
+        "M12 32l8-8 6 6 12-14",
+        "M32 16h6v6"
+      ],
+      "transform": null
+    },
+    {
+      "id": "llave",
+      "label": {
+        "es": "Entrega inmediata",
+        "en": "Ready to occupy"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "llave",
+        "entrega",
+        "listo hoy",
+        "disponible",
+        "key"
+      ],
+      "paths": [
+        "M8 32a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z",
+        "M21.7 26.3 40 8",
+        "M34 14l4 4",
+        "M29 19l3 3"
+      ],
+      "transform": null
+    },
+    {
+      "id": "bts",
+      "label": {
+        "es": "A la medida (BTS)",
+        "en": "Build to suit"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "bts",
+        "a la medida",
+        "proyecto",
+        "diseño",
+        "build to suit"
+      ],
+      "paths": [
+        "M8 40V10l30 30z",
+        "M14 34V24l10 10z",
+        "M8 16h4",
+        "M8 22h4",
+        "M8 28h4",
+        "M30 18l10-10 4 4-10 10-5 1z"
+      ],
+      "transform": null
+    },
+    {
+      "id": "calendario",
+      "label": {
+        "es": "Disponibilidad",
+        "en": "Availability"
+      },
+      "category": "one-hub",
+      "keywords": [
+        "fecha",
+        "disponible",
+        "calendario",
+        "availability"
+      ],
+      "paths": [
+        "M6 10h36v32H6z",
+        "M6 18h36",
+        "M16 6v8",
+        "M32 6v8",
+        "M18 30l4 4 8-8"
+      ],
+      "transform": null
+    },
+    {
+      "id": "panel-solar",
+      "label": {
+        "es": "Energía solar",
+        "en": "Solar power"
+      },
+      "category": "asg",
+      "keywords": [
+        "solar",
+        "panel",
+        "renovable",
+        "asg"
+      ],
+      "paths": [
+        "M10 10h28l6 20H4z",
+        "M7 20h34",
+        "M19.33 10l-2 20",
+        "M28.67 10l2 20",
+        "M24 30v10",
+        "M16 42h16"
+      ],
+      "transform": null
+    },
+    {
+      "id": "sustentabilidad",
+      "label": {
+        "es": "Sustentabilidad",
+        "en": "Sustainability"
+      },
+      "category": "asg",
+      "keywords": [
+        "hoja",
+        "verde",
+        "asg",
+        "esg",
+        "ambiental"
+      ],
+      "paths": [
+        "M40 8C20 8 8 18 8 32c0 4 1 6 2 8 2-1 4-2 8-2 14 0 22-12 22-30z",
+        "M10 40c6-10 14-18 24-24"
+      ],
+      "transform": null
+    },
+    {
+      "id": "usuario",
+      "label": {
+        "es": "Contacto",
+        "en": "Contact"
+      },
+      "category": "contacto",
+      "keywords": [
+        "usuario",
+        "persona",
+        "contacto",
+        "broker"
+      ],
+      "paths": [
+        "M16 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z",
+        "M8 42v-2a12 12 0 0 1 12-12h8a12 12 0 0 1 12 12v2"
+      ],
+      "transform": null
+    },
+    {
+      "id": "telefono",
+      "label": {
+        "es": "Teléfono",
+        "en": "Phone"
+      },
+      "category": "contacto",
+      "keywords": [
+        "teléfono",
+        "celular",
+        "phone",
+        "llamar"
+      ],
+      "paths": [
+        "M14 4h20v40H14z",
+        "M14 10h20",
+        "M14 36h20",
+        "M22 40h4"
+      ],
+      "transform": null
+    },
+    {
+      "id": "correo",
+      "label": {
+        "es": "Correo",
+        "en": "Email"
+      },
+      "category": "contacto",
+      "keywords": [
+        "correo",
+        "email",
+        "mail"
+      ],
+      "paths": [
+        "M4 10h40v28H4z",
+        "M4 10l20 16 20-16"
+      ],
+      "transform": null
+    }
+  ]
+}

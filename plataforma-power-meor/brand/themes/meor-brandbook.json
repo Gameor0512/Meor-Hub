@@ -1,0 +1,392 @@
+{
+  "id": "meor-brandbook",
+  "name": "MEOR · Brand Book 2024",
+  "version": 1,
+  "description": "Tema de láminas y fichas. Colores del Brand Book (Pantone 423 C / 354 C). Escala tomada de The Right Ground (1920 × 1080) y de la ficha Hubs El Florido III (carta).",
+  "colors": {
+    "navy": {
+      "value": "#22263E",
+      "label": "Navy Brand Book (Pantone 423 C)"
+    },
+    "navy-deep": {
+      "value": "#111321",
+      "label": "Navy profundo"
+    },
+    "navy-700": {
+      "value": "#2D3252",
+      "label": "Navy 700"
+    },
+    "navy-600": {
+      "value": "#3D4366",
+      "label": "Navy 600"
+    },
+    "navy-digital": {
+      "value": "#142D4E",
+      "label": "Navy digital (Design System)"
+    },
+    "yellow": {
+      "value": "#FFCC03",
+      "label": "Amarillo Brand Book (Pantone 354 C)"
+    },
+    "yellow-600": {
+      "value": "#E0AC00",
+      "label": "Amarillo 600 (números de capítulo)"
+    },
+    "white": {
+      "value": "#FFFFFF",
+      "label": "Blanco"
+    },
+    "gray-50": {
+      "value": "#F6F7F8",
+      "label": "Gris 50"
+    },
+    "gray-100": {
+      "value": "#DCDDE3",
+      "label": "Gris 100"
+    },
+    "gray-200": {
+      "value": "#E0E1E2",
+      "label": "Gris línea"
+    },
+    "gray-300": {
+      "value": "#C9D0D8",
+      "label": "Gris línea fuerte"
+    },
+    "gray-400": {
+      "value": "#C9CCD8",
+      "label": "Gris texto inverso"
+    },
+    "gray-500": {
+      "value": "#8C96A3",
+      "label": "Gris folio"
+    },
+    "gray-600": {
+      "value": "#4D5266",
+      "label": "Gris texto secundario"
+    },
+    "gray-700": {
+      "value": "#4D5763",
+      "label": "Gris texto"
+    },
+    "slate": {
+      "value": "#42536A",
+      "label": "Pizarra"
+    },
+    "teal-deep": {
+      "value": "#00303B",
+      "label": "Teal profundo (eje Cultura)"
+    },
+    "blue-corporate": {
+      "value": "#253354",
+      "label": "Azul corporativo"
+    },
+    "green-asg": {
+      "value": "#589132",
+      "label": "Verde ASG (solo eje ASG)"
+    }
+  },
+  "fontSets": {
+    "right-ground": {
+      "label": "The Right Ground (GT America)",
+      "display": {
+        "family": "GT America",
+        "fallback": [
+          "halyard-display",
+          "Lato",
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "subhead": {
+        "family": "GT America",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 500
+      },
+      "body": {
+        "family": "GT America",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 400
+      },
+      "eyebrow": {
+        "family": "GT America",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "numeral": {
+        "family": "GT America",
+        "fallback": [
+          "halyard-display",
+          "Lato",
+          "Arial"
+        ],
+        "weight": 700
+      }
+    },
+    "ficha": {
+      "label": "Ficha técnica (Lato)",
+      "display": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 900
+      },
+      "subhead": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "body": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 400
+      },
+      "eyebrow": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "numeral": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 900
+      }
+    },
+    "halyard": {
+      "label": "Design System (Halyard Display + Lato)",
+      "display": {
+        "family": "halyard-display",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "subhead": {
+        "family": "halyard-text",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 600
+      },
+      "body": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 400
+      },
+      "eyebrow": {
+        "family": "Lato",
+        "fallback": [
+          "Arial"
+        ],
+        "weight": 700
+      },
+      "numeral": {
+        "family": "halyard-display",
+        "fallback": [
+          "Lato",
+          "Arial"
+        ],
+        "weight": 700
+      }
+    }
+  },
+  "typeScales": {
+    "wide-16x9": {
+      "numeral-xl": {
+        "role": "numeral",
+        "size": 440,
+        "lineHeight": 0.9,
+        "letterSpacing": -0.06
+      },
+      "numeral-l": {
+        "role": "numeral",
+        "size": 96,
+        "lineHeight": 1.0,
+        "letterSpacing": -0.03
+      },
+      "stat": {
+        "role": "numeral",
+        "size": 88,
+        "lineHeight": 1.0,
+        "letterSpacing": -0.03
+      },
+      "display": {
+        "role": "display",
+        "size": 96,
+        "lineHeight": 1.0,
+        "letterSpacing": -0.025
+      },
+      "h1": {
+        "role": "display",
+        "size": 73,
+        "lineHeight": 1.08,
+        "letterSpacing": -0.02
+      },
+      "h2": {
+        "role": "display",
+        "size": 46,
+        "lineHeight": 1.12,
+        "letterSpacing": -0.015
+      },
+      "h3": {
+        "role": "subhead",
+        "size": 30,
+        "lineHeight": 1.2,
+        "letterSpacing": -0.005
+      },
+      "lead": {
+        "role": "body",
+        "size": 26,
+        "lineHeight": 1.45,
+        "letterSpacing": 0
+      },
+      "body": {
+        "role": "body",
+        "size": 24,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "caption": {
+        "role": "body",
+        "size": 20,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      "eyebrow": {
+        "role": "eyebrow",
+        "size": 17,
+        "lineHeight": 1.0,
+        "letterSpacing": 0.22,
+        "uppercase": true
+      },
+      "folio": {
+        "role": "body",
+        "size": 24,
+        "lineHeight": 1.0,
+        "letterSpacing": 0
+      }
+    },
+    "letter-portrait": {
+      "numeral-l": {
+        "role": "numeral",
+        "size": 32,
+        "lineHeight": 1.0,
+        "letterSpacing": 0
+      },
+      "display": {
+        "role": "display",
+        "size": 32,
+        "lineHeight": 1.05,
+        "letterSpacing": 0,
+        "uppercase": true
+      },
+      "h1": {
+        "role": "display",
+        "size": 28,
+        "lineHeight": 1.1,
+        "letterSpacing": 0,
+        "uppercase": true
+      },
+      "h2": {
+        "role": "subhead",
+        "size": 18,
+        "lineHeight": 1.2,
+        "letterSpacing": 0
+      },
+      "h3": {
+        "role": "subhead",
+        "size": 13,
+        "lineHeight": 1.25,
+        "letterSpacing": 0,
+        "uppercase": true
+      },
+      "lead": {
+        "role": "body",
+        "size": 14,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "body": {
+        "role": "body",
+        "size": 12,
+        "lineHeight": 1.5,
+        "letterSpacing": 0
+      },
+      "caption": {
+        "role": "body",
+        "size": 10,
+        "lineHeight": 1.4,
+        "letterSpacing": 0
+      },
+      "eyebrow": {
+        "role": "eyebrow",
+        "size": 10,
+        "lineHeight": 1.0,
+        "letterSpacing": 0.06,
+        "uppercase": true
+      },
+      "folio": {
+        "role": "body",
+        "size": 10,
+        "lineHeight": 1.0,
+        "letterSpacing": 0
+      }
+    }
+  },
+  "layout": {
+    "wide-16x9": {
+      "marginX": 96,
+      "marginTop": 80,
+      "marginBottom": 80,
+      "columns": 12,
+      "gutter": 24,
+      "folio": {
+        "x": 1796,
+        "y": 1000
+      }
+    },
+    "letter-portrait": {
+      "marginX": 36,
+      "marginTop": 36,
+      "marginBottom": 36,
+      "columns": 6,
+      "gutter": 16,
+      "folio": {
+        "x": 760,
+        "y": 1020
+      }
+    }
+  },
+  "rules": {
+    "accentRule": {
+      "width": 56,
+      "height": 3,
+      "color": "yellow"
+    },
+    "maxAccentCoverage": 0.05,
+    "iconColorOnDark": "yellow",
+    "iconColorOnLight": "navy",
+    "logoRecolor": false
+  }
+}

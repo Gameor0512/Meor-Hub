@@ -1,0 +1,70 @@
+/* Tokens de la INTERFAZ de la plataforma (MEOR Design System).
+   Las láminas usan el tema del Brand Book (brand/themes/meor-brandbook.json), no estos tokens.
+   Halyard Display se carga desde Adobe Fonts solo en dominios autorizados; On-Premise
+   la interfaz cae a Myriad Pro → Lato, que se sirven localmente. */
+
+@font-face { font-family: "Lato"; src: url("/api/library/fonts/Lato-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/api/library/fonts/Lato-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Lato"; src: url("/api/library/fonts/Lato-Black.ttf") format("truetype"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Myriad Pro"; src: url("/api/library/fonts/MyriadPro-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+
+:root {
+  --navy-900: #0C1C33;
+  --navy-800: #142D4E;
+  --navy-700: #1F3D63;
+  --navy-600: #2E5079;
+  --navy-300: #8FA3BD;
+  --navy-100: #DCE3EC;
+  --navy-50: #EEF2F6;
+  --yellow-600: #E0AC00;
+  --yellow-500: #FFC400;
+  --yellow-100: #FFF3CC;
+  --gray-900: #1E242C;
+  --gray-700: #4D5763;
+  --gray-600: #6B7684;
+  --gray-500: #8C96A3;
+  --gray-400: #AEB7C2;
+  --gray-300: #C9D0D8;
+  --gray-200: #E0E1E2;
+  --gray-100: #EEF0F2;
+  --gray-50: #F6F7F8;
+  --white: #FFFFFF;
+  --success: #3F7A2A;
+  --success-bg: #E8F1E2;
+  --warning: #8A6400;
+  --warning-bg: #FFF3CC;
+  --danger: #B3261E;
+  --danger-bg: #FBE9E7;
+
+  --surface-page: var(--white);
+  --surface-subtle: var(--gray-50);
+  --surface-muted: var(--gray-100);
+  --surface-inverse: var(--navy-800);
+  --surface-canvas: #E9ECEF;
+  --text-strong: var(--navy-800);
+  --text-body: var(--gray-900);
+  --text-muted: var(--gray-600);
+  --text-inverse: var(--white);
+  --text-inverse-muted: var(--gray-400);
+  --border-subtle: var(--gray-200);
+  --border-default: var(--gray-300);
+  --border-inverse: rgba(255, 255, 255, .18);
+  --accent: var(--yellow-500);
+
+  /* Sin Halyard (Adobe Fonts no carga On-Premise) se usa Lato Bold real; Myriad Pro solo trae Regular y su negrita sintética se ve comprimida. */
+  --font-display: "halyard-display", "Halyard Display", "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Myriad Pro", "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lato", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
+
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --shadow-2: 0 8px 24px -8px rgba(20, 45, 78, .18);
+  --shadow-3: 0 24px 48px -16px rgba(12, 28, 51, .28);
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --header-h: 64px;
+  --focus-ring: 0 0 0 3px rgba(255, 196, 0, .55);
+}

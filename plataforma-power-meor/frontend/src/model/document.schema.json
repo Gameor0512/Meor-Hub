@@ -1,0 +1,1897 @@
+{
+  "$defs": {
+    "Background": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "default": "token:white",
+          "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+          "examples": [
+            "#22263E",
+            "token:yellow"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "assetId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Assetid"
+        },
+        "scrim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "color",
+        "assetId",
+        "scrim"
+      ],
+      "title": "Background",
+      "type": "object"
+    },
+    "ChartElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "chart",
+          "default": "chart",
+          "title": "Type",
+          "type": "string"
+        },
+        "chartType": {
+          "default": "column",
+          "enum": [
+            "column",
+            "bar",
+            "line",
+            "pie",
+            "doughnut",
+            "stacked-column"
+          ],
+          "title": "Charttype",
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "series": {
+          "items": {
+            "$ref": "#/$defs/ChartSeries"
+          },
+          "minItems": 1,
+          "title": "Series",
+          "type": "array"
+        },
+        "showLegend": {
+          "default": true,
+          "title": "Showlegend",
+          "type": "boolean"
+        },
+        "showDataLabels": {
+          "default": false,
+          "title": "Showdatalabels",
+          "type": "boolean"
+        },
+        "numberFormat": {
+          "default": "#,##0",
+          "description": "Formato numérico estilo Excel.",
+          "title": "Numberformat",
+          "type": "string"
+        },
+        "valueAxisTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valueaxistitle"
+        },
+        "categoryAxisTitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Categoryaxistitle"
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Fuente de los datos. La IA no puede inventarla.",
+          "title": "Source"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "chartType",
+        "categories",
+        "series",
+        "showLegend",
+        "showDataLabels",
+        "numberFormat",
+        "valueAxisTitle",
+        "categoryAxisTitle",
+        "source"
+      ],
+      "title": "ChartElement",
+      "type": "object"
+    },
+    "ChartSeries": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Values",
+          "type": "array"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+              "examples": [
+                "#22263E",
+                "token:yellow"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        }
+      },
+      "required": [
+        "name",
+        "values",
+        "color"
+      ],
+      "title": "ChartSeries",
+      "type": "object"
+    },
+    "DocumentMeta": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "subtitle": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subtitle"
+        },
+        "family": {
+          "default": "libre",
+          "enum": [
+            "comercial",
+            "ficha",
+            "libre"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "language": {
+          "default": "es",
+          "enum": [
+            "es",
+            "en"
+          ],
+          "title": "Language",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "family",
+        "language"
+      ],
+      "title": "DocumentMeta",
+      "type": "object"
+    },
+    "Fill": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+          "examples": [
+            "#22263E",
+            "token:yellow"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "color",
+        "opacity"
+      ],
+      "title": "Fill",
+      "type": "object"
+    },
+    "IconElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "icon",
+          "default": "icon",
+          "title": "Type",
+          "type": "string"
+        },
+        "iconId": {
+          "title": "Iconid",
+          "type": "string"
+        },
+        "color": {
+          "default": "token:navy",
+          "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+          "examples": [
+            "#22263E",
+            "token:yellow"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "strokeWidth": {
+          "default": 2.0,
+          "description": "Grosor en la retícula de 48 del ícono.",
+          "exclusiveMinimum": 0,
+          "maximum": 6,
+          "title": "Strokewidth",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "iconId",
+        "color",
+        "strokeWidth"
+      ],
+      "title": "IconElement",
+      "type": "object"
+    },
+    "ImageCrop": {
+      "additionalProperties": false,
+      "description": "Recorte normalizado (0–1) sobre la imagen original.",
+      "properties": {
+        "left": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Left",
+          "type": "number"
+        },
+        "top": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Top",
+          "type": "number"
+        },
+        "right": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Right",
+          "type": "number"
+        },
+        "bottom": {
+          "default": 0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Bottom",
+          "type": "number"
+        }
+      },
+      "required": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "title": "ImageCrop",
+      "type": "object"
+    },
+    "ImageElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "image",
+          "default": "image",
+          "title": "Type",
+          "type": "string"
+        },
+        "assetId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None = espacio para fotografía pendiente.",
+          "title": "Assetid"
+        },
+        "fit": {
+          "default": "cover",
+          "enum": [
+            "cover",
+            "contain",
+            "fill"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImageCrop"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "scrim": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Velo navy para texto sobre foto (Design System: 60 %)."
+        },
+        "alt": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Alt"
+        },
+        "naturalWidth": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Ancho original del recurso; necesario para recortar sin deformar.",
+          "title": "Naturalwidth"
+        },
+        "naturalHeight": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Naturalheight"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "assetId",
+        "fit",
+        "crop",
+        "scrim",
+        "alt",
+        "naturalWidth",
+        "naturalHeight"
+      ],
+      "title": "ImageElement",
+      "type": "object"
+    },
+    "LogoElement": {
+      "additionalProperties": false,
+      "description": "Logotipo oficial. Nunca se recolorea: solo se elige la variante aprobada.",
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "logo",
+          "default": "logo",
+          "title": "Type",
+          "type": "string"
+        },
+        "variant": {
+          "default": "meor-blue",
+          "enum": [
+            "meor-blue",
+            "meor-white",
+            "isotipo",
+            "isotipo-yellow-bg"
+          ],
+          "title": "Variant",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "variant"
+      ],
+      "title": "LogoElement",
+      "type": "object"
+    },
+    "PageFormat": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "wide-16x9",
+            "letter-portrait"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "width": {
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "width",
+        "height"
+      ],
+      "title": "PageFormat",
+      "type": "object"
+    },
+    "Paragraph": {
+      "additionalProperties": false,
+      "properties": {
+        "runs": {
+          "items": {
+            "$ref": "#/$defs/TextRun"
+          },
+          "title": "Runs",
+          "type": "array"
+        },
+        "align": {
+          "anyOf": [
+            {
+              "enum": [
+                "left",
+                "center",
+                "right",
+                "justify"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Align"
+        },
+        "bullet": {
+          "default": "none",
+          "enum": [
+            "none",
+            "disc",
+            "number"
+          ],
+          "title": "Bullet",
+          "type": "string"
+        },
+        "level": {
+          "default": 0,
+          "maximum": 4,
+          "minimum": 0,
+          "title": "Level",
+          "type": "integer"
+        },
+        "spaceAfter": {
+          "default": 0,
+          "maximum": 400,
+          "minimum": 0,
+          "title": "Spaceafter",
+          "type": "number"
+        }
+      },
+      "required": [
+        "runs",
+        "align",
+        "bullet",
+        "level",
+        "spaceAfter"
+      ],
+      "title": "Paragraph",
+      "type": "object"
+    },
+    "ShapeElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "shape",
+          "default": "shape",
+          "title": "Type",
+          "type": "string"
+        },
+        "shape": {
+          "default": "rect",
+          "enum": [
+            "rect",
+            "ellipse",
+            "line",
+            "triangle",
+            "parallelogram",
+            "chevron"
+          ],
+          "title": "Shape",
+          "type": "string"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "stroke": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Stroke"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "flipH": {
+          "default": false,
+          "title": "Fliph",
+          "type": "boolean"
+        },
+        "flipV": {
+          "default": false,
+          "title": "Flipv",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "shape",
+        "fill",
+        "stroke",
+        "flipH",
+        "flipV"
+      ],
+      "title": "ShapeElement",
+      "type": "object"
+    },
+    "Slide": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "layoutId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Layout de la biblioteca del que nació la lámina.",
+          "title": "Layoutid"
+        },
+        "background": {
+          "$ref": "#/$defs/Background"
+        },
+        "elements": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "chart": "#/$defs/ChartElement",
+                "icon": "#/$defs/IconElement",
+                "image": "#/$defs/ImageElement",
+                "logo": "#/$defs/LogoElement",
+                "shape": "#/$defs/ShapeElement",
+                "table": "#/$defs/TableElement",
+                "text": "#/$defs/TextElement"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/TextElement"
+              },
+              {
+                "$ref": "#/$defs/ImageElement"
+              },
+              {
+                "$ref": "#/$defs/ShapeElement"
+              },
+              {
+                "$ref": "#/$defs/IconElement"
+              },
+              {
+                "$ref": "#/$defs/LogoElement"
+              },
+              {
+                "$ref": "#/$defs/TableElement"
+              },
+              {
+                "$ref": "#/$defs/ChartElement"
+              }
+            ]
+          },
+          "title": "Elements",
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "title": "Notes",
+          "type": "string"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "layoutId",
+        "background",
+        "elements",
+        "notes",
+        "hidden"
+      ],
+      "title": "Slide",
+      "type": "object"
+    },
+    "Stroke": {
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+          "examples": [
+            "#22263E",
+            "token:yellow"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "width": {
+          "default": 1.0,
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "dash": {
+          "default": "solid",
+          "enum": [
+            "solid",
+            "dash",
+            "dot"
+          ],
+          "title": "Dash",
+          "type": "string"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        }
+      },
+      "required": [
+        "color",
+        "width",
+        "dash",
+        "opacity"
+      ],
+      "title": "Stroke",
+      "type": "object"
+    },
+    "TableCell": {
+      "additionalProperties": false,
+      "properties": {
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/Paragraph"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "colSpan": {
+          "default": 1,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Colspan",
+          "type": "integer"
+        },
+        "rowSpan": {
+          "default": 1,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Rowspan",
+          "type": "integer"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "style": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TextStyle"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "paragraphs",
+        "colSpan",
+        "rowSpan",
+        "fill",
+        "style"
+      ],
+      "title": "TableCell",
+      "type": "object"
+    },
+    "TableElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "table",
+          "default": "table",
+          "title": "Type",
+          "type": "string"
+        },
+        "columns": {
+          "description": "Ancho de cada columna en px.",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 1,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/TableRow"
+          },
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        },
+        "headerRows": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Headerrows",
+          "type": "integer"
+        },
+        "preset": {
+          "default": "meor-rules",
+          "enum": [
+            "meor-rules",
+            "meor-dark",
+            "meor-plain"
+          ],
+          "title": "Preset",
+          "type": "string"
+        },
+        "style": {
+          "$ref": "#/$defs/TextStyle"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "columns",
+        "rows",
+        "headerRows",
+        "preset",
+        "style"
+      ],
+      "title": "TableElement",
+      "type": "object"
+    },
+    "TableRow": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "cells": {
+          "items": {
+            "$ref": "#/$defs/TableCell"
+          },
+          "title": "Cells",
+          "type": "array"
+        }
+      },
+      "required": [
+        "height",
+        "cells"
+      ],
+      "title": "TableRow",
+      "type": "object"
+    },
+    "TextElement": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Name"
+        },
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "rotation": {
+          "default": 0,
+          "maximum": 360,
+          "minimum": -360,
+          "title": "Rotation",
+          "type": "number"
+        },
+        "opacity": {
+          "default": 1.0,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Opacity",
+          "type": "number"
+        },
+        "locked": {
+          "default": false,
+          "description": "Elemento corporativo bloqueado: no lo edita el rol Editor.",
+          "title": "Locked",
+          "type": "boolean"
+        },
+        "hidden": {
+          "default": false,
+          "title": "Hidden",
+          "type": "boolean"
+        },
+        "placeholder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Indicación para quien llena la plantilla, p. ej. 'FOTOGRAFÍA OFICIAL MEOR · 1160 × 1080'.",
+          "title": "Placeholder"
+        },
+        "type": {
+          "const": "text",
+          "default": "text",
+          "title": "Type",
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/$defs/Paragraph"
+          },
+          "title": "Paragraphs",
+          "type": "array"
+        },
+        "style": {
+          "$ref": "#/$defs/TextStyle"
+        },
+        "verticalAlign": {
+          "default": "top",
+          "enum": [
+            "top",
+            "middle",
+            "bottom"
+          ],
+          "title": "Verticalalign",
+          "type": "string"
+        },
+        "padding": {
+          "default": 0,
+          "maximum": 200,
+          "minimum": 0,
+          "title": "Padding",
+          "type": "number"
+        },
+        "autoFit": {
+          "default": "none",
+          "enum": [
+            "none",
+            "shrink"
+          ],
+          "title": "Autofit",
+          "type": "string"
+        },
+        "fill": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Fill"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "x",
+        "y",
+        "width",
+        "height",
+        "rotation",
+        "opacity",
+        "locked",
+        "hidden",
+        "placeholder",
+        "type",
+        "paragraphs",
+        "style",
+        "verticalAlign",
+        "padding",
+        "autoFit",
+        "fill"
+      ],
+      "title": "TextElement",
+      "type": "object"
+    },
+    "TextRun": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "bold": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bold"
+        },
+        "italic": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Italic"
+        },
+        "underline": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Underline"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+              "examples": [
+                "#22263E",
+                "token:yellow"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Color"
+        },
+        "fontSize": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fontsize"
+        },
+        "superscript": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Superscript"
+        }
+      },
+      "required": [
+        "text",
+        "bold",
+        "italic",
+        "underline",
+        "color",
+        "fontSize",
+        "superscript"
+      ],
+      "title": "TextRun",
+      "type": "object"
+    },
+    "TextStyle": {
+      "additionalProperties": false,
+      "description": "Estilo de un cuadro de texto. `typeStyle` toma tamaño, interlineado y\ntracking de la escala del tema; los demás campos lo sobrescriben.",
+      "properties": {
+        "typeStyle": {
+          "default": "body",
+          "enum": [
+            "numeral-xl",
+            "numeral-l",
+            "stat",
+            "display",
+            "h1",
+            "h2",
+            "h3",
+            "lead",
+            "body",
+            "caption",
+            "eyebrow",
+            "folio"
+          ],
+          "title": "Typestyle",
+          "type": "string"
+        },
+        "fontRole": {
+          "anyOf": [
+            {
+              "enum": [
+                "display",
+                "subhead",
+                "body",
+                "eyebrow",
+                "numeral"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fontrole"
+        },
+        "fontFamily": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sobrescribe la familia del juego de fuentes.",
+          "title": "Fontfamily"
+        },
+        "fontSize": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 1000,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fontsize"
+        },
+        "fontWeight": {
+          "anyOf": [
+            {
+              "maximum": 900,
+              "minimum": 100,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fontweight"
+        },
+        "italic": {
+          "default": false,
+          "title": "Italic",
+          "type": "boolean"
+        },
+        "color": {
+          "default": "token:navy",
+          "description": "Color hexadecimal (#RRGGBB) o referencia a token del tema (token:navy).",
+          "examples": [
+            "#22263E",
+            "token:yellow"
+          ],
+          "title": "Color",
+          "type": "string"
+        },
+        "lineHeight": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lineheight"
+        },
+        "letterSpacing": {
+          "anyOf": [
+            {
+              "maximum": 2,
+              "minimum": -0.5,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "En em.",
+          "title": "Letterspacing"
+        },
+        "uppercase": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uppercase"
+        },
+        "align": {
+          "default": "left",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "title": "Align",
+          "type": "string"
+        }
+      },
+      "required": [
+        "typeStyle",
+        "fontRole",
+        "fontFamily",
+        "fontSize",
+        "fontWeight",
+        "italic",
+        "color",
+        "lineHeight",
+        "letterSpacing",
+        "uppercase",
+        "align"
+      ],
+      "title": "TextStyle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1,
+      "default": 1,
+      "title": "Schemaversion",
+      "type": "integer"
+    },
+    "format": {
+      "$ref": "#/$defs/PageFormat"
+    },
+    "themeId": {
+      "default": "meor-brandbook",
+      "title": "Themeid",
+      "type": "string"
+    },
+    "fontSetId": {
+      "default": "right-ground",
+      "title": "Fontsetid",
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/DocumentMeta"
+    },
+    "slides": {
+      "items": {
+        "$ref": "#/$defs/Slide"
+      },
+      "maxItems": 500,
+      "title": "Slides",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "format",
+    "themeId",
+    "fontSetId",
+    "meta",
+    "slides"
+  ],
+  "title": "PresentationDocument",
+  "type": "object"
+}
