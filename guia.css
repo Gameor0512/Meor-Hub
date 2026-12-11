@@ -85,7 +85,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 html[data-tema=oscuro]{--bg:#12152a;--card:#1b1f3b;--ink:#f1f2f7;--ink2:#b7bbcf;--line:#2c3152;--soft:#2a2f52;--az:#272c4e}
 html[data-tema=oscuro] .hero{background:#1b1f3b}
 html[data-tema=oscuro] .panel{background:var(--bg)}
-html[data-tema=oscuro] .steps li::before,.dl i{color:#22263e}
+html[data-tema=oscuro] .steps li::before{color:#22263e}
 html[data-tema=oscuro] .note b{background:var(--soft)}
 html[data-tema=oscuro] details[open]{border-color:var(--am)}
 html[data-tema=oscuro] .tree figure{background:#272c4e!important}
