@@ -147,3 +147,43 @@ Lo que sí sirve de forma determinista:
 - Hay dos libros que hacen lo mismo: el de "Recuperación" (una hoja por bimestre y por inquilino) y el
   "Control Agua San Lorenzo 2026" (captura única, cálculo, validaciones, conciliación con CFDI y saldo). El
   segundo es el más completo y debería ser el único destino de Lecturas de agua.
+
+## Propuesta: Lecturas de agua fuera de un Artifact
+
+Hoy la lectura vive en una página de claude.ai: depende de una sesión de Claude, sus datos quedan en esa página y
+no hay validación ni respaldo. La propuesta es una plataforma más del Hub, `plataforma-agua`, con el mismo patrón
+que Viáticos (Python local, ventana en el navegador, puerto propio):
+
+1. **Captura.** El administrador sube las 8 fotos del cierre del bimestre, desde la computadora o el teléfono. El
+   OCR de Windows lee la etiqueta escrita en la foto para saber qué medidor es (20 de 30 en la prueba); si no la
+   reconoce, la persona elige el medidor de una lista.
+2. **Lectura propuesta.** Dos modos, el mismo flujo:
+   - Con IA: el servidor manda la foto a la API de Claude con la llave guardada fuera del código, y recibe una
+     respuesta estructurada (medidor, lectura, si el último rodillo está a medio girar).
+   - Sin IA: la persona escribe la lectura viendo la foto. Son 8 números cada dos meses.
+   En los dos casos la lectura queda editable antes de guardar.
+3. **Validación determinista**, las mismas reglas de la hoja "Validaciones" del Excel maestro: no menor a la
+   lectura anterior, consumo dentro de ±30 % del histórico del medidor, bimestre completo y sin duplicar, y una
+   regla fija para las décimas del último rodillo.
+4. **Escritura.** La fila del bimestre en la hoja "Captura" de `Control Agua San Lorenzo 2026.xlsx`. El Excel ya
+   calcula consumo, $/m³, IVA, reparto por fideicomiso y conciliación; la plataforma no repite esos cálculos. Se
+   escribe sobre una copia con respaldo previo y se comprueba que las fórmulas sigan presentes.
+5. **Evidencia.** Las fotos se guardan en la carpeta del inmueble en SharePoint, con el nombre del medidor y el
+   bimestre.
+
+Costo de la API, con precios de lista de Anthropic (USD por millón de tokens, consultados el 11-dic-2026):
+
+| Modelo | Entrada | Salida |
+|---|---|---|
+| Claude Opus 5.5 | 4.00 | 20.00 |
+| Claude Sonnet 5.5 | 2.00 | 10.00 |
+| Claude Haiku 5.5 | 0.10 | 0.50 |
+
+Una foto de unos 800 × 1,000 px equivale a cerca de 1,100 tokens de entrada (aproximación de ancho × alto ÷ 750;
+pendiente de medir con `count_tokens`). Con Opus 5.5, 8 fotos más instrucciones y respuesta cuestan del orden de
+**0.10 USD por bimestre, menos de 1 USD al año**. Requiere una cuenta de la Consola de Anthropic: es un gasto
+pequeño, pero necesita autorización. El modo sin IA no cuesta nada y funciona aunque la API no esté disponible.
+
+Validación antes de usarla: correr las 30 fotos de 2026 por la API y comparar contra las lecturas capturadas
+(el mismo `bench_medidores.py`, cambiando el lector). Criterio: 29 de 30 a ±1 m³ y cero lecturas que pasen la
+validación siendo incorrectas.
