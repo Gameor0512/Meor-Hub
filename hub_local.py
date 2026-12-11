@@ -75,7 +75,7 @@ class Manejador(SimpleHTTPRequestHandler):
                 self.end_headers()
                 return True
         primero = ruta.lstrip("/").split("/", 1)[0].lower()
-        if primero.startswith((".", "__")) or primero in self.excluidos:
+        if primero.startswith((".", "__")) or primero in self.excluidos or primero == "vercel.json":
             self.send_error(404)
             return True
         return False
