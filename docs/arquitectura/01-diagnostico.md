@@ -87,9 +87,9 @@ Cinco aplicaciones que comparten una página de inicio: no hay identidad, almace
 | Recibos: lectura de datos del recibo (importe, periodo, consumo) | No existe. Hoy solo se guarda el PDF |
 | Viáticos: lectura de CFDI XML, PDF con texto, foto y QR del SAT | Implementado y funcional |
 | Viáticos web | Diseñado, no implementado |
-| Outlook: descarga por remitente, dominio y periodo, sin duplicados, ZIP anidados | Implementado y funcional según la guía; código no auditable |
+| Outlook: descarga por remitente, dominio y periodo, sin duplicados, ZIP anidados | Implementado y funcional; código auditado el 11-dic-2026, fuera del repositorio y sin pruebas automáticas |
 | Outlook: ejecución sin PC encendida | No viable con el mecanismo actual (COM requiere sesión interactiva) |
 | Power Meor: edición, aprobación, exportación, escritorio | Implementado y funcional |
 | Power Meor: servidor en la nube | Diseñado, no implementado |
 | Lecturas de agua: lectura de medidores por foto | Prototipo (depende de Claude dentro de claude.ai) |
-| Lecturas de agua con OCR de Windows | Pendiente de validación: no hay fotos de medidores en el equipo para probar |
+| Lecturas de agua con OCR de Windows | No viable: 0 de 30 lecturas con las fotos reales de 2026 (ver documento 03) |

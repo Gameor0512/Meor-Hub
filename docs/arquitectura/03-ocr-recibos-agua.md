@@ -12,9 +12,11 @@
 3. **El OCR de Windows sirve como respaldo, no como lector principal.** Sobre los mismos recibos renderizados a
    250 dpi acierta 84 % de los campos con reglas deterministas y 93 % del total a pagar con el motor de Viáticos.
    En calidad de foto baja a 40 %.
-4. **Para los medidores, el OCR de Windows no se pudo probar**: no hay fotos de medidores en el equipo. Por cómo
-   funciona (texto de documentos, no contadores de rodillos), la expectativa es baja. Se necesita una prueba con
-   10 fotos reales antes de decidir. Hasta entonces, la lectura con Claude se queda.
+4. **Para los medidores, el OCR de Windows no es viable: 0 de 30 lecturas.** Se probó con las 30 fotos reales de
+   2026 que vienen pegadas en los Excel "RESUMEN COBRO DE AGUA" (ver la sección "Prueba con fotos de medidores").
+   Lee la etiqueta que el administrador escribe sobre la foto, pero nunca los rodillos del contador, ni siquiera con
+   la ventana del contador recortada a mano. **La lectura con Claude se queda**, con una validación determinista
+   encima.
 
 ## Prueba ejecutada
 
@@ -99,7 +101,49 @@ flowchart TD
 3. Reglas de CESPM y SADM con este banco de pruebas como verificación automática en CI (sin datos reales en el
    repositorio: solo los valores esperados en un archivo local).
 4. JMAS y CFE cuando haya recibos válidos.
-5. Prueba de 10 fotos de medidores de San Lorenzo con el OCR de Windows. Criterio: 95 % de lecturas exactas para
-   reemplazar a Claude; si no, se queda Claude con la corrección manual que ya tiene.
+5. ~~Prueba de fotos de medidores con el OCR de Windows~~. Hecha: 0 de 30, no se reemplaza a Claude.
+6. Agregar a Lecturas de agua las reglas que ya usa el Excel maestro (ver abajo) para revisar lo que lee Claude
+   antes de llenar el Excel.
 
 Costo de infraestructura: 0. Todo corre en la computadora donde ya corre Recibos.
+
+## Prueba con fotos de medidores
+
+Fuente: `2026.zip`, cuatro Excel "RESUMEN COBRO DE AGUA SAN LORENZO" (Ene-Feb, Mar-Abr, May-Jun y Jul-Ago 2026).
+Cada uno trae de 7 a 8 fotos del cierre del bimestre, con la etiqueta del medidor y la fecha escritas encima. La
+lectura correcta es la "LECTURA ACTUAL" capturada en el mismo Excel; la foto se empareja con su medidor por la
+columna donde está anclada. Script: [evidencia/bench_medidores.py](evidencia/bench_medidores.py).
+
+| Medición | Resultado |
+|---|---|
+| Fotos únicas | 30 |
+| La lectura aparece en el texto del OCR (exacta o a ±1 m³) | 0 de 30 |
+| La regla determinista elige la lectura correcta | 0 de 30: no hay candidatos que elegir |
+| La etiqueta del medidor se reconoce | 20 de 30 |
+| Ventana del contador recortada a mano, en color, gris y blanco y negro | Texto vacío |
+| Tiempo por foto (mediana) | 1.35 s |
+
+Por qué falla: los rodillos tienen cifras a medio girar, con reflejo y tapa de plástico, y el OCR de Windows está
+hecho para texto de documentos. Un OCR local distinto (RapidOCR) tendría el mismo problema de base; la opción que
+funciona es un modelo de visión, que es lo que ya hace Claude.
+
+Lo que sí sirve de forma determinista:
+
+- **La etiqueta escrita sobre la foto** (20 de 30) confirma qué medidor es, sin depender del nombre del archivo.
+- **El Excel maestro `Control Agua San Lorenzo 2026.xlsx` ya tiene las validaciones** en su hoja "Validaciones":
+  lectura menor a la anterior, bimestre incompleto o duplicado, consumo fuera de ±30 % del histórico y agua no
+  medida. Lecturas de agua debe aplicar esas mismas reglas a lo que lee Claude y pedir confirmación cuando no
+  cuadren, en lugar de copiar el valor directo al Excel.
+- Una foto de áreas comunes muestra 10911.5 y el Excel dice 10912: el último rodillo son décimas y se redondea.
+  La regla debe ser explícita (redondear o truncar) para que la lectura sea la misma siempre.
+
+## Hallazgos en los Excel de recuperación de agua
+
+- `Recuperación - Servicio de A.P. 2026 ANA Diciembre 2026.xlsx` tiene **57 celdas con `#REF!`** (hojas Resumen,
+  Purina, Carcamovil y OKUME). Todas están en columnas de **Comentarios**: se borraron columnas en la hoja
+  "Mar a Abril" y las referencias quedaron rotas. **Los importes no están afectados.** La versión anterior del
+  mismo archivo no tiene errores.
+- Noviembre-Diciembre 2026 tiene la lectura final en 0 en todos los medidores: falta la captura del bimestre.
+- Hay dos libros que hacen lo mismo: el de "Recuperación" (una hoja por bimestre y por inquilino) y el
+  "Control Agua San Lorenzo 2026" (captura única, cálculo, validaciones, conciliación con CFDI y saldo). El
+  segundo es el más completo y debería ser el único destino de Lecturas de agua.

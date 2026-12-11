@@ -7,8 +7,8 @@ diciembre de 2026.
 |---|---|
 | [01. Diagnóstico](01-diagnostico.md): estado real, inventario, diagrama actual, matriz | Listo |
 | [02. Arquitectura recomendada](02-arquitectura-preliminar.md): servicios compartidos, riesgos | Preliminar |
-| [03. OCR de recibos de agua](03-ocr-recibos-agua.md): benchmark con recibos reales | Listo; falta la prueba con fotos de medidores |
-| [04. Descarga masiva de Outlook](04-descarga-outlook.md) | Listo; falta auditar el código, que no está en el repositorio |
+| [03. OCR de recibos de agua](03-ocr-recibos-agua.md): benchmark con recibos reales | Listo, incluida la prueba con 30 fotos de medidores |
+| [04. Descarga masiva de Outlook](04-descarga-outlook.md) | Listo, con el código auditado; falta versionarlo en el repositorio |
 | [05. Web, escritorio o híbrido](05-web-escritorio-hibrido.md) | Preliminar |
 | 06. Sistema de aplicaciones (catálogo) | Pendiente, fase 3 |
 | 07. Sistema de actualizaciones | Pendiente, fase 3 |
@@ -41,6 +41,15 @@ diciembre de 2026.
 - Corregir `ya_existe()` en Recibos (PDF vacíos de JMAS) en esta rama, con prueba.
 - Extraer el lector documental de Viáticos a una biblioteca compartida sin cambiar su comportamiento.
 - Reglas de CESPM y SADM para Recibos, verificadas con el banco de pruebas.
+- Validación determinista en Lecturas de agua con las mismas reglas de la hoja "Validaciones" del Excel maestro.
+- Versionar Documentos de proveedores en `plataforma-proveedores/`, sin datos de proveedores y con el buzón
+  configurable.
+
+## Evidencia
+
+- [evidencia/bench_agua.py](evidencia/bench_agua.py): OCR de Windows contra texto nativo en 17 recibos.
+- [evidencia/bench_medidores.py](evidencia/bench_medidores.py): OCR de Windows sobre 30 fotos de medidores.
+  Ninguno de los dos scripts guarda datos reales en el repositorio; leen copias locales.
 
 ## Requieren autorización
 
