@@ -44,6 +44,8 @@ falta descargar zips ni instalar Node.js. Solo se necesita Windows y Python de p
    vez) y crea sus accesos en el Escritorio y los vínculos del botón **Abrir**. Si el equipo ya tiene la app de
    escritorio de Power Meor, la deja como está.
 3. Doble clic en **Abrir MEOR Hub.bat**: abre el portal en `http://127.0.0.1:8760/`, igual que el sitio publicado, con
-   el botón **Abrir** de cada plataforma. Se apaga al cerrar su ventana.
+   el botón **Abrir** de cada plataforma. Ahí los botones de descarga también funcionan: arman al momento el zip de cada
+   plataforma desde la copia (y entregan el instalador de Power Meor si se compiló en ese equipo), para pasarlo a otra
+   PC. Se apaga al cerrar su ventana.
 
 Cada plataforma también se puede instalar sola con el `Instalar requisitos.bat` de su carpeta.
