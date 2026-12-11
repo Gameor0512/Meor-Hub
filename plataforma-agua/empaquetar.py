@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-ARCHIVOS = ["app.py", "excel_agua.py", "etiqueta.py", "crear_acceso.py", "requirements.txt",
+ARCHIVOS = ["app.py", "excel_agua.py", "etiqueta.py", "lector_ia.py", "crear_acceso.py", "requirements.txt",
             "Abrir Lecturas de agua.pyw", "Instalar requisitos.bat", "README.md", "pruebas/prueba_excel_agua.py"]
 destino = AQUI / "dist" / "Lecturas de agua.zip"
 destino.parent.mkdir(exist_ok=True)

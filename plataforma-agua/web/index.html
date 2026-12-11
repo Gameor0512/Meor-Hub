@@ -89,6 +89,11 @@ html[data-tema=oscuro] .bim[aria-pressed=true]{border-color:var(--amarillo);box-
 .lectura input{height:50px;width:150px;padding:0 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font:600 20px var(--f-titulo);font-variant-numeric:tabular-nums}
 .lectura input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(255,204,3,.45)}
 .msg{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--texto-2)}
+.ia-linea{margin-top:10px;font-size:13px;color:var(--texto-2)}
+.ia-linea b{color:var(--texto)}
+.ia-estado{margin:-8px 0 20px;font-size:14px;color:var(--texto-2)}
+.cfg input{height:46px;padding:0 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font:14px var(--f-texto);color:var(--texto)}
+.cfg .nota{font-size:13px;color:var(--texto-3);margin:0}
 .ayuda{margin:20px 0;padding:16px 20px;border-radius:18px;background:var(--superficie);border:1px solid var(--linea);font-size:14px;color:var(--texto-2)}
 .ayuda b{color:var(--texto)}
 .barra{position:sticky;bottom:16px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 16px 16px 26px;border-radius:999px;background:var(--azul-tarjeta);color:#fff;box-shadow:0 18px 40px -20px rgba(34,38,62,.7)}
@@ -165,8 +170,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     <div class="zona" id="zona">
       <p><b>Arrastra aquí las fotos del bimestre</b>Se asignan solas al medidor cuando la etiqueta de la foto se entiende; si no, elige el medidor.</p>
-      <label class="btn sec" style="cursor:pointer">Elegir fotos<input type="file" id="entradaFotos" accept="image/*" multiple hidden></label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <label class="btn sec" style="cursor:pointer">Elegir fotos<input type="file" id="entradaFotos" accept="image/*" multiple hidden></label>
+        <button class="btn sec" type="button" id="btnIA" hidden disabled>Leer con IA</button>
+      </div>
     </div>
+    <p class="ia-estado" id="iaEstado" hidden></p>
     <div class="sueltas" id="sueltas" hidden></div>
 
     <div class="medidores" id="medidores"></div>
@@ -207,19 +216,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="cfg"><small>Excel maestro</small><div class="ruta" id="cfgExcel">Sin elegir</div><div><button class="btn sec" type="button" data-elegir="excel">Cambiar</button></div></div>
   <div class="cfg"><small>Carpeta de fotos</small><div class="ruta" id="cfgFotos">Junto al Excel</div><div><button class="btn sec" type="button" data-elegir="fotos">Cambiar</button></div></div>
   <div class="cfg"><small>Etiquetas de las fotos</small><div class="ruta" id="cfgOcr"></div></div>
+  <div class="cfg"><small>Lectura con IA (opcional)</small><div class="ruta" id="cfgIA">Sin configurar</div>
+    <p class="nota">Con una clave de la API de Claude, el botón «Leer con IA» propone la lectura de cada foto. Las fotos se envían a Anthropic solo al pulsarlo; cuesta menos de 0.10 USD por bimestre. La clave se guarda en el Administrador de credenciales de Windows de este equipo.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="password" id="claveIA" placeholder="sk-ant-…" autocomplete="off" style="flex:1;min-width:220px">
+      <button class="btn sec" type="button" id="btnClaveIA">Guardar clave</button><button class="btn sec" type="button" id="btnQuitarIA" hidden>Quitar</button></div></div>
   <p class="error" id="errConfig" hidden></p>
   <form method="dialog"><button class="btn" type="submit">Listo</button></form>
 </dialog>
 <dialog id="visor"><form method="dialog"><img id="visorImg" alt=""><button class="btn sec" type="submit" style="margin:12px auto 0;display:flex;color:#fff">Cerrar</button></form></dialog>
 
-<footer><div class="wrap"><span>© 2026 Meor · Lecturas de agua · Uso interno. Nada sale de este equipo.</span><a id="hubLink2" hidden>Volver a MEOR Hub</a></div></footer>
+<footer><div class="wrap"><span>© 2026 Meor · Lecturas de agua · Uso interno. Sin IA, nada sale de este equipo.</span><a id="hubLink2" hidden>Volver a MEOR Hub</a></div></footer>
 
 <script>
 const TOKEN = "__TOKEN__";
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("es-MX");
-const S = { estado: null, bim: null, lecturas: {}, fotos: {}, sueltas: [], revision: null, n: 0 };
+const S = { estado: null, bim: null, lecturas: {}, fotos: {}, sueltas: [], revision: null, n: 0, ia: {} };
 
 async function api(ruta, datos, opciones = {}) {
   const r = await fetch(ruta, { method: datos === undefined ? "GET" : "POST",
@@ -237,6 +250,7 @@ async function cargar() {
   $("cfgExcel").textContent = e.excel || "Sin elegir";
   $("cfgFotos").textContent = e.fotos || "Junto al Excel";
   $("cfgOcr").textContent = e.ocr_etiquetas ? "Se identifican con el OCR de Windows, en este equipo." : "OCR de Windows no disponible: elige el medidor de cada foto.";
+  pintarIA();
   if (!e.excel || e.error) {
     $("errInicial").hidden = !e.error; $("errInicial").textContent = e.error || "";
     return vista("vInicial");
@@ -265,7 +279,7 @@ function pintarBimestres() {
 }
 
 function elegirBimestre(bim, repintar) {
-  S.bim = bim; S.fotos = {}; S.sueltas = []; S.n = 0;
+  S.bim = bim; S.fotos = {}; S.sueltas = []; S.n = 0; S.ia = {};
   S.lecturas = {};
   const ya = S.estado.lecturas[bim] || {};
   for (const m of S.estado.medidores) S.lecturas[m.clave] = ya[m.clave] ?? "";
@@ -290,12 +304,15 @@ function pintarMedidores() {
           <div class="dato"><small>Consumo</small><b class="num" data-cons>—</b></div>
         </div>
         <div class="msg"><span class="pill" data-pill>Sin lectura</span><span data-msg></span></div>
+        <div class="ia-linea" data-ia hidden></div>
       </div>`;
     const entrada = t.querySelector("input");
     entrada.addEventListener("input", () => {
       const limpio = entrada.value.replace(/[^0-9]/g, "");
       if (limpio !== entrada.value.replace(/,/g, "")) entrada.value = limpio;
-      S.lecturas[m.clave] = limpio; S.n++; revisarPronto();
+      S.lecturas[m.clave] = limpio; S.n++;
+      if (S.ia[m.clave]) { delete S.ia[m.clave]; pintarLineaIA(m.clave); }
+      revisarPronto();
     });
     t.querySelector("[data-foto]").addEventListener("click", () => {
       if (S.fotos[m.clave]) verFoto(S.fotos[m.clave].url);
@@ -313,6 +330,7 @@ function pintarFotos() {
     b.innerHTML = f ? `<img src="${f.url}" alt="Foto de ${esc(m.nombre)}">` : "<span>Agregar<br>foto</span>";
   }
   $("rFotos").textContent = Object.keys(S.fotos).length;
+  pintarIA();
 }
 
 function elegirFotoPara(clave) {
@@ -324,7 +342,9 @@ function elegirFotoPara(clave) {
 function asignar(clave, archivo) {
   if (S.fotos[clave]) URL.revokeObjectURL(S.fotos[clave].url);
   S.fotos[clave] = { archivo, url: URL.createObjectURL(archivo) };
-  S.n++; pintarFotos();
+  S.n++;
+  if (S.ia[clave]) { delete S.ia[clave]; pintarLineaIA(clave); }
+  pintarFotos(); pintarIA();
 }
 
 async function recibirFotos(archivos) {
@@ -376,14 +396,18 @@ async function revisar() {
   if (r.errores.length) html += `<div class="caja err"><b>Corrige antes de guardar</b><ul>${r.errores.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
   if (r.avisos.length) html += `<div class="caja"><b>Revisa antes de guardar</b><ul>${r.avisos.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
     <label class="confirma"><input type="checkbox" id="chkAvisos"> Revisé las fotos y las lecturas son correctas</label></div>`;
+  const deIA = Object.keys(S.ia);
+  if (deIA.length) html += `<div class="caja"><b>${deIA.length} lectura(s) propuestas por la IA</b><ul><li>Compara cada una con su foto; si no coincide, corrígela en el campo.</li></ul>
+    <label class="confirma"><input type="checkbox" id="chkIA"> Comparé las lecturas de la IA con sus fotos</label></div>`;
   $("avisos").innerHTML = html;
-  const chk = $("chkAvisos"); if (chk) chk.onchange = habilitar;
+  for (const id of ["chkAvisos", "chkIA"]) { const chk = $(id); if (chk) chk.onchange = habilitar; }
   habilitar();
 }
 
 function habilitar() {
   const r = S.revision;
-  const ok = r && !r.errores.length && r.capturadas > 0 && (!r.avisos.length || ($("chkAvisos") && $("chkAvisos").checked));
+  const ok = r && !r.errores.length && r.capturadas > 0 && (!r.avisos.length || ($("chkAvisos") && $("chkAvisos").checked))
+    && (!$("chkIA") || $("chkIA").checked);
   $("btnGuardar").disabled = !ok;
 }
 
@@ -396,14 +420,14 @@ $("btnGuardar").onclick = async () => {
   try {
     const fotos = [];
     for (const [clave, f] of Object.entries(S.fotos)) fotos.push({ clave, nombre: f.archivo.name, datos: await base64De(f.archivo) });
-    const r = await api("/api/guardar", { bimestre: S.bim, lecturas: S.lecturas, fotos, confirmar: !!($("chkAvisos") && $("chkAvisos").checked) });
+    const r = await api("/api/guardar", { bimestre: S.bim, lecturas: S.lecturas, fotos, confirmar: !!($("chkAvisos") && $("chkAvisos").checked), origen_ia: S.ia });
     if (r.ok) {
       const celdas = Object.keys(r.celdas || {});
       $("exitoT").textContent = `${S.bim}: lecturas guardadas`;
       $("exitoCeldas").textContent = `${celdas.length} lectura(s) escritas en la hoja Captura (${celdas.join(", ")}).`;
       $("exitoFotos").textContent = r.fotos.length ? `${r.fotos.length} foto(s) guardadas en ${r.carpeta_fotos}.` : "Sin fotos.";
       $("exitoResp").textContent = `Respaldo del archivo anterior: ${r.respaldo}`;
-      S.n = 0;
+      S.n = 0; S.ia = {};
       vista("vExito");
     } else {
       $("errGeneral").hidden = false;
@@ -413,6 +437,60 @@ $("btnGuardar").onclick = async () => {
   } catch (e) {
     $("errGeneral").hidden = false; $("errGeneral").textContent = "No se pudo guardar. Revisa que la plataforma siga abierta.";
   } finally { b.textContent = "Guardar en el Excel"; habilitar(); }
+};
+
+// ---------------------------------------------------------------- lectura con IA (opcional)
+function pintarIA() {
+  const ia = (S.estado && S.estado.ia) || {};
+  const origen = { equipo: "Clave guardada en este equipo", entorno: "Clave tomada de la variable ANTHROPIC_API_KEY" }[ia.clave];
+  $("cfgIA").textContent = !ia.sdk ? "Falta instalar: vuelve a abrir «Instalar requisitos.bat»." : (origen ? `${origen} · modelo ${ia.modelo}` : "Sin configurar");
+  $("btnQuitarIA").hidden = ia.clave !== "equipo";
+  $("btnIA").hidden = !ia.activa;
+  $("btnIA").disabled = !ia.activa || Object.keys(S.fotos).length === 0;
+}
+
+function pintarLineaIA(clave) {
+  const t = $("m-" + clave); if (!t) return;
+  const l = t.querySelector("[data-ia]"); const r = S.ia[clave];
+  l.hidden = !r;
+  if (!r) return;
+  const rojo = r.primer_rojo >= 0 ? ` · rojo ${r.primer_rojo}` : "";
+  l.innerHTML = `<b>Propuesta por la IA:</b> ${fmt(r.lectura)} m³ (negros ${esc(r.digitos_negros)}${rojo})${r.seguro ? "" : " · <b>no está segura</b>"}. Compárala con la foto.${r.nota ? " " + esc(r.nota) : ""}`;
+}
+
+$("btnIA").onclick = async () => {
+  const claves = Object.keys(S.fotos).filter((c) => S.lecturas[c] === "" || S.lecturas[c] === null || S.lecturas[c] === undefined);
+  if (!claves.length) { $("iaEstado").hidden = false; $("iaEstado").textContent = "Los medidores con foto ya tienen lectura. Borra una lectura para que la IA la proponga."; return; }
+  if (!confirm(`Se enviarán ${claves.length} foto(s) a Claude (Anthropic) para proponer la lectura. ¿Continuar?`)) return;
+  const b = $("btnIA"); b.disabled = true;
+  const st = $("iaEstado"); st.hidden = false;
+  let hechas = 0, fallas = [];
+  const nombre = (c) => (S.estado.medidores.find((m) => m.clave === c) || {}).nombre || c;
+  await Promise.all(claves.map(async (c) => {
+    const r = await api("/api/leer-ia?clave=" + encodeURIComponent(c), S.fotos[c].archivo, { crudo: true });
+    hechas++; st.textContent = `Leyendo con IA… ${hechas} de ${claves.length}`;
+    if (r.error || r.lectura === null || r.lectura === undefined) { fallas.push(`${nombre(c)}: ${r.error || "no se distingue el odómetro; captúrala a mano."}`); return; }
+    if (S.lecturas[c] !== "" && S.lecturas[c] !== null && S.lecturas[c] !== undefined) return;   // la persona ya escribió mientras tanto
+    S.lecturas[c] = String(r.lectura); S.ia[c] = r; S.n++;
+    const entrada = $("l-" + c); if (entrada) entrada.value = r.lectura;
+    pintarLineaIA(c);
+  }));
+  st.textContent = `La IA propuso ${claves.length - fallas.length} de ${claves.length} lectura(s).` + (fallas.length ? " " + fallas.join(" · ") : "");
+  pintarIA(); revisar();
+};
+
+$("btnClaveIA").onclick = async () => {
+  const b = $("btnClaveIA"); b.disabled = true; b.textContent = "Comprobando…";
+  const r = await api("/api/clave-ia", { clave: $("claveIA").value });
+  b.disabled = false; b.textContent = "Guardar clave";
+  if (r.error) { $("errConfig").hidden = false; $("errConfig").textContent = r.error; return; }
+  $("errConfig").hidden = true; $("claveIA").value = "";
+  S.estado.ia = r; pintarIA();
+};
+$("btnQuitarIA").onclick = async () => {
+  if (!confirm("¿Quitar la clave de la API de este equipo?")) return;
+  const r = await api("/api/clave-ia", { quitar: true });
+  if (!r.error) { S.estado.ia = r; pintarIA(); }
 };
 
 $("btnOtro").onclick = () => { S.bim = null; vista("vCargando"); cargar(); };

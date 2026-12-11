@@ -5,7 +5,8 @@ Lecturas de agua San Lorenzo - plataforma local de MEOR Hub.
 Sirve la interfaz en http://127.0.0.1:8769 (solo en este equipo). La persona sube las fotos del cierre del
 bimestre, escribe la lectura de cada medidor viéndola, la plataforma la valida con las mismas reglas del Excel
 maestro "Control Agua San Lorenzo" y la escribe en su hoja Captura, con respaldo. Las fotos quedan como evidencia.
-Sin IA: nada sale del equipo.
+Sin IA, nada sale del equipo. Opcional: «Leer con IA» envía las fotos a la API de Claude y propone cada lectura
+(lector_ia.py); la persona la compara con la foto y la validación contra el Excel es la misma.
 
 Uso:  Abrir Lecturas de agua.pyw        (acceso directo del escritorio)
       python app.py [--sin-abrir]
@@ -25,7 +26,7 @@ import threading
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import parse_qs, quote, urlparse
 
 AQUI = Path(__file__).resolve().parent
 WEB = AQUI / "web"
@@ -45,6 +46,7 @@ sys.path.insert(0, str(AQUI))
 
 import etiqueta     # noqa: E402
 import excel_agua   # noqa: E402
+import lector_ia    # noqa: E402
 
 TOKEN = secrets.token_urlsafe(24)
 TIPOS = {".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".css": "text/css; charset=utf-8",
@@ -77,7 +79,7 @@ def carpeta_fotos(c: dict) -> Path | None:
 def estado() -> dict:
     c = config()
     salida = {"version": VERSION, "excel": c.get("excel", ""), "fotos": str(carpeta_fotos(c) or ""),
-              "ocr_etiquetas": etiqueta.disponible(), "bimestres": excel_agua.BIMESTRES}
+              "ocr_etiquetas": etiqueta.disponible(), "bimestres": excel_agua.BIMESTRES, "ia": lector_ia.estado()}
     if not c.get("excel"):
         salida["aviso"] = "Elige el Excel «Control Agua San Lorenzo» para empezar."
         return salida
@@ -159,17 +161,18 @@ def guardar(d: dict) -> tuple[dict, int]:
         ruta = excel_agua.guardar_foto(destino, datos["anio"], bimestre, f["clave"], nombres[f["clave"]],
                                        contenido, Path(f.get("nombre") or "foto.jpg").suffix)
         guardadas.append(str(ruta))
-    registrar(bimestre, lecturas, resultado, guardadas)
+    de_ia = sorted(c for c in (d.get("origen_ia") or {}) if c in excel_agua.CLAVES)
+    registrar(bimestre, lecturas, resultado, guardadas, de_ia)
     return {"ok": True, "respaldo": resultado["respaldo"], "celdas": resultado["celdas"], "fotos": guardadas,
             "carpeta_fotos": str(destino)}, 200
 
 
-def registrar(bimestre, lecturas, resultado, fotos) -> None:
+def registrar(bimestre, lecturas, resultado, fotos, de_ia=()) -> None:
     """Bitácora local de cada guardado (quién, cuándo, qué celdas), para auditoría."""
     DATOS_LOCALES.mkdir(parents=True, exist_ok=True)
     linea = {"fecha": dt.datetime.now().isoformat(timespec="seconds"), "usuario": os.environ.get("USERNAME", ""),
              "bimestre": bimestre, "lecturas": lecturas, "celdas": resultado["celdas"],
-             "respaldo": resultado["respaldo"], "fotos": fotos}
+             "respaldo": resultado["respaldo"], "fotos": fotos, "propuestas_por_ia": list(de_ia)}
     with open(DATOS_LOCALES / "bitacora.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(linea, ensure_ascii=False) + "\n")
 
@@ -251,6 +254,11 @@ class Manejador(BaseHTTPRequestHandler):
                 if not crudo or len(crudo) > LIMITE_FOTO:
                     return self._json({"clave": None, "ocr": etiqueta.disponible()})
                 return self._json(etiqueta.identificar(crudo))
+            if ruta == "/api/leer-ia":
+                clave = (parse_qs(urlparse(self.path).query).get("clave") or [""])[0]
+                if not crudo or len(crudo) > LIMITE_FOTO:
+                    return self._json({"error": "La foto está vacía o pesa más de 25 MB."}, 400)
+                return self._json(lector_ia.leer(crudo, clave if clave in excel_agua.CLAVES else ""))
             d = json.loads(crudo.decode("utf-8")) if crudo else {}
             if ruta == "/api/revisar":
                 c = config()
@@ -270,6 +278,12 @@ class Manejador(BaseHTTPRequestHandler):
                     c[tipo] = elegido
                     guardar_config(c)
                 return self._json(estado())
+            if ruta == "/api/clave-ia":
+                if d.get("quitar"):
+                    lector_ia.quitar_clave()
+                else:
+                    lector_ia.guardar_clave(str(d.get("clave") or ""))
+                return self._json(lector_ia.estado())
             if ruta == "/api/abrir":
                 c = config()
                 objetivo = c.get("excel") if d.get("que") == "excel" else str(carpeta_fotos(c) or "")
@@ -277,7 +291,7 @@ class Manejador(BaseHTTPRequestHandler):
                     os.startfile(objetivo)  # noqa: S606 - abre el Excel o la carpeta en este equipo
                     return self._json({"ok": True})
                 return self._json({"error": "Todavía no existe."}, 404)
-        except excel_agua.ErrorExcel as error:
+        except (excel_agua.ErrorExcel, lector_ia.ErrorIA) as error:
             return self._json({"error": str(error)}, 400)
         except (ValueError, KeyError) as error:
             return self._json({"error": f"Solicitud no válida ({type(error).__name__})."}, 400)

@@ -7,3 +7,6 @@ winrt-Windows.Globalization>=2.0
 winrt-Windows.Graphics.Imaging>=2.0
 winrt-Windows.Media.Ocr>=2.0
 winrt-Windows.Storage.Streams>=2.0
+# Lectura con IA (opcional): SDK de Claude y clave en el Administrador de credenciales de Windows
+anthropic>=2.20,<3
+keyring>=25,<26
