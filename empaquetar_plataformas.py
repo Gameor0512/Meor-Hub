@@ -23,6 +23,7 @@ PLATAFORMAS = [
     # nombre, carpeta, empaquetador, zip, clave en descargas.js
     ("Recibos de servicios", "plataforma-recibos", "empaquetar.py", "Recibos Meor.zip", "recibosServicios"),
     ("Viáticos", "plataforma-viaticos", "empaquetar.py", "Viaticos Meor.zip", "viaticos"),
+    ("Lecturas de agua", "plataforma-agua", "empaquetar.py", "Lecturas de agua.zip", "agua"),
     ("Power Meor", "plataforma-power-meor", "local/empaquetar.py", "Power Meor.zip", "powerMeor"),
 ]
 

@@ -6,6 +6,8 @@ const DESCARGAS = {
   recibosServicios: "",
   // Plataforma Viáticos (/viaticos/): pegar aqui el enlace de SharePoint del zip "Viaticos Meor.zip"
   viaticos: "",
+  // Plataforma Lecturas de agua (/agua/): pegar aqui el enlace de SharePoint del zip "Lecturas de agua.zip"
+  agua: "",
   // Power Meor, app de escritorio (/power-meor/): cuando exista la primera versión publicada, pegar aqui
   // https://github.com/meor-plataforma/power-meor-releases/releases/latest/download/PowerMeor-instalador.exe
   powerMeorApp: "",

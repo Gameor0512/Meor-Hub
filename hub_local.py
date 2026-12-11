@@ -36,6 +36,7 @@ MARCA = "X-Meor-Hub"
 ZIPS = {
     "recibosServicios": ("Recibos Meor.zip", "plataforma-recibos", ["empaquetar.py"]),
     "viaticos": ("Viaticos Meor.zip", "plataforma-viaticos", ["empaquetar.py"]),
+    "agua": ("Lecturas de agua.zip", "plataforma-agua", ["empaquetar.py"]),
     "powerMeor": ("Power Meor.zip", "plataforma-power-meor", ["local/empaquetar.py", "--sin-compilar"]),
 }
 # Instalador de la app de escritorio, si se compiló en este equipo (escritorio/compilar_app.py)
