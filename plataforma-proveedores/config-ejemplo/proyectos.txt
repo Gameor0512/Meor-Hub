@@ -1,0 +1,19 @@
+# PROYECTOS / NAVES
+# Una linea por proyecto:   Nombre de la carpeta: palabra clave 1, palabra clave 2, ...
+#
+# - El nombre antes de ":" es como se va a llamar la carpeta.
+# - Las palabras clave se buscan en el asunto, el cuerpo del correo y el nombre del archivo.
+#   No importan mayusculas ni acentos ("Huinalá" = "huinala").
+# - Se revisan EN ORDEN: pon primero los proyectos con palabras mas especificas.
+#   (Ej. Huinala esta en Apodaca, por eso va antes que Apodaca.)
+# - Puedes usar como palabra clave numeros de contrato, calles, abreviaturas, etc.
+# - Las lineas que empiezan con # se ignoran.
+#
+# REVISA ESTA LISTA: la arme con lo que encontre publicado; corrige nombres y agrega los que falten.
+
+HubsPark Huinala: huinala
+HubsPark Independencia: independencia
+Hubs Park El Valle: el valle
+Hubs Coyoacan: coyoacan
+HubsPark Apodaca: apodaca
+HubsPark Tijuana: tijuana

@@ -1,0 +1,8 @@
+# NOMBRES DE PROVEEDORES / CLIENTES
+# Nombre de la carpeta para cada correo o dominio:
+#   correo@dominio.com = Nombre       -> para esa persona
+#   @dominio.com       = Nombre       -> para todos los de esa empresa
+# Si un correo no tiene nombre, el script usa el nombre con el que aparece en
+# Outlook y lo agrega aqui abajo. Corrige los que quieras: la proxima vez que
+# corras el script, las carpetas se renombran solas.
+

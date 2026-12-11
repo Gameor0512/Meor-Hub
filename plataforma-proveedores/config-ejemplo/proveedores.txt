@@ -1,0 +1,4 @@
+# Un correo de proveedor por linea. Las lineas con # se ignoran.
+# Si este archivo tiene correos, el script los usa sin preguntarte.
+# Para darle nombre a la carpeta del proveedor:  correo = Nombre de la carpeta
+# (si no pones nombre, la carpeta se llama como el correo)

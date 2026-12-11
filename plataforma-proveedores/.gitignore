@@ -1,0 +1,11 @@
+# Configuracion y datos reales de proveedores: nunca se suben al repositorio.
+# Las plantillas sin datos estan en config-ejemplo/.
+Programa/*.txt
+*.xlsx
+*.csv
+_*.json
+Prueba_Proveedores/
+instalacion_log.txt
+dist/
+_sistema/
+respaldos/

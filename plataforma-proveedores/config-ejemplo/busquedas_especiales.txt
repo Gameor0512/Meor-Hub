@@ -1,0 +1,14 @@
+# BUSQUEDAS ESPECIALES
+# Cada busqueda empieza con [NOMBRE DE LA CARPETA] y tiene:
+#   correos  = direcciones (de o para) separadas por coma. Vacio = cualquier remitente.
+#   palabras = palabras clave separadas por coma. Se buscan en asunto, cuerpo,
+#              nombre de los adjuntos y en la conversacion completa.
+#              No importan mayusculas, acentos ni separadores ("F-5481" = "F5481").
+# Se descargan los correos de/para esos correos QUE MENCIONEN alguna palabra clave
+# (o que sean de una conversacion donde algun correo las menciona).
+# Para agregar otra busqueda, copia el bloque y cambia los datos.
+
+# Ejemplo (quita los # para usarlo):
+# [NOMBRE DEL PROYECTO - FIDEICOMISO 0000]
+# correos = contabilidad@proveedor.com.mx, @empresa.com.mx
+# palabras = nombre del proyecto, fideicomiso 0000, f0000

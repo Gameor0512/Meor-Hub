@@ -1,0 +1,7 @@
+# CORREOS PARA LA OPCION 4 (Revisar correos uno por uno)
+# Un correo o dominio por linea (o varios separados por coma).
+#   - Correo completo:  contabilidad@proveedor.com.mx -> solo esa persona
+#   - Dominio:          @proveedor.com.mx          -> todos los de esa empresa
+# Al correr el script, si das Enter en "Correos:" se usan los de este archivo.
+# Lo que este despues de # se ignora.
+
