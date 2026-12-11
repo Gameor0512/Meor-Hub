@@ -93,3 +93,4 @@ Cinco aplicaciones que comparten una página de inicio: no hay identidad, almace
 | Power Meor: servidor en la nube | Diseñado, no implementado |
 | Lecturas de agua: lectura de medidores por foto | Prototipo (depende de Claude dentro de claude.ai) |
 | Lecturas de agua con OCR de Windows | No viable: 0 de 30 lecturas con las fotos reales de 2026 (ver documento 03) |
+| Lecturas de agua sin IA (`plataforma-agua`, puerto 8769) | Implementado en la rama `arquitectura/diagnostico-hub`: captura manual con foto al lado, validación con las reglas de la hoja Calculo y escritura solo en Captura con respaldo; 53 pruebas, coincide con las 32 alertas del Excel real. La tarjeta del Hub aún apunta al Artifact |

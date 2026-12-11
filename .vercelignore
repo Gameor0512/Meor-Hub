@@ -20,3 +20,5 @@ hub_local.py
 docs
 # Codigo de Documentos de proveedores: se distribuye con su instalador, no se publica
 plataforma-proveedores
+# Codigo de Lecturas de agua: plataforma local, se distribuye en zip
+plataforma-agua

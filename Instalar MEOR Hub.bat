@@ -7,7 +7,7 @@ set "MEOR_SIN_PAUSA=1"
 set "FALLARON="
 echo.
 echo  MEOR Hub - Instalacion de las plataformas locales
-echo  Recibos de servicios, Viaticos y Power Meor. Una sola vez; baja unos 360 MB.
+echo  Recibos de servicios, Viaticos, Lecturas de agua y Power Meor. Una sola vez; baja unos 360 MB.
 echo.
 where py >nul 2>nul
 if errorlevel 1 (
@@ -19,6 +19,7 @@ if errorlevel 1 (
 )
 call :instalar "Recibos de servicios" "plataforma-recibos"
 call :instalar "Viaticos" "plataforma-viaticos"
+call :instalar "Lecturas de agua" "plataforma-agua"
 if exist "%LOCALAPPDATA%\Power Meor\Power Meor.exe" (
   echo.
   echo  ============================================================

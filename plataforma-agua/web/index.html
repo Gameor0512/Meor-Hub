@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecturas de agua · MEOR Hub</title>
+<meta name="theme-color" content="#f4f4f5">
+<script>(function(){var d=document.documentElement;function a(){var p;try{p=localStorage.getItem('meor-tema')}catch(e){}if(p!=='claro'&&p!=='oscuro')p='auto';var h=new Date().getHours();var t=p==='auto'?((h>=19||h<6)?'oscuro':'claro'):p;d.dataset.tema=t;d.dataset.pref=p;var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='oscuro'?'#12152a':'#f4f4f5'}window.meorTema=a;a();setInterval(a,60000)})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2322263e'/%3E%3Cpath fill='%23ffcc03' d='M32 10c-9.4 0-17 7.4-17 16.6 0 4.7 2 8.9 5.1 11.9L32 50l11.9-11.5c3.2-3 5.1-7.2 5.1-11.9C49 17.4 41.4 10 32 10zm0 26.8c-5.6 0-10.2-4.6-10.2-10.2S26.4 16.4 32 16.4s10.2 4.6 10.2 10.2S37.6 36.8 32 36.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#22263e;--amarillo:#ffcc03;--fondo:#f4f4f5;--texto:#22263e;--texto-2:#4a4e62;--texto-3:#5b5f73;--linea:#dcdde0;--suave:#e0e1e2;--radio:32px;--f-titulo:"Halyard Display","Outfit",system-ui,sans-serif;--f-texto:"Myriad Pro","Lato",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1);--superficie:#fff;--barra:rgba(244,244,245,.82);--azul-tarjeta:#22263e;--ok:#3f7a2a;--ok-f:#e3f0dc;--av:#8a6400;--av-f:#fff4cc;--err:#b3261e;--err-f:#fbe3e1;color-scheme:light}
+html[data-tema=oscuro]{--fondo:#12152a;--texto:#f1f2f7;--texto-2:#b7bbcf;--texto-3:#9298b0;--linea:#2c3152;--suave:#2a2f52;--superficie:#1b1f3b;--barra:rgba(18,21,42,.82);--azul-tarjeta:#272c4e;--ok:#8fc46f;--ok-f:#1f3320;--av:#ffd65a;--av-f:#3a3214;--err:#ff8a80;--err-f:#3d1d22;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 var(--f-texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-titulo);letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:32px}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:20;background:var(--barra);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:88px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:12px}
+.brand img{height:30px;width:auto}
+.brand .sep{width:1px;height:22px;background:#c9cace}
+.brand .hub{font:500 18px var(--f-titulo);letter-spacing:.02em}
+.brand .app{font:500 15px var(--f-titulo);color:var(--texto-3)}
+html[data-tema=oscuro] .brand img{filter:brightness(0) invert(1)}
+.actions{display:flex;align-items:center;gap:8px}
+.iconbtn{height:44px;min-width:44px;padding:0 14px;border:1px solid var(--linea);border-radius:999px;background:var(--superficie);display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:600 14px var(--f-titulo);transition:border-color .25s}
+.iconbtn:hover{border-color:var(--azul)}
+html[data-tema=oscuro] .iconbtn:hover{border-color:var(--amarillo)}
+.eyebrow{margin:0 0 16px;display:inline-flex;align-items:center;gap:10px;font:700 12px var(--f-texto);letter-spacing:.16em;text-transform:uppercase;color:var(--texto-3)}
+.eyebrow::before{content:"";width:24px;height:3px;border-radius:2px;background:var(--amarillo)}
+.lead{margin:14px 0 0;max-width:40em;font-size:17px;color:var(--texto-2)}
+.card{border-radius:var(--radio);padding:28px;background:var(--superficie);box-shadow:0 1px 2px rgba(34,38,62,.06),0 12px 32px -20px rgba(34,38,62,.25)}
+html[data-tema=oscuro] .card{box-shadow:inset 0 0 0 1px var(--linea)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--amarillo);color:#22263e;font:600 17px var(--f-titulo);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,opacity .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(255,204,3,.6)}
+.btn[disabled]{opacity:.55;cursor:default;transform:none;box-shadow:none}
+.btn.sec{background:transparent;color:inherit;border:1px solid var(--linea);min-height:48px;font-size:15px;padding:0 22px}
+.btn.sec:hover{box-shadow:none;border-color:var(--azul)}
+html[data-tema=oscuro] .btn.sec:hover{border-color:var(--amarillo)}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;background:var(--suave);color:var(--texto-2);white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--ok-f);color:var(--ok)}
+.pill.av{background:var(--av-f);color:var(--av)}
+.pill.err{background:var(--err-f);color:var(--err)}
+.error{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:var(--err-f);color:var(--err);font-size:15px}
+.cargando{padding:80px 0;text-align:center;color:var(--texto-3)}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:36px 0 24px}
+.cab h1{font-size:clamp(36px,4.4vw,56px);font-weight:600;letter-spacing:-.03em}
+.archivo{font-size:14px;color:var(--texto-3);margin-top:10px;word-break:break-all}
+.bims{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.bim{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 18px;border:1px solid var(--linea);border-radius:20px;background:var(--superficie);cursor:pointer;min-width:132px;text-align:left;transition:border-color .25s}
+.bim b{font:600 17px var(--f-titulo)}
+.bim span{font-size:12px;color:var(--texto-3)}
+.bim[aria-pressed=true]{border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
+html[data-tema=oscuro] .bim[aria-pressed=true]{border-color:var(--amarillo);box-shadow:inset 0 0 0 1px var(--amarillo)}
+.bim .marca{width:8px;height:8px;border-radius:50%;background:var(--suave);display:inline-block;margin-right:6px}
+.bim .marca.completo{background:var(--ok)}.bim .marca.incompleto{background:var(--av)}
+.zona{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px 26px;border:2px dashed var(--linea);border-radius:24px;margin-bottom:20px;transition:border-color .2s,background .2s}
+.zona.encima{border-color:var(--amarillo);background:var(--av-f)}
+.zona p{margin:0;color:var(--texto-2)}
+.zona b{font:600 18px var(--f-titulo);color:var(--texto);display:block}
+.sueltas{display:flex;gap:12px;flex-wrap:wrap;margin:-6px 0 20px}
+.suelta{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--linea);border-radius:16px;background:var(--superficie)}
+.suelta img{width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:zoom-in}
+.suelta select{height:40px;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);padding:0 8px}
+.medidores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.med{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:18px;border-radius:24px;background:var(--superficie);border:1px solid var(--linea)}
+.med.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--linea))}
+.med.aviso{border-color:var(--av)}
+.med.error{border-color:var(--err)}
+.foto{width:132px;height:160px;border-radius:16px;background:var(--fondo);border:1px dashed var(--linea);display:grid;place-items:center;overflow:hidden;cursor:pointer;color:var(--texto-3);font-size:13px;text-align:center;padding:0}
+.foto img{width:100%;height:100%;object-fit:cover}
+.med h3{font-size:20px;font-weight:600}
+.med .inq{font-size:13px;color:var(--texto-3);margin:2px 0 12px}
+.fila{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.dato small{display:block;font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
+.dato b{font:600 18px var(--f-titulo)}
+.lectura{display:grid;gap:4px}
+.lectura label{font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2)}
+.lectura input{height:50px;width:150px;padding:0 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font:600 20px var(--f-titulo);font-variant-numeric:tabular-nums}
+.lectura input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(255,204,3,.45)}
+.msg{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--texto-2)}
+.ayuda{margin:20px 0;padding:16px 20px;border-radius:18px;background:var(--superficie);border:1px solid var(--linea);font-size:14px;color:var(--texto-2)}
+.ayuda b{color:var(--texto)}
+.barra{position:sticky;bottom:16px;margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 16px 16px 26px;border-radius:999px;background:var(--azul-tarjeta);color:#fff;box-shadow:0 18px 40px -20px rgba(34,38,62,.7)}
+.barra .res{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:#c9cbd6}
+.barra .res b{color:#fff;font:600 18px var(--f-titulo);margin-right:4px}
+.avisos{margin-top:20px}
+.avisos ul{margin:8px 0 0;padding-left:20px}
+.avisos .caja{padding:16px 20px;border-radius:18px;background:var(--av-f);color:var(--av);margin-bottom:10px}
+.avisos .caja.err{background:var(--err-f);color:var(--err)}
+.confirma{display:flex;gap:10px;align-items:center;margin-top:10px;font-weight:700}
+.confirma input{width:20px;height:20px}
+.exito h2{font-size:30px;font-weight:600;margin-bottom:10px}
+.exito p{color:var(--texto-2);margin:6px 0}
+.exito .acc{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+dialog{border:0;border-radius:28px;padding:28px;max-width:640px;width:calc(100% - 32px);background:var(--superficie);color:var(--texto)}
+dialog::backdrop{background:rgba(18,21,42,.6)}
+dialog h2{font-size:26px;margin-bottom:16px}
+.cfg{display:grid;gap:6px;margin-bottom:18px}
+.cfg small{font:700 12px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2)}
+.cfg .ruta{padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font-size:14px;word-break:break-all}
+#visor{max-width:min(960px,96vw);padding:12px;background:#000}
+#visor img{display:block;max-width:100%;max-height:86vh;margin:0 auto;border-radius:16px}
+footer{padding:40px 0;color:var(--texto-3);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.medidores{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wrap{padding-inline:18px}.med{grid-template-columns:minmax(0,1fr)}.foto{width:100%;height:200px}.brand .app{display:none}.barra{border-radius:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" id="hubLink" aria-label="MEOR Hub, inicio">
+      <img src="/logo.svg" alt="meor" width="96" height="20">
+      <span class="sep" aria-hidden="true"></span>
+      <span class="hub">Hub</span>
+      <span class="app">/ Lecturas de agua</span>
+    </a>
+    <div class="actions">
+      <button class="iconbtn" type="button" id="btnConfig"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Configuración</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="cargando" id="vCargando">Cargando…</div>
+
+  <section id="vInicial" hidden>
+    <div class="cab"><div>
+      <p class="eyebrow">Parque Industrial San Lorenzo</p>
+      <h1>Lecturas de agua</h1>
+      <p class="lead">Captura la lectura de los 8 medidores al cierre de cada bimestre. La plataforma revisa cada lectura con las reglas del Excel maestro y la guarda en su hoja Captura, con respaldo.</p>
+    </div></div>
+    <div class="card">
+      <h2 style="font-size:26px">Primero, elige el Excel</h2>
+      <p class="lead" style="margin-top:8px">Es el archivo «Control Agua San Lorenzo» del año, el que tiene las hojas Captura, Calculo y Parametros.</p>
+      <p class="error" id="errInicial" hidden></p>
+      <div style="margin-top:22px"><button class="btn" type="button" data-elegir="excel">Elegir el Excel</button></div>
+    </div>
+  </section>
+
+  <section id="vCaptura" hidden>
+    <div class="cab">
+      <div>
+        <p class="eyebrow" id="eyebrow">Parque Industrial San Lorenzo</p>
+        <h1>Lecturas de agua</h1>
+        <p class="archivo" id="archivo"></p>
+      </div>
+      <button class="btn sec" type="button" data-abrir="excel">Abrir el Excel</button>
+    </div>
+    <p class="error" id="errGeneral" hidden></p>
+
+    <div class="bims" id="bims" role="group" aria-label="Bimestre"></div>
+
+    <div class="zona" id="zona">
+      <p><b>Arrastra aquí las fotos del bimestre</b>Se asignan solas al medidor cuando la etiqueta de la foto se entiende; si no, elige el medidor.</p>
+      <label class="btn sec" style="cursor:pointer">Elegir fotos<input type="file" id="entradaFotos" accept="image/*" multiple hidden></label>
+    </div>
+    <div class="sueltas" id="sueltas" hidden></div>
+
+    <div class="medidores" id="medidores"></div>
+
+    <div class="ayuda"><b>Cómo leer el medidor:</b> escribe los m³ completos que marcan los rodillos negros. Si el rodillo rojo marca 5 o más, súmale uno. Deja vacío el medidor que no tenga lectura este bimestre.</div>
+
+    <div class="avisos" id="avisos"></div>
+
+    <div class="barra">
+      <div class="res">
+        <span><b id="rCapt">0 de 8</b>lecturas</span>
+        <span><b id="rCons">0</b>m³ del bimestre</span>
+        <span><b id="rFotos">0</b>fotos</span>
+      </div>
+      <button class="btn" type="button" id="btnGuardar" disabled>Guardar en el Excel</button>
+    </div>
+  </section>
+
+  <section id="vExito" hidden>
+    <div class="cab"><div><p class="eyebrow">Guardado</p></div></div>
+    <div class="card exito">
+      <h2 id="exitoT">Lecturas guardadas</h2>
+      <p id="exitoCeldas"></p>
+      <p id="exitoFotos"></p>
+      <p id="exitoResp"></p>
+      <p>Al abrir el Excel se recalculan consumo, $/m³, IVA y reparto por fideicomiso. Revisa su hoja Validaciones antes de facturar.</p>
+      <div class="acc">
+        <button class="btn" type="button" data-abrir="excel">Abrir el Excel</button>
+        <button class="btn sec" type="button" data-abrir="fotos">Abrir la carpeta de fotos</button>
+        <button class="btn sec" type="button" id="btnOtro">Capturar otro bimestre</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlgConfig">
+  <h2>Configuración</h2>
+  <div class="cfg"><small>Excel maestro</small><div class="ruta" id="cfgExcel">Sin elegir</div><div><button class="btn sec" type="button" data-elegir="excel">Cambiar</button></div></div>
+  <div class="cfg"><small>Carpeta de fotos</small><div class="ruta" id="cfgFotos">Junto al Excel</div><div><button class="btn sec" type="button" data-elegir="fotos">Cambiar</button></div></div>
+  <div class="cfg"><small>Etiquetas de las fotos</small><div class="ruta" id="cfgOcr"></div></div>
+  <p class="error" id="errConfig" hidden></p>
+  <form method="dialog"><button class="btn" type="submit">Listo</button></form>
+</dialog>
+<dialog id="visor"><form method="dialog"><img id="visorImg" alt=""><button class="btn sec" type="submit" style="margin:12px auto 0;display:flex;color:#fff">Cerrar</button></form></dialog>
+
+<footer><div class="wrap"><span>© 2026 Meor · Lecturas de agua · Uso interno. Nada sale de este equipo.</span><a id="hubLink2" hidden>Volver a MEOR Hub</a></div></footer>
+
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (n) => (n === null || n === undefined || n === "") ? "—" : Number(n).toLocaleString("es-MX");
+const S = { estado: null, bim: null, lecturas: {}, fotos: {}, sueltas: [], revision: null, n: 0 };
+
+async function api(ruta, datos, opciones = {}) {
+  const r = await fetch(ruta, { method: datos === undefined ? "GET" : "POST",
+    headers: Object.assign({ "X-Token": TOKEN }, opciones.crudo ? {} : { "Content-Type": "application/json" }),
+    body: datos === undefined ? undefined : (opciones.crudo ? datos : JSON.stringify(datos)) });
+  let j = {}; try { j = await r.json(); } catch (e) {}
+  return { codigo: r.status, ...j };
+}
+
+function vista(id) { for (const v of ["vCargando", "vInicial", "vCaptura", "vExito"]) $(v).hidden = v !== id; window.scrollTo({ top: 0 }); }
+
+async function cargar() {
+  const e = await api("/api/estado");
+  S.estado = e;
+  $("cfgExcel").textContent = e.excel || "Sin elegir";
+  $("cfgFotos").textContent = e.fotos || "Junto al Excel";
+  $("cfgOcr").textContent = e.ocr_etiquetas ? "Se identifican con el OCR de Windows, en este equipo." : "OCR de Windows no disponible: elige el medidor de cada foto.";
+  if (!e.excel || e.error) {
+    $("errInicial").hidden = !e.error; $("errInicial").textContent = e.error || "";
+    return vista("vInicial");
+  }
+  $("eyebrow").textContent = `Parque Industrial San Lorenzo · ${e.anio}`;
+  $("archivo").textContent = e.excel;
+  if (!S.bim || !e.bimestres.includes(S.bim)) {
+    const pendiente = e.resumen.find((r) => r.estado === "pendiente") || e.resumen.find((r) => r.estado !== "completo");
+    S.bim = (pendiente || e.resumen[e.resumen.length - 1]).bimestre;
+  }
+  pintarBimestres();
+  elegirBimestre(S.bim, false);
+  vista("vCaptura");
+}
+
+function pintarBimestres() {
+  const textos = { completo: "Completo", incompleto: "Incompleto", pendiente: "Pendiente" };
+  $("bims").innerHTML = "";
+  for (const r of S.estado.resumen) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bim"; b.setAttribute("aria-pressed", r.bimestre === S.bim);
+    b.innerHTML = `<b>${esc(r.bimestre)}</b><span><i class="marca ${r.estado}"></i>${textos[r.estado]} · ${r.capturadas} de 8</span>`;
+    b.onclick = () => { if (r.bimestre !== S.bim && (S.n === 0 || confirm("Cambiar de bimestre borra lo que llevas capturado en este. ¿Continuar?"))) elegirBimestre(r.bimestre, true); };
+    $("bims").appendChild(b);
+  }
+}
+
+function elegirBimestre(bim, repintar) {
+  S.bim = bim; S.fotos = {}; S.sueltas = []; S.n = 0;
+  S.lecturas = {};
+  const ya = S.estado.lecturas[bim] || {};
+  for (const m of S.estado.medidores) S.lecturas[m.clave] = ya[m.clave] ?? "";
+  if (repintar) pintarBimestres();
+  pintarMedidores(); pintarSueltas(); revisar();
+}
+
+function pintarMedidores() {
+  const cont = $("medidores"); cont.innerHTML = "";
+  for (const m of S.estado.medidores) {
+    const t = document.createElement("article");
+    t.className = "med"; t.id = "m-" + m.clave;
+    t.innerHTML = `
+      <button class="foto" type="button" data-foto="${m.clave}" aria-label="Foto de ${esc(m.nombre)}"><span>Agregar<br>foto</span></button>
+      <div>
+        <h3>${esc(m.nombre)}</h3>
+        <p class="inq">${esc(m.inquilino)}</p>
+        <div class="fila">
+          <div class="dato"><small>Anterior</small><b class="num" data-ini>—</b></div>
+          <div class="lectura"><label for="l-${m.clave}">Lectura actual (m³)</label>
+            <input id="l-${m.clave}" inputmode="numeric" autocomplete="off" pattern="[0-9,]*" value="${S.lecturas[m.clave] === "" ? "" : S.lecturas[m.clave]}"></div>
+          <div class="dato"><small>Consumo</small><b class="num" data-cons>—</b></div>
+        </div>
+        <div class="msg"><span class="pill" data-pill>Sin lectura</span><span data-msg></span></div>
+      </div>`;
+    const entrada = t.querySelector("input");
+    entrada.addEventListener("input", () => {
+      const limpio = entrada.value.replace(/[^0-9]/g, "");
+      if (limpio !== entrada.value.replace(/,/g, "")) entrada.value = limpio;
+      S.lecturas[m.clave] = limpio; S.n++; revisarPronto();
+    });
+    t.querySelector("[data-foto]").addEventListener("click", () => {
+      if (S.fotos[m.clave]) verFoto(S.fotos[m.clave].url);
+      else elegirFotoPara(m.clave);
+    });
+    cont.appendChild(t);
+  }
+  pintarFotos();
+}
+
+function pintarFotos() {
+  for (const m of S.estado.medidores) {
+    const b = document.querySelector(`[data-foto="${m.clave}"]`); if (!b) continue;
+    const f = S.fotos[m.clave];
+    b.innerHTML = f ? `<img src="${f.url}" alt="Foto de ${esc(m.nombre)}">` : "<span>Agregar<br>foto</span>";
+  }
+  $("rFotos").textContent = Object.keys(S.fotos).length;
+}
+
+function elegirFotoPara(clave) {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/*";
+  i.onchange = () => { if (i.files[0]) { asignar(clave, i.files[0]); } };
+  i.click();
+}
+
+function asignar(clave, archivo) {
+  if (S.fotos[clave]) URL.revokeObjectURL(S.fotos[clave].url);
+  S.fotos[clave] = { archivo, url: URL.createObjectURL(archivo) };
+  S.n++; pintarFotos();
+}
+
+async function recibirFotos(archivos) {
+  for (const a of archivos) {
+    if (!a.type.startsWith("image/")) continue;
+    const r = await api("/api/etiqueta", a, { crudo: true });
+    if (r.clave && !S.fotos[r.clave]) asignar(r.clave, a);
+    else S.sueltas.push({ archivo: a, url: URL.createObjectURL(a), sugerida: r.clave || "" });
+  }
+  pintarSueltas();
+}
+
+function pintarSueltas() {
+  const c = $("sueltas"); c.innerHTML = ""; c.hidden = S.sueltas.length === 0;
+  S.sueltas.forEach((s, k) => {
+    const d = document.createElement("div"); d.className = "suelta";
+    const opciones = S.estado.medidores.map((m) => `<option value="${m.clave}" ${m.clave === s.sugerida ? "selected" : ""}>${esc(m.nombre)}${S.fotos[m.clave] ? " (reemplaza)" : ""}</option>`).join("");
+    d.innerHTML = `<img src="${s.url}" alt="Foto sin asignar"><select aria-label="Medidor de esta foto"><option value="">¿Qué medidor es?</option>${opciones}</select><button class="btn sec" type="button" style="min-height:40px;padding:0 14px">Quitar</button>`;
+    d.querySelector("img").onclick = () => verFoto(s.url);
+    d.querySelector("select").onchange = (ev) => { if (ev.target.value) { asignar(ev.target.value, s.archivo); S.sueltas.splice(k, 1); pintarSueltas(); } };
+    d.querySelector("button").onclick = () => { URL.revokeObjectURL(s.url); S.sueltas.splice(k, 1); pintarSueltas(); };
+    c.appendChild(d);
+  });
+}
+
+function verFoto(url) { $("visorImg").src = url; $("visor").showModal(); }
+
+let temporizador = null;
+function revisarPronto() { clearTimeout(temporizador); temporizador = setTimeout(revisar, 250); }
+
+async function revisar() {
+  const r = await api("/api/revisar", { bimestre: S.bim, lecturas: S.lecturas });
+  if (r.error) { $("errGeneral").hidden = false; $("errGeneral").textContent = r.error; $("btnGuardar").disabled = true; return; }
+  $("errGeneral").hidden = true;
+  S.revision = r;
+  const clases = { ok: "ok", aviso: "av", error: "err", sin: "" };
+  const textos = { ok: "Correcta", aviso: "Revisar", error: "Error", sin: "Sin lectura" };
+  for (const f of r.filas) {
+    const t = $("m-" + f.clave); if (!t) continue;
+    t.className = "med " + (f.estado === "sin" ? "" : f.estado);
+    t.querySelector("[data-ini]").textContent = fmt(f.inicial);
+    t.querySelector("[data-cons]").textContent = f.consumo === null ? "—" : fmt(f.consumo) + " m³";
+    const p = t.querySelector("[data-pill]"); p.className = "pill " + clases[f.estado]; p.textContent = textos[f.estado];
+    t.querySelector("[data-msg]").textContent = f.estado === "sin" ? `Promedio ${fmt(f.base)} m³` : f.mensaje + (f.estado === "ok" ? ` · promedio ${fmt(f.base)} m³` : "");
+  }
+  $("rCapt").textContent = `${r.capturadas} de 8`;
+  $("rCons").textContent = fmt(r.consumo_total);
+  let html = "";
+  if (r.errores.length) html += `<div class="caja err"><b>Corrige antes de guardar</b><ul>${r.errores.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
+  if (r.avisos.length) html += `<div class="caja"><b>Revisa antes de guardar</b><ul>${r.avisos.map((e) => `<li>${esc(e)}</li>`).join("")}</ul>
+    <label class="confirma"><input type="checkbox" id="chkAvisos"> Revisé las fotos y las lecturas son correctas</label></div>`;
+  $("avisos").innerHTML = html;
+  const chk = $("chkAvisos"); if (chk) chk.onchange = habilitar;
+  habilitar();
+}
+
+function habilitar() {
+  const r = S.revision;
+  const ok = r && !r.errores.length && r.capturadas > 0 && (!r.avisos.length || ($("chkAvisos") && $("chkAvisos").checked));
+  $("btnGuardar").disabled = !ok;
+}
+
+function base64De(archivo) {
+  return new Promise((ok, mal) => { const l = new FileReader(); l.onload = () => ok(String(l.result).split(",")[1] || ""); l.onerror = mal; l.readAsDataURL(archivo); });
+}
+
+$("btnGuardar").onclick = async () => {
+  const b = $("btnGuardar"); b.disabled = true; b.textContent = "Guardando…";
+  try {
+    const fotos = [];
+    for (const [clave, f] of Object.entries(S.fotos)) fotos.push({ clave, nombre: f.archivo.name, datos: await base64De(f.archivo) });
+    const r = await api("/api/guardar", { bimestre: S.bim, lecturas: S.lecturas, fotos, confirmar: !!($("chkAvisos") && $("chkAvisos").checked) });
+    if (r.ok) {
+      const celdas = Object.keys(r.celdas || {});
+      $("exitoT").textContent = `${S.bim}: lecturas guardadas`;
+      $("exitoCeldas").textContent = `${celdas.length} lectura(s) escritas en la hoja Captura (${celdas.join(", ")}).`;
+      $("exitoFotos").textContent = r.fotos.length ? `${r.fotos.length} foto(s) guardadas en ${r.carpeta_fotos}.` : "Sin fotos.";
+      $("exitoResp").textContent = `Respaldo del archivo anterior: ${r.respaldo}`;
+      S.n = 0;
+      vista("vExito");
+    } else {
+      $("errGeneral").hidden = false;
+      $("errGeneral").textContent = r.error || (r.confirmar ? "Confirma los avisos antes de guardar." : "No se pudo guardar.");
+      if (r.revision) { S.revision = r.revision; }
+    }
+  } catch (e) {
+    $("errGeneral").hidden = false; $("errGeneral").textContent = "No se pudo guardar. Revisa que la plataforma siga abierta.";
+  } finally { b.textContent = "Guardar en el Excel"; habilitar(); }
+};
+
+$("btnOtro").onclick = () => { S.bim = null; vista("vCargando"); cargar(); };
+$("btnConfig").onclick = () => { $("errConfig").hidden = true; $("dlgConfig").showModal(); };
+document.addEventListener("click", async (ev) => {
+  const el = ev.target.closest("[data-elegir],[data-abrir]"); if (!el) return;
+  if (el.dataset.elegir) {
+    if (S.n > 0 && !confirm("Cambiar el archivo borra lo que llevas capturado. ¿Continuar?")) return;
+    const r = await api("/api/elegir", { tipo: el.dataset.elegir });
+    if (r.error) { for (const id of ["errConfig", "errInicial"]) { $(id).hidden = false; $(id).textContent = r.error; } return; }
+    S.bim = null; await cargar();
+  } else {
+    const r = await api("/api/abrir", { que: el.dataset.abrir });
+    if (r.error) alert(r.error);
+  }
+});
+
+const zona = $("zona");
+zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("encima"); });
+zona.addEventListener("dragleave", () => zona.classList.remove("encima"));
+zona.addEventListener("drop", (e) => { e.preventDefault(); zona.classList.remove("encima"); recibirFotos([...e.dataTransfer.files]); });
+$("entradaFotos").onchange = (e) => { recibirFotos([...e.target.files]); e.target.value = ""; };
+window.addEventListener("beforeunload", (e) => { if (S.n > 0 && !$("vCaptura").hidden) { e.preventDefault(); e.returnValue = ""; } });
+
+(function hub() {
+  const u = new URLSearchParams(location.search).get("hub");
+  if (u && /^https?:\/\/[A-Za-z0-9.-]+(:[0-9]{1,5})?\/?$/.test(u)) { for (const id of ["hubLink", "hubLink2"]) { $(id).href = u; } $("hubLink2").hidden = false; }
+})();
+cargar();
+</script>
+</body>
+</html>

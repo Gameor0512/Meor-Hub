@@ -150,6 +150,8 @@ Lo que sí sirve de forma determinista:
 
 ## Propuesta: Lecturas de agua fuera de un Artifact
 
+Estado: el modo sin IA está construido en `plataforma-agua/` (ver su README).
+
 Hoy la lectura vive en una página de claude.ai: depende de una sesión de Claude, sus datos quedan en esa página y
 no hay validación ni respaldo. La propuesta es una plataforma más del Hub, `plataforma-agua`, con el mismo patrón
 que Viáticos (Python local, ventana en el navegador, puerto propio):

@@ -1,0 +1,5 @@
+# Datos de cada equipo: nunca se suben al repositorio
+config.json
+plataforma.log
+__pycache__/
+dist/
