@@ -23,7 +23,10 @@ Portal de programas internos de Meor (tarjetas + guía por programa). Sitio est�
 - `descargas.js`, `flujo.js`, `guia.css` — compartidos por las guías.
 - `empaquetar_plataformas.py` — arma en `dist-descargas/` los zips de las tres plataformas locales para subirlos a
   SharePoint y pegar los enlaces en `descargas.js` (`py empaquetar_plataformas.py`). No se publica.
-- `vercel.json` — `/recibos-luz` redirige a `/recibos/`. Lecturas de agua ya no usa la página de claude.ai: `/agua/` es su guía.
+- `vercel.json` — sitio estático (`"framework": null`, preset «Other», sin compilación); `/recibos-luz` redirige a
+  `/recibos/`. Lecturas de agua ya no usa la página de claude.ai: `/agua/` es su guía. Si Vercel sugiere configurar
+  el repositorio con varios servicios, no aplica: las plataformas corren en cada equipo (127.0.0.1) y `.vercelignore`
+  las deja fuera del sitio.
 
 Botón **Abrir** de las guías: cada instalador registra para la persona un vínculo de Windows (`meor-recibos:`,
 `meor-viaticos:`, `meor-agua:`, `meor-powermeor:`) que abre la plataforma aunque esté cerrada; el navegador pide permiso la primera

@@ -181,10 +181,22 @@ Costo de la API, con precios de lista de Anthropic (USD por millón de tokens, c
 | Claude Sonnet 5.5 | 2.00 | 10.00 |
 | Claude Haiku 5.5 | 0.10 | 0.50 |
 
-Una foto de unos 800 × 1,000 px equivale a cerca de 1,100 tokens de entrada (aproximación de ancho × alto ÷ 750;
-pendiente de medir con `count_tokens`). Con Opus 5.5, 8 fotos más instrucciones y respuesta cuestan del orden de
-**0.10 USD por bimestre, menos de 1 USD al año**. Requiere una cuenta de la Consola de Anthropic: es un gasto
-pequeño, pero necesita autorización. El modo sin IA no cuesta nada y funciona aunque la API no esté disponible.
+Corroborado el 11-dic-2026 con la página de precios y la de visión de Anthropic, y con las 30 fotos reales de 2026.
+Claude Opus 5.5 está en el nivel de alta resolución: cada imagen cuesta ⌈ancho/28⌉ × ⌈alto/28⌉ tokens (máximo
+4,784). La plataforma reduce cada foto a 1,568 px de lado mayor: las 30 fotos dan entre 315 y 1,488 tokens, 919 en
+promedio, más unos 420 de instrucciones. En Opus 5.5 el razonamiento siempre está activo y se cobra como salida;
+su tamaño no se conoce hasta medirlo, así que se calculan tres casos (respuesta JSON de unos 80 tokens más el
+razonamiento):
+
+| Razonamiento por foto | USD por foto | USD por bimestre (8 fotos) | USD al año (48 fotos) | Año, leyendo cada foto dos veces |
+|---|---|---|---|---|
+| Bajo, 300 tokens | 0.013 | 0.10 | 0.62 | 1.24 |
+| Medio, 1,000 tokens | 0.027 | 0.22 | 1.29 | 2.59 |
+| Alto, 3,000 tokens | 0.067 | 0.54 | 3.21 | 6.43 |
+
+**Entre 1 y 3 USD al año** en uso normal y menos de 7 USD en el peor caso. La estimación anterior (0.10 USD por
+bimestre) no contaba el razonamiento. La cifra real queda en `bitacora_ia.jsonl` con los tokens de cada lectura.
+Requiere una cuenta de la Consola de Anthropic: es un gasto pequeño, pero necesita autorización. El modo sin IA no cuesta nada y funciona aunque la API no esté disponible.
 
 Validación antes de usarla: correr las 30 fotos de 2026 por la API y comparar contra las lecturas capturadas
 (el mismo `bench_medidores.py`, cambiando el lector). Criterio: 29 de 30 a ±1 m³ y cero lecturas que pasen la

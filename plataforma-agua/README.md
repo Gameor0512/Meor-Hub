@@ -34,8 +34,9 @@ las lecturas de la IA con sus fotos». Si la persona corrige una lectura, deja d
 - **Modelo:** `claude-opus-5-5`, esfuerzo `medium`, respuesta en JSON con esquema fijo y respaldo automático si el
   modelo declina (`fallbacks: "default"`). El modelo solo transcribe los rodillos negros y el primer rojo; el
   redondeo (rojo en 5 o más suma uno) lo aplica `lector_ia.py`.
-- **Costo:** unos 0.01 USD por foto (lista de Anthropic: 4 USD por millón de tokens de entrada y 20 de salida);
-  menos de 0.10 USD por bimestre. Cada lectura queda en `%LOCALAPPDATA%\MeorHub\Agua\bitacora_ia.jsonl` con sus
+- **Costo:** entre 0.01 y 0.07 USD por foto (lista de Anthropic: 4 USD por millón de tokens de entrada y 20 de
+  salida; el razonamiento del modelo se cobra como salida): de 0.10 a 0.54 USD por bimestre, de 1 a 3 USD al año
+  (cálculo en `docs/arquitectura/03-ocr-recibos-agua.md`). Cada lectura queda en `%LOCALAPPDATA%\MeorHub\Agua\bitacora_ia.jsonl` con sus
   tokens y costo estimado; `bitacora.jsonl` anota qué lecturas guardadas propuso la IA.
 - **Clave:** Configuración › Lectura con IA. Se comprueba sin costo y se guarda en el Administrador de credenciales
   de Windows de ese equipo; nunca en `config.json` ni en el repositorio. También sirve la variable
