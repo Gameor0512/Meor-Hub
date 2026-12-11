@@ -53,9 +53,10 @@ def archivos_fuente() -> list[Path]:
 
 
 def huella_fuentes() -> str:
-    """SHA-256 de las fuentes de la interfaz. Ignora el fin de línea (CRLF o LF)."""
+    """SHA-256 de las fuentes de la interfaz. Ignora el fin de línea (CRLF o LF) y ordena las rutas
+    como texto, distinguiendo mayúsculas: Windows ordena sin distinguirlas y Linux (GitHub Actions) sí."""
     h = hashlib.sha256()
-    for f in archivos_fuente():
+    for f in sorted(archivos_fuente(), key=lambda p: p.relative_to(FRONTEND).as_posix()):
         h.update(f.relative_to(FRONTEND).as_posix().encode("utf-8") + b"\0")
         h.update(f.read_bytes().replace(b"\r\n", b"\n") + b"\0")
     return h.hexdigest()
