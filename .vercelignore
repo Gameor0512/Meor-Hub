@@ -16,3 +16,5 @@ dist-descargas
 Instalar MEOR Hub.bat
 Abrir MEOR Hub.bat
 hub_local.py
+# Documentación interna de arquitectura: no se publica
+docs

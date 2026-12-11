@@ -1,0 +1,105 @@
+# 03. Estudio de OCR para recibos de agua
+
+## Conclusión
+
+1. **La premisa necesita corregirse.** La página de Lecturas de agua no lee recibos: lee **fotos de 8 medidores
+   analógicos** del Parque Industrial San Lorenzo (Nave 1, 2, 3A, 3B, 4, 4 WC, 4 nuevo y áreas comunes) con
+   `claude.use("sample")` y `modelTier: "complex"`, y llena el Excel bimestral de prorrateo. Los recibos de agua de
+   CESPM, SADM y JMAS los baja Recibos de servicios y hoy **nadie extrae sus datos**.
+2. **Para recibos de agua no hace falta OCR en 9 de cada 10 casos.** Los 17 recibos de CESPM y SADM probados tienen
+   texto nativo y además son CFDI: muchos tienen su XML junto al PDF (45 XML en las carpetas de agua). El XML da
+   importe, RFC, folio fiscal y fechas exactas, y Viáticos ya lo lee (`facturas.leer_cfdi`).
+3. **El OCR de Windows sirve como respaldo, no como lector principal.** Sobre los mismos recibos renderizados a
+   250 dpi acierta 84 % de los campos con reglas deterministas y 93 % del total a pagar con el motor de Viáticos.
+   En calidad de foto baja a 40 %.
+4. **Para los medidores, el OCR de Windows no se pudo probar**: no hay fotos de medidores en el equipo. Por cómo
+   funciona (texto de documentos, no contadores de rodillos), la expectativa es baja. Se necesita una prueba con
+   10 fotos reales antes de decidir. Hasta entonces, la lectura con Claude se queda.
+
+## Prueba ejecutada
+
+- Script: [`evidencia/bench_agua.py`](evidencia/bench_agua.py). Usa `plataforma-viaticos/ocr.py` y
+  `facturas.py` sin cambios, con el entorno de Viáticos (`%LOCALAPPDATA%\MeorHub\Viaticos\venv`).
+- Documentos: copias de 11 recibos CESPM (2022 a 2026), 6 SADM (2023 a 2025), 3 JMAS (septiembre de 2026), una
+  foto de celular de un recibo JMAS y una captura de pantalla de un estado de cuenta. Los originales no se tocaron.
+- Verdad: los campos leídos del texto nativo de cada PDF. Prueba: los mismos campos leídos por el OCR de Windows
+  (es-MX) sobre la página en tres calidades: 250 dpi, 150 dpi y "foto" (120 dpi, giro de 2.5°, JPEG calidad 35).
+- Se mide la exactitud **por campo** (coincidencia exacta del valor) por separado del error de caracteres (CER),
+  porque un CER bajo no garantiza que el importe salga bien.
+
+### Resultados por campo
+
+| Campo | Texto nativo | OCR 250 dpi | OCR 250 dpi + reglas | OCR 150 dpi + reglas | OCR foto + reglas |
+|---|---|---|---|---|---|
+| Cuenta CESPM | 11/11 | 11/11 | 11/11 | 11/11 | 11/11 |
+| Medidor CESPM | 9/9 | 9/9 | 9/9 | 9/9 | 9/9 |
+| Periodo CESPM | 9/9 | 9/9 | 9/9 | 9/9 | 0/9 |
+| Fecha límite CESPM | 8/8 | 8/8 | 8/8 | 8/8 | 1/8 |
+| Vencimiento y mes SADM | 12/12 | 12/12 | 12/12 | 12/12 | 0/12 |
+| Total a pagar | 15/15 | 0/15 | 11/15 | 13/15 | 11/15 |
+| Folio fiscal (UUID) | 16/16 | 7/16 | 7/16 | 4/16 | 0/16 |
+| **Todos** | **80/80** | **56/80 (70 %)** | **67/80 (84 %)** | **66/80 (83 %)** | **32/80 (40 %)** |
+| Total con el motor de Viáticos | — | 14/15 | 14/15 | 14/15 | 10/15 |
+
+- Las "reglas" son correcciones deterministas: letras `o` y `O` leídas en lugar de ceros (`1,350.oo`), espacio en
+  lugar de coma de miles (`27 036.00`) y etiquetas cortadas (`TOTAL A PAGA`). Sin ellas, el OCR no acierta ningún
+  total.
+- Tiempo por página: 0.9 s con texto nativo, 2.5 s con OCR a 250 dpi y 1.4 s a 150 dpi (mediana). CER mediano: 32 %,
+  inflado por el orden de lectura distinto y los códigos de barras.
+- Foto de celular de un recibo JMAS (576 × 1024): cuenta, fechas, lecturas (61538 y 61513) y consumo (25 m³) se
+  leen bien; el total sale como `$1,089.OO` y requiere las reglas.
+- Captura de pantalla de 456 × 735: ilegible (`$` leído como `S`, cifras cambiadas). Una imagen así debe rechazarse
+  y pedirse otra.
+- Los tres PDF de JMAS de septiembre de 2026 están vacíos (ver el diagnóstico): no se pudieron medir.
+
+## Comparativa de alternativas
+
+| Alternativa | Costo por documento | Exactitud medida | Velocidad | Local | Mantenimiento | Veredicto |
+|---|---|---|---|---|---|---|
+| D. XML del CFDI | 0 | Exacto (estructura del SAT) | Inmediata | Sí | Nulo: ya existe en Viáticos | **Primera opción** |
+| D. Texto nativo del PDF | 0 | 80/80 | 0.9 s | Sí | Reglas por organismo | **Segunda opción** |
+| A. OCR de Windows | 0 | 84 % de campos, 93 % del total | 2.5 s | Sí, solo Windows | Ya existe en Viáticos | **Respaldo para escaneos y fotos** |
+| B. Otro OCR local (RapidOCR/ONNX) | 0 | Sin medir en recibos. `Meor-OS/O1-2/prototipos/ocr-onnx` ya lo comparó contra Windows en otro banco | Pendiente | Sí, multiplataforma | Modelos de 10 a 20 MB | Evaluar solo si el OCR debe correr en un servidor Linux |
+| C. OCR en la nube (Document Intelligence Read) | 1.50 USD por 1,000 páginas; 500 páginas gratis al mes | Sin medir | Red | No | Bajo | Solo si Viáticos o Recibos pasan a la nube |
+| E. Híbrido (XML › texto › OCR) | 0 | El mejor disponible por documento | Según el caso | Sí | Bajo | **Recomendado** |
+| Modelo de lenguaje (Claude) | Variable | No necesario para recibos | Segundos | No | Prompts | Solo para casos ambiguos, nunca por defecto |
+
+## Flujo propuesto dentro de Recibos de servicios
+
+```mermaid
+flowchart TD
+  A[Recibo descargado o cargado] --> B{¿Hay XML del CFDI?}
+  B -- sí --> X[leer_cfdi: importes, RFC, UUID, fechas]
+  B -- no --> C{¿El PDF tiene texto?<br/>12 palabras o más}
+  C -- sí --> T[Texto nativo + reglas del organismo]
+  C -- no --> O[OCR de Windows + reglas]
+  X & T & O --> V[Validaciones deterministas]
+  V --> V1[Cuenta conocida del inmueble]
+  V --> V2[Periodo siguiente al anterior]
+  V --> V3[Total = cargos + IVA ± redondeo]
+  V --> V4[UUID no repetido]
+  V1 & V2 & V3 & V4 --> R{¿Pasa todo?}
+  R -- sí --> G[Registro en el índice del inmueble]
+  R -- no --> P[Pendiente de revisión con el motivo]
+```
+
+- Reutilizable de Viáticos sin cambios: `ocr.leer_pdf`, `ocr.leer_imagen`, `ocr.agrupar_renglones`,
+  `facturas.leer_cfdi`, `facturas._importe` y la verificación del QR del SAT.
+- No reutilizable: la clasificación de gastos, el cálculo de viáticos y el Excel de comprobación.
+- Propio de recibos: reglas por organismo (CESPM, SADM, JMAS, CFE, Telmex), relación cuenta › inmueble, control de
+  periodos y duplicados por UUID o por cuenta + periodo.
+- Resultado: un `recibos.json` o `recibos.csv` por inmueble junto a los PDF en `01. - Inmuebles`, sin otra
+  plataforma ni base de datos nueva.
+
+## Plan
+
+1. Corregir `ya_existe()` para que no acepte PDF vacíos (defecto de JMAS).
+2. Extraer el lector documental de Viáticos a un paquete compartido (`comun/documentos`), sin cambiar su
+   comportamiento; las pruebas de Viáticos deben seguir pasando.
+3. Reglas de CESPM y SADM con este banco de pruebas como verificación automática en CI (sin datos reales en el
+   repositorio: solo los valores esperados en un archivo local).
+4. JMAS y CFE cuando haya recibos válidos.
+5. Prueba de 10 fotos de medidores de San Lorenzo con el OCR de Windows. Criterio: 95 % de lecturas exactas para
+   reemplazar a Claude; si no, se queda Claude con la corrección manual que ya tiene.
+
+Costo de infraestructura: 0. Todo corre en la computadora donde ya corre Recibos.
