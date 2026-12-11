@@ -12,9 +12,13 @@ const DESCARGAS = {
   // Power Meor, versión con Python (/power-meor/, opción secundaria): enlace de SharePoint del zip "Power Meor.zip"
   powerMeor: ""
 };
+// En una copia del repositorio (Abrir MEOR Hub.bat, 127.0.0.1) las plataformas ya están en la carpeta: no se descargan.
+const HUB_LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 function activarDescarga(clave){
-  const b=document.querySelector("[data-dl]"); const url=DESCARGAS[clave];
-  if(url){b.href=url;} else {b.classList.add("off"); b.removeAttribute("href"); const n=document.querySelector("[data-dlnote]"); if(n) n.textContent="La descarga estará disponible muy pronto.";}
+  const b=document.querySelector("[data-dl]"); const url=DESCARGAS[clave]; const n=document.querySelector("[data-dlnote]");
+  if(url){b.href=url;}
+  else if(HUB_LOCAL){b.style.display="none"; if(n) n.textContent="Ya la tienes en esta copia del repositorio. Instálala una vez con «Instalar MEOR Hub.bat».";}
+  else {b.classList.add("off"); b.removeAttribute("href"); if(n) n.textContent="La descarga estará disponible muy pronto.";}
   if(clave==="proveedores"){
     const NOMBRE="Descarga masiva de Outlook";
     document.title=NOMBRE+" · Guía";

@@ -12,3 +12,7 @@ empaquetar_plataformas.py
 dist-descargas
 # Compilación automática de la app de escritorio (GitHub Actions): no se publica
 .github
+# Uso desde una copia del repositorio (instalador de las plataformas y portal local): no se publican
+Instalar MEOR Hub.bat
+Abrir MEOR Hub.bat
+hub_local.py

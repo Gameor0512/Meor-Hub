@@ -56,7 +56,8 @@ La plataforma responde únicamente en `127.0.0.1`: nadie más en la red puede ve
 | `local\instalar_fuentes.py` | Instala para el usuario las fuentes de `brand\fonts` que falten. |
 | `local\crear_acceso.py` | Accesos directos en el Escritorio y el menú Inicio, y el vínculo `meor-powermeor:` del botón de MEOR Hub. |
 | `local\respaldo.py` | Respaldo diario de la base (API de respaldo de SQLite) y de las imágenes en Documentos. |
-| `local\empaquetar.py` | Compila la interfaz fuera de OneDrive y arma `dist\Power Meor.zip` (enlace en `descargas.js` › `powerMeor`). |
+| `local\empaquetar.py` | Compila la interfaz fuera de OneDrive y arma `dist\Power Meor.zip` (enlace en `descargas.js` › `powerMeor`). Con `--solo-interfaz` solo compila `frontend\dist`; con `--verificar-interfaz` revisa que esté al día. |
+| `frontend\dist` | Interfaz compilada. Se sube al repositorio para que una copia clonada funcione sin Node.js: si cambias `frontend\`, compila con `--solo-interfaz` y súbela en el mismo commit (GitHub Actions avisa si quedó vieja). |
 
 Probar sin instalar (con un entorno que tenga `local\requirements.txt`):
 

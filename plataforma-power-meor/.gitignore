@@ -3,7 +3,7 @@
 **/__pycache__/
 .pytest_cache/
 frontend/node_modules/
-frontend/dist/
+# frontend/dist sí se sube: una copia clonada abre Power Meor sin Node.js (local/empaquetar.py --solo-interfaz)
 *.pyc
 .venv-e2e/
 # Modo local: paquete para SharePoint

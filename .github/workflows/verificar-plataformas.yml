@@ -1,0 +1,34 @@
+# Revisa en cada cambio que una copia clonada del repositorio funcione: el código de las
+# plataformas compila y la interfaz de Power Meor que viaja en el repo (frontend/dist)
+# corresponde a su código. Corre en Ubuntu en segundos, dentro de los minutos gratuitos.
+name: Verificar plataformas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Interfaz de Power Meor al día con su código
+        run: python plataforma-power-meor/local/empaquetar.py --verificar-interfaz
+
+      - name: El código de las plataformas compila
+        shell: bash
+        run: |
+          python -m compileall -q hub_local.py empaquetar_plataformas.py plataforma-recibos plataforma-viaticos \
+            plataforma-power-meor/local plataforma-power-meor/backend/app
+          for f in plataforma-*/*.pyw; do python -m py_compile "$f"; done
