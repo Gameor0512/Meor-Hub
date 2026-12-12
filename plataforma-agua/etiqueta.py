@@ -83,8 +83,16 @@ def _norm(texto: str) -> str:
     return re.sub(r"\s+", " ", texto)
 
 
-def medidor_de_texto(texto: str) -> str | None:
-    """Clave del medidor según la etiqueta, o None si no es claro."""
+SAN_LORENZO = {"N1", "N2", "N3A", "N3B", "N4", "N4WC", "N4LL", "MACRO"}
+
+
+def medidor_de_texto(texto: str, medidores: list[dict] | None = None) -> str | None:
+    """Clave del medidor según la etiqueta, o None si no es claro.
+
+    Con los medidores de San Lorenzo (o sin catálogo) usa las reglas afinadas con sus fotos; en otro proyecto busca
+    en la etiqueta la clave, el nombre o la nave/área de cada medidor del catálogo y solo asigna si hay uno."""
+    if medidores and {m["clave"] for m in medidores} != SAN_LORENZO:
+        return _medidor_generico(texto, medidores)
     t = _norm(texto)
     if re.search(r"areas? comun|macro|parque general", t):
         return "MACRO"
@@ -105,6 +113,27 @@ def medidor_de_texto(texto: str) -> str | None:
     return encontrados.pop() if len(encontrados) == 1 else None
 
 
-def identificar(contenido: bytes) -> dict:
+def _medidor_generico(texto: str, medidores: list[dict]) -> str | None:
+    t = " " + re.sub(r"[^a-z0-9]+", " ", _norm(texto)) + " "
+    if not t.strip():
+        return None
+    puntos = {}
+    for m in medidores:
+        mejor = 0
+        for alias, peso in ((m.get("nombre", ""), 3), (m.get("nave", ""), 2), (m.get("clave", ""), 1)):
+            a = re.sub(r"[^a-z0-9]+", " ", _norm(alias)).strip()
+            if a and f" {a} " in t:
+                mejor = max(mejor, peso * 100 + len(a))   # a igual tipo de coincidencia, gana la más larga
+        if mejor:
+            puntos[m["clave"]] = mejor
+    if not puntos:
+        return None
+    orden = sorted(puntos.items(), key=lambda kv: kv[1], reverse=True)
+    if len(orden) > 1 and orden[0][1] == orden[1][1]:
+        return None
+    return orden[0][0]
+
+
+def identificar(contenido: bytes, medidores: list[dict] | None = None) -> dict:
     texto = texto_de(contenido)
-    return {"clave": medidor_de_texto(texto) if texto else None, "texto": texto[:200], "ocr": disponible()}
+    return {"clave": medidor_de_texto(texto, medidores) if texto else None, "texto": texto[:200], "ocr": disponible()}

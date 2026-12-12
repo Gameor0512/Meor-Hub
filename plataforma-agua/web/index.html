@@ -89,6 +89,22 @@ html[data-tema=oscuro] .bim[aria-pressed=true]{border-color:var(--amarillo);box-
 .lectura input{height:50px;width:150px;padding:0 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);font:600 20px var(--f-titulo);font-variant-numeric:tabular-nums}
 .lectura input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 4px rgba(255,204,3,.45)}
 .msg{margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--texto-2)}
+.selp{height:44px;max-width:260px;padding:0 12px;border:1px solid var(--linea);border-radius:999px;background:var(--superficie);color:var(--texto);font:600 14px var(--f-texto)}
+.tabla{width:100%;border-collapse:collapse;font-size:14px}
+.tabla th{font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3);text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea)}
+.tabla td{padding:8px 6px;border-bottom:1px solid var(--linea);vertical-align:middle}
+.tabla td.n,.tabla th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tabla input{width:100%;height:38px;padding:0 10px;border:1px solid var(--linea);border-radius:10px;background:var(--fondo);color:var(--texto);font:14px var(--f-texto)}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 18px}
+.cifra{padding:14px 16px;border:1px solid var(--linea);border-radius:16px}
+.cifra small{display:block;font:700 11px var(--f-texto);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-3)}
+.cifra b{font:600 24px var(--f-titulo)}
+.cifra span{display:block;font-size:12px;color:var(--texto-3)}
+.modelo{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.modelo:has(input:checked){border-color:var(--azul);box-shadow:inset 0 0 0 1px var(--azul)}
+.modelo small{display:block;color:var(--texto-3);font-size:12px}
+.seccion{font:600 18px var(--f-titulo);margin:22px 0 8px}
+dialog.ancho{max-width:860px}
 .ia-linea{margin-top:10px;font-size:13px;color:var(--texto-2)}
 .ia-linea b{color:var(--texto)}
 .ia-estado{margin:-8px 0 20px;font-size:14px;color:var(--texto-2)}
@@ -133,6 +149,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <span class="app">/ Lecturas de agua</span>
     </a>
     <div class="actions">
+      <select class="selp" id="selProyecto" aria-label="Proyecto" hidden></select>
       <button class="iconbtn" type="button" id="btnConfig"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Configuración</span></button>
     </div>
   </div>
@@ -143,22 +160,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   <section id="vInicial" hidden>
     <div class="cab"><div>
-      <p class="eyebrow">Parque Industrial San Lorenzo</p>
+      <p class="eyebrow">MEOR Hub</p>
       <h1>Lecturas de agua</h1>
-      <p class="lead">Captura la lectura de los 8 medidores al cierre de cada bimestre. La plataforma revisa cada lectura con las reglas del Excel maestro y la guarda en su hoja Captura, con respaldo.</p>
+      <p class="lead">Captura la lectura de los medidores de cada proyecto al cierre del bimestre. La plataforma revisa cada lectura con las reglas del Excel de control y la guarda en su hoja Captura, con respaldo.</p>
     </div></div>
     <div class="card">
-      <h2 style="font-size:26px">Primero, elige el Excel</h2>
-      <p class="lead" style="margin-top:8px">Es el archivo «Control Agua San Lorenzo» del año, el que tiene las hojas Captura, Calculo y Parametros.</p>
+      <h2 style="font-size:26px">Primero, agrega un proyecto</h2>
+      <p class="lead" style="margin-top:8px">Si el proyecto ya tiene su Excel de control de agua (por ejemplo «Control Agua San Lorenzo»), elígelo. Si es un proyecto nuevo, la plataforma crea el Excel con sus medidores.</p>
       <p class="error" id="errInicial" hidden></p>
-      <div style="margin-top:22px"><button class="btn" type="button" data-elegir="excel">Elegir el Excel</button></div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" data-proyecto="agregar">Elegir un Excel existente</button><button class="btn sec" type="button" data-proyecto="nuevo">Crear un proyecto nuevo</button></div>
     </div>
   </section>
 
   <section id="vCaptura" hidden>
     <div class="cab">
       <div>
-        <p class="eyebrow" id="eyebrow">Parque Industrial San Lorenzo</p>
+        <p class="eyebrow" id="eyebrow">Proyecto</p>
         <h1>Lecturas de agua</h1>
         <p class="archivo" id="archivo"></p>
       </div>
@@ -173,6 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <label class="btn sec" style="cursor:pointer">Elegir fotos<input type="file" id="entradaFotos" accept="image/*" multiple hidden></label>
         <button class="btn sec" type="button" id="btnIA" hidden disabled>Leer con IA</button>
+        <button class="btn sec" type="button" id="btnPanelIA" hidden>Consumo de IA</button>
       </div>
     </div>
     <p class="ia-estado" id="iaEstado" hidden></p>
@@ -186,7 +204,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
     <div class="barra">
       <div class="res">
-        <span><b id="rCapt">0 de 8</b>lecturas</span>
+        <span><b id="rCapt">0</b>lecturas</span>
         <span><b id="rCons">0</b>m³ del bimestre</span>
         <span><b id="rFotos">0</b>fotos</span>
       </div>
@@ -213,16 +231,57 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <dialog id="dlgConfig">
   <h2>Configuración</h2>
-  <div class="cfg"><small>Excel maestro</small><div class="ruta" id="cfgExcel">Sin elegir</div><div><button class="btn sec" type="button" data-elegir="excel">Cambiar</button></div></div>
+  <div class="cfg"><small>Proyectos</small>
+    <table class="tabla"><tbody id="cfgProyectos"></tbody></table>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn sec" type="button" data-proyecto="agregar">Agregar Excel existente</button><button class="btn sec" type="button" data-proyecto="nuevo">Crear proyecto nuevo</button></div></div>
+  <div class="cfg"><small>Excel del proyecto activo</small><div class="ruta" id="cfgExcel">Sin elegir</div><div><button class="btn sec" type="button" data-elegir="excel">Cambiar</button></div></div>
   <div class="cfg"><small>Carpeta de fotos</small><div class="ruta" id="cfgFotos">Junto al Excel</div><div><button class="btn sec" type="button" data-elegir="fotos">Cambiar</button></div></div>
   <div class="cfg"><small>Etiquetas de las fotos</small><div class="ruta" id="cfgOcr"></div></div>
   <div class="cfg"><small>Lectura con IA (opcional)</small><div class="ruta" id="cfgIA">Sin configurar</div>
-    <p class="nota">Con una clave de la API de Claude, el botón «Leer con IA» propone la lectura de cada foto. Las fotos se envían a Anthropic solo al pulsarlo; cuesta entre 0.10 y 0.54 USD por bimestre, de 1 a 3 USD al año. La clave se guarda en el Administrador de credenciales de Windows de este equipo.</p>
+    <p class="nota">Con una clave de la API de Claude, el botón «Leer con IA» propone la lectura de cada foto. Las fotos se envían a Anthropic solo al pulsarlo; con Claude Opus 5.5 cuesta de 0.01 a 0.07 USD por foto (otros modelos, en «Consumo y modelo de IA»). La clave se guarda en el Administrador de credenciales de Windows de este equipo.</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="password" id="claveIA" placeholder="sk-ant-…" autocomplete="off" style="flex:1;min-width:220px">
-      <button class="btn sec" type="button" id="btnClaveIA">Guardar clave</button><button class="btn sec" type="button" id="btnQuitarIA" hidden>Quitar</button></div></div>
+      <button class="btn sec" type="button" id="btnClaveIA">Guardar clave</button><button class="btn sec" type="button" id="btnQuitarIA" hidden>Quitar</button></div>
+    <div><button class="btn sec" type="button" id="btnPanelIA2">Consumo y modelo de IA</button></div></div>
   <p class="error" id="errConfig" hidden></p>
   <form method="dialog"><button class="btn" type="submit">Listo</button></form>
 </dialog>
+<dialog id="dlgNuevo" class="ancho">
+  <h2>Proyecto nuevo</h2>
+  <p class="nota" style="margin:-6px 0 16px;color:var(--texto-2)">La plataforma crea el Excel de control con las hojas Captura, Calculo (consumo y alertas) y Parametros. La facturación se agrega después en el Excel, según el proyecto.</p>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px" class="cfg">
+    <label><small>Nombre del proyecto</small><input id="nNombre" placeholder="Parque Industrial …" style="width:100%"></label>
+    <label><small>Año</small><input id="nAnio" inputmode="numeric" style="width:100%"></label>
+    <label><small>Umbral (%)</small><input id="nUmbral" value="30" inputmode="numeric" style="width:100%"></label>
+    <label><small>Mínimo m³</small><input id="nMinimo" value="15" inputmode="numeric" style="width:100%"></label>
+  </div>
+  <div class="cfg"><small>Medidores</small>
+    <table class="tabla"><thead><tr><th style="width:90px">Clave</th><th>Nombre</th><th>Inquilino</th><th class="n" style="width:130px">Lectura de cierre del año anterior</th><th class="n" style="width:120px">Promedio de referencia (m³)</th><th></th></tr></thead><tbody id="nMedidores"></tbody></table>
+    <div><button class="btn sec" type="button" id="nAgregar">Agregar medidor</button></div>
+    <p class="nota">La clave va en la etiqueta de la foto o en el nombre (por ejemplo «N1», «Nave 1»), así las fotos se asignan solas. La lectura de cierre es la base del primer bimestre; el promedio de referencia se usa mientras no haya historial.</p>
+  </div>
+  <p class="error" id="errNuevo" hidden></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="nCrear">Elegir carpeta y crear el Excel</button><form method="dialog"><button class="btn sec" type="submit">Cancelar</button></form></div>
+</dialog>
+
+<dialog id="dlgIA" class="ancho">
+  <h2>Consumo y modelo de IA</h2>
+  <div class="seccion">Modelo para «Leer con IA»</div>
+  <div id="iaModelos"></div>
+  <p class="nota" style="color:var(--texto-3);font-size:13px">Precio de lista de Anthropic, USD por millón de tokens (entrada / salida). El razonamiento del modelo se cobra como salida. Cada foto usa unos 1,300 tokens de entrada.</p>
+  <div class="seccion">Consumo en este equipo</div>
+  <div class="cifras" id="iaCifras"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+    <div><small class="eyebrow" style="font-size:11px">Por mes</small><table class="tabla"><thead><tr><th>Mes</th><th class="n">Fotos</th><th class="n">Tokens</th><th class="n">USD</th></tr></thead><tbody id="iaMeses"></tbody></table></div>
+    <div><small class="eyebrow" style="font-size:11px">Este año, por modelo y proyecto</small><table class="tabla"><tbody id="iaModProy"></tbody></table></div>
+  </div>
+  <div class="seccion">Últimas lecturas</div>
+  <table class="tabla"><thead><tr><th>Fecha</th><th>Proyecto</th><th>Medidor</th><th class="n">Lectura</th><th>Modelo</th><th class="n">USD</th></tr></thead><tbody id="iaRecientes"></tbody></table>
+  <div class="seccion">Gasto oficial de la cuenta (Anthropic)</div>
+  <div id="iaOficial"></div>
+  <p class="error" id="errIA" hidden></p>
+  <form method="dialog" style="margin-top:18px"><button class="btn" type="submit">Listo</button></form>
+</dialog>
+
 <dialog id="visor"><form method="dialog"><img id="visorImg" alt=""><button class="btn sec" type="submit" style="margin:12px auto 0;display:flex;color:#fff">Cerrar</button></form></dialog>
 
 <footer><div class="wrap"><span>© 2026 Meor · Lecturas de agua · Uso interno. Sin IA, nada sale de este equipo.</span><a id="hubLink2" hidden>Volver a MEOR Hub</a></div></footer>
@@ -248,14 +307,15 @@ async function cargar() {
   const e = await api("/api/estado");
   S.estado = e;
   $("cfgExcel").textContent = e.excel || "Sin elegir";
+  pintarProyectos();
   $("cfgFotos").textContent = e.fotos || "Junto al Excel";
   $("cfgOcr").textContent = e.ocr_etiquetas ? "Se identifican con el OCR de Windows, en este equipo." : "OCR de Windows no disponible: elige el medidor de cada foto.";
   pintarIA();
-  if (!e.excel || e.error) {
+  if (!e.proyectos.length || e.error) {
     $("errInicial").hidden = !e.error; $("errInicial").textContent = e.error || "";
     return vista("vInicial");
   }
-  $("eyebrow").textContent = `Parque Industrial San Lorenzo · ${e.anio}`;
+  $("eyebrow").textContent = `${e.proyecto} · ${e.anio}`;
   $("archivo").textContent = e.excel;
   if (!S.bim || !e.bimestres.includes(S.bim)) {
     const pendiente = e.resumen.find((r) => r.estado === "pendiente") || e.resumen.find((r) => r.estado !== "completo");
@@ -272,7 +332,7 @@ function pintarBimestres() {
   for (const r of S.estado.resumen) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "bim"; b.setAttribute("aria-pressed", r.bimestre === S.bim);
-    b.innerHTML = `<b>${esc(r.bimestre)}</b><span><i class="marca ${r.estado}"></i>${textos[r.estado]} · ${r.capturadas} de 8</span>`;
+    b.innerHTML = `<b>${esc(r.bimestre)}</b><span><i class="marca ${r.estado}"></i>${textos[r.estado]} · ${r.capturadas} de ${S.estado.medidores.length}</span>`;
     b.onclick = () => { if (r.bimestre !== S.bim && (S.n === 0 || confirm("Cambiar de bimestre borra lo que llevas capturado en este. ¿Continuar?"))) elegirBimestre(r.bimestre, true); };
     $("bims").appendChild(b);
   }
@@ -390,7 +450,7 @@ async function revisar() {
     const p = t.querySelector("[data-pill]"); p.className = "pill " + clases[f.estado]; p.textContent = textos[f.estado];
     t.querySelector("[data-msg]").textContent = f.estado === "sin" ? `Promedio ${fmt(f.base)} m³` : f.mensaje + (f.estado === "ok" ? ` · promedio ${fmt(f.base)} m³` : "");
   }
-  $("rCapt").textContent = `${r.capturadas} de 8`;
+  $("rCapt").textContent = `${r.capturadas} de ${S.estado.medidores.length}`;
   $("rCons").textContent = fmt(r.consumo_total);
   let html = "";
   if (r.errores.length) html += `<div class="caja err"><b>Corrige antes de guardar</b><ul>${r.errores.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
@@ -420,7 +480,7 @@ $("btnGuardar").onclick = async () => {
   try {
     const fotos = [];
     for (const [clave, f] of Object.entries(S.fotos)) fotos.push({ clave, nombre: f.archivo.name, datos: await base64De(f.archivo) });
-    const r = await api("/api/guardar", { bimestre: S.bim, lecturas: S.lecturas, fotos, confirmar: !!($("chkAvisos") && $("chkAvisos").checked), origen_ia: S.ia });
+    const r = await api("/api/guardar", { bimestre: S.bim, lecturas: S.lecturas, fotos, confirmar: !!($("chkAvisos") && $("chkAvisos").checked), origen_ia: S.ia, proyecto: S.estado.activo });
     if (r.ok) {
       const celdas = Object.keys(r.celdas || {});
       $("exitoT").textContent = `${S.bim}: lecturas guardadas`;
@@ -446,6 +506,7 @@ function pintarIA() {
   $("cfgIA").textContent = !ia.sdk ? "Falta instalar: vuelve a abrir «Instalar requisitos.bat»." : (origen ? `${origen} · modelo ${ia.modelo}` : "Sin configurar");
   $("btnQuitarIA").hidden = ia.clave !== "equipo";
   $("btnIA").hidden = !ia.activa;
+  $("btnPanelIA").hidden = !ia.activa;
   $("btnIA").disabled = !ia.activa || Object.keys(S.fotos).length === 0;
 }
 
@@ -492,6 +553,110 @@ $("btnQuitarIA").onclick = async () => {
   const r = await api("/api/clave-ia", { quitar: true });
   if (!r.error) { S.estado.ia = r; pintarIA(); }
 };
+
+// ---------------------------------------------------------------- proyectos
+function pintarProyectos() {
+  const e = S.estado, sel = $("selProyecto");
+  sel.hidden = e.proyectos.length < 2;
+  sel.innerHTML = e.proyectos.map((p) => `<option value="${esc(p.id)}" ${p.id === e.activo ? "selected" : ""}>${esc(p.nombre)}</option>`).join("");
+  $("cfgProyectos").innerHTML = e.proyectos.map((p) => `<tr><td><b>${esc(p.nombre)}</b>${p.id === e.activo ? " · activo" : ""}<br><small style="color:var(--texto-3)">${esc(p.excel)}</small></td>
+    <td style="white-space:nowrap;text-align:right"><button class="btn sec" type="button" data-renombrar="${esc(p.id)}" style="min-height:36px;padding:0 12px">Renombrar</button>
+    <button class="btn sec" type="button" data-quitar="${esc(p.id)}" style="min-height:36px;padding:0 12px">Quitar</button></td></tr>`).join("") || `<tr><td>Sin proyectos.</td></tr>`;
+}
+async function proyecto(datos) {
+  const r = await api("/api/proyecto", datos);
+  if (r.error) { for (const id of ["errConfig", "errInicial"]) { $(id).hidden = false; $(id).textContent = r.error; } return r; }
+  S.bim = null; await cargar(); return r;
+}
+$("selProyecto").onchange = async (ev) => {
+  if (S.n > 0 && !confirm("Cambiar de proyecto borra lo que llevas capturado. ¿Continuar?")) { ev.target.value = S.estado.activo; return; }
+  await proyecto({ accion: "activar", id: ev.target.value });
+};
+document.addEventListener("click", async (ev) => {
+  const a = ev.target.closest("[data-proyecto],[data-renombrar],[data-quitar]"); if (!a) return;
+  if (a.dataset.proyecto === "agregar") { if (S.n > 0 && !confirm("Cambiar de proyecto borra lo que llevas capturado. ¿Continuar?")) return; await proyecto({ accion: "agregar" }); }
+  else if (a.dataset.proyecto === "nuevo") abrirNuevo();
+  else if (a.dataset.renombrar) { const n = prompt("Nuevo nombre del proyecto:"); if (n) await proyecto({ accion: "renombrar", id: a.dataset.renombrar, nombre: n }); }
+  else if (a.dataset.quitar) { if (confirm("¿Quitar el proyecto de la lista? El Excel y las fotos no se borran.")) await proyecto({ accion: "quitar", id: a.dataset.quitar }); }
+});
+
+function filaMedidor(m = {}) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td><input data-c="clave" maxlength="12" value="${esc(m.clave || "")}"></td><td><input data-c="nombre" value="${esc(m.nombre || "")}"></td>
+    <td><input data-c="inquilino" value="${esc(m.inquilino || "")}"></td><td><input data-c="cierre" inputmode="numeric" style="text-align:right"></td>
+    <td><input data-c="referencia" inputmode="numeric" style="text-align:right"></td><td><button class="btn sec" type="button" style="min-height:36px;padding:0 12px" aria-label="Quitar medidor">×</button></td>`;
+  tr.querySelector("button").onclick = () => tr.remove();
+  $("nMedidores").appendChild(tr);
+}
+function abrirNuevo() {
+  $("errNuevo").hidden = true; $("nNombre").value = ""; $("nAnio").value = new Date().getFullYear();
+  $("nMedidores").innerHTML = ""; for (let i = 1; i <= 3; i++) filaMedidor({ clave: "N" + i, nombre: "Nave " + i });
+  if ($("dlgConfig").open) $("dlgConfig").close();
+  $("dlgNuevo").showModal();
+}
+$("nAgregar").onclick = () => { const n = $("nMedidores").children.length + 1; filaMedidor({ clave: "N" + n, nombre: "Nave " + n }); };
+$("nCrear").onclick = async () => {
+  const medidores = [...$("nMedidores").children].map((tr) => Object.fromEntries([...tr.querySelectorAll("input")].map((i) => [i.dataset.c, i.value.trim()])));
+  const b = $("nCrear"); b.disabled = true; b.textContent = "Creando…";
+  const r = await api("/api/proyecto", { accion: "crear", nombre: $("nNombre").value, anio: $("nAnio").value,
+    umbral: (parseFloat($("nUmbral").value) || 30) / 100, minimo: parseFloat($("nMinimo").value) || 15, medidores });
+  b.disabled = false; b.textContent = "Elegir carpeta y crear el Excel";
+  if (r.error) { $("errNuevo").hidden = false; $("errNuevo").textContent = r.error; return; }
+  if (r.cancelado) return;
+  $("dlgNuevo").close(); S.bim = null; await cargar();
+};
+
+// ---------------------------------------------------------------- consumo y modelo de IA
+const usd = (n) => n === null || n === undefined ? "—" : "$" + Number(n).toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: n < 1 ? 4 : 2 });
+const miles = (n) => Number(n || 0).toLocaleString("es-MX");
+async function abrirPanelIA() {
+  $("errIA").hidden = true;
+  if ($("dlgConfig").open) $("dlgConfig").close();
+  $("dlgIA").showModal();
+  const r = await api("/api/consumo-ia");
+  $("iaModelos").innerHTML = r.modelos.map((m) => `<label class="modelo"><input type="radio" name="modelo" value="${m.id}" ${m.id === r.modelo ? "checked" : ""}>
+    <span><b>${esc(m.nombre)}</b><small>${esc(m.nota)}</small></span><span class="num">${m.entrada.toFixed(2)} / ${m.salida.toFixed(2)}</span></label>`).join("");
+  for (const i of document.querySelectorAll("input[name=modelo]")) i.onchange = async () => {
+    const x = await api("/api/modelo-ia", { modelo: i.value });
+    if (x.error) { $("errIA").hidden = false; $("errIA").textContent = x.error; } else { S.estado.ia.modelo = x.modelo; }
+  };
+  const L = r.local;
+  $("iaCifras").innerHTML = `<div class="cifra"><small>Este mes</small><b>${usd(L.mes.usd)}</b><span>${L.mes.lecturas} foto(s) · ${miles(L.mes.entrada + L.mes.salida)} tokens</span></div>
+    <div class="cifra"><small>Este año</small><b>${usd(L.anio.usd)}</b><span>${L.anio.lecturas} foto(s) · ${L.anio.leidas} con lectura</span></div>
+    <div class="cifra"><small>Promedio por foto</small><b>${usd(L.promedio_por_foto)}</b><span>costo estimado con precio de lista</span></div>`;
+  $("iaMeses").innerHTML = L.por_mes.map((m) => `<tr><td>${esc(m.periodo)}</td><td class="n">${m.lecturas}</td><td class="n">${miles(m.entrada + m.salida)}</td><td class="n">${usd(m.usd)}</td></tr>`).join("") || `<tr><td colspan="4">Todavía no hay lecturas con IA.</td></tr>`;
+  $("iaModProy").innerHTML = [...L.por_modelo.map((m) => `<tr><td>${esc(m.nombre)}</td><td class="n">${m.lecturas} foto(s)</td><td class="n">${usd(m.usd)}</td></tr>`),
+    ...L.por_proyecto.map((p) => `<tr><td>${esc(p.proyecto)}</td><td class="n">${p.lecturas} foto(s)</td><td class="n">${usd(p.usd)}</td></tr>`)].join("") || `<tr><td>Sin datos este año.</td></tr>`;
+  $("iaRecientes").innerHTML = L.recientes.map((x) => `<tr><td>${esc((x.fecha || "").replace("T", " "))}</td><td>${esc(x.proyecto)}</td><td>${esc(x.medidor)}</td><td class="n">${x.lectura === null ? "—" : miles(x.lectura)}</td><td>${esc(x.modelo)}</td><td class="n">${usd(x.usd)}</td></tr>`).join("") || `<tr><td colspan="6">Sin lecturas.</td></tr>`;
+  pintarOficial(r.ia.admin);
+}
+async function pintarOficial(configurada) {
+  const o = $("iaOficial");
+  if (!configurada) {
+    o.innerHTML = `<p class="nota" style="color:var(--texto-2);font-size:14px">Para ver lo que Anthropic cobra a la cuenta (todas las claves y equipos), agrega una clave de administrador. Se crea en console.anthropic.com › Settings › Admin keys, solo lee el gasto y se guarda en el Administrador de credenciales de Windows.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="password" id="claveAdmin" placeholder="sk-ant-admin…" autocomplete="off" style="flex:1;min-width:220px;height:46px;padding:0 14px;border:1px solid var(--linea);border-radius:14px;background:var(--fondo);color:var(--texto)"><button class="btn sec" type="button" id="btnAdmin">Guardar clave de administrador</button></div>`;
+    $("btnAdmin").onclick = async () => {
+      const b = $("btnAdmin"); b.disabled = true; b.textContent = "Comprobando…";
+      const r = await api("/api/clave-admin", { clave: $("claveAdmin").value });
+      b.disabled = false; b.textContent = "Guardar clave de administrador";
+      if (r.error) { $("errIA").hidden = false; $("errIA").textContent = r.error; return; }
+      S.estado.ia.admin = true; pintarOficial(true);
+    };
+    return;
+  }
+  o.innerHTML = `<p class="nota">Consultando a Anthropic…</p>`;
+  const r = await api("/api/costo-oficial");
+  if (r.error) { o.innerHTML = `<p class="error">${esc(r.error)}</p>`; }
+  else {
+    o.innerHTML = `<div class="cifras"><div class="cifra"><small>Últimos 30 días</small><b>${usd(r.total_usd)}</b><span>${esc(r.desde)} a ${esc(r.hasta)} · toda la cuenta</span></div></div>
+      <table class="tabla"><tbody>${r.por_modelo.map((m) => `<tr><td>${esc(m.nombre)}</td><td class="n">${usd(m.usd)}</td></tr>`).join("") || "<tr><td>Sin gasto en el periodo.</td></tr>"}</tbody></table>
+      <p class="nota" style="font-size:12px;color:var(--texto-3)">Los datos de Anthropic tardan de 4 a 24 horas en aparecer. Es el costo antes de créditos; el monto facturado está en la Consola.</p>`;
+  }
+  o.insertAdjacentHTML("beforeend", `<div style="margin-top:10px"><button class="btn sec" type="button" id="btnQuitarAdmin">Quitar clave de administrador</button></div>`);
+  $("btnQuitarAdmin").onclick = async () => { if (!confirm("¿Quitar la clave de administrador de este equipo?")) return; await api("/api/clave-admin", { quitar: true }); S.estado.ia.admin = false; pintarOficial(false); };
+}
+$("btnPanelIA").onclick = abrirPanelIA;
+$("btnPanelIA2").onclick = abrirPanelIA;
 
 $("btnOtro").onclick = () => { S.bim = null; vista("vCargando"); cargar(); };
 $("btnConfig").onclick = () => { $("errConfig").hidden = true; $("dlgConfig").showModal(); };

@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Lectura, validación y escritura del Excel maestro "Control Agua San Lorenzo".
+"""Lectura, validación y escritura del Excel de control de agua de un proyecto.
+
+Sirve para cualquier proyecto cuyo libro tenga las hojas Captura y Parametros con el formato del control de agua
+(el de San Lorenzo o el que genera plantilla_agua.py): los medidores salen del propio libro, no del código.
 
 - Lee el catálogo de medidores y los umbrales de la hoja Parametros, y las lecturas de la hoja Captura.
 - Valida con las mismas reglas que las fórmulas del libro (hoja Calculo, columna "Alerta"):
   lectura menor a la anterior, consumo fuera de ±umbral del promedio histórico del medidor (y por más de los m³
   mínimos), sin lectura, y bimestre repetido.
-- Escribe SOLO las celdas de lectura del bimestre (Captura, columnas C a J) editando el XML de esa hoja. El resto
+- Escribe SOLO las celdas de lectura del bimestre (hoja Captura) editando el XML de esa hoja. El resto
   del archivo (gráficas, comentarios, fórmulas, formato, metadatos de SharePoint) se copia byte por byte, porque
   reescribir el libro con openpyxl perdería las gráficas. Antes de escribir deja un respaldo.
 """
@@ -20,8 +23,8 @@ import unicodedata
 import zipfile
 from pathlib import Path
 
-CLAVES = ["N1", "N2", "N3A", "N3B", "N4", "N4WC", "N4LL", "MACRO"]
-COLUMNAS = dict(zip(CLAVES, "CDEFGHIJ"))
+CLAVES_SAN_LORENZO = ["N1", "N2", "N3A", "N3B", "N4", "N4WC", "N4LL", "MACRO"]
+MAX_MEDIDORES = 40
 BIMESTRES = ["Ene-Feb", "Mar-Abr", "May-Jun", "Jul-Ago", "Sep-Oct", "Nov-Dic"]
 LECTURA_MAXIMA = 10_000_000
 
@@ -33,6 +36,15 @@ class ErrorExcel(Exception):
 def _norm(texto) -> str:
     texto = str(texto or "").strip().lower()
     return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+
+
+def _letra(n: int) -> str:
+    """Número de columna (1 = A) a letra de Excel."""
+    s = ""
+    while n:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
 
 
 def _numero(valor):
@@ -58,9 +70,10 @@ def leer(ruta: Path) -> dict:
     try:
         for hoja in ("Captura", "Parametros"):
             if hoja not in wb.sheetnames:
-                raise ErrorExcel(f"El archivo no tiene la hoja «{hoja}». Elige el Excel «Control Agua San Lorenzo».")
-        par = [list(f) for f in wb["Parametros"].iter_rows(min_row=1, max_row=60, max_col=13, values_only=True)]
-        cap = [list(f) for f in wb["Captura"].iter_rows(min_row=1, max_row=40, max_col=14, values_only=True)]
+                raise ErrorExcel(f"El archivo no tiene la hoja «{hoja}». Elige el Excel de control de agua del proyecto.")
+        par = [list(f) + [None] * 13 for f in wb["Parametros"].iter_rows(min_row=1, max_row=200, max_col=13, values_only=True)]
+        cap = [list(f) + [None] * (MAX_MEDIDORES + 4)
+               for f in wb["Captura"].iter_rows(min_row=1, max_row=60, max_col=MAX_MEDIDORES + 4, values_only=True)]
     finally:
         wb.close()
 
@@ -70,21 +83,42 @@ def leer(ruta: Path) -> dict:
                 return _numero(f[2]) if _numero(f[2]) is not None else defecto
         return defecto
 
+    # Captura: la primera tabla con encabezado "Bimestre | <clave> | <clave> ..." son las lecturas; la segunda, las
+    # iniciales manuales (medidor cambiado). Las claves del encabezado definen los medidores y sus columnas.
+    tablas = [i for i, f in enumerate(cap) if _norm(f[1]) == "bimestre" and str(f[2] or "").strip()]
+    if len(tablas) < 2:
+        raise ErrorExcel("La hoja Captura no tiene el formato esperado (tabla de lecturas y de lecturas iniciales).")
+    claves, columnas, col_costo = [], {}, None
+    for j in range(2, len(cap[tablas[0]])):
+        texto = str(cap[tablas[0]][j] or "").strip()
+        if not texto:
+            break
+        if "costo" in _norm(texto) or "pipa" in _norm(texto) or _norm(texto) in ("capturadas", "estatus"):
+            break
+        claves.append(texto.upper())
+        columnas[texto.upper()] = _letra(j + 1)
+    for j in range(2 + len(claves), len(cap[tablas[0]])):
+        if "costo" in _norm(cap[tablas[0]][j]):
+            col_costo = j
+            break
+    if col_costo is None and claves == CLAVES_SAN_LORENZO:
+        col_costo = 10      # San Lorenzo: columna K, costo de pipas (fórmula)
+    if not claves:
+        raise ErrorExcel("La hoja Captura no tiene claves de medidor en el encabezado de lecturas.")
+    if len(set(claves)) != len(claves):
+        raise ErrorExcel("La hoja Captura repite una clave de medidor en el encabezado.")
+
     medidores = []
     for f in par:
         clave = str(f[1] or "").strip().upper()
-        if clave in CLAVES and not any(m["clave"] == clave for m in medidores):
+        if clave in claves and not any(m["clave"] == clave for m in medidores):
             medidores.append({"clave": clave, "nombre": str(f[2] or clave), "nave": str(f[3] or ""),
                               "inquilino": str(f[4] or ""), "tratamiento": str(f[5] or ""),
                               "referencia": _numero(f[11]) or 0})
-    if [m["clave"] for m in medidores] != CLAVES:
-        raise ErrorExcel("La hoja Parametros no tiene los 8 medidores esperados (N1 a MACRO). "
-                         "Elige el Excel «Control Agua San Lorenzo».")
-
-    # Captura: la primera tabla con encabezado "Bimestre | N1 ..." son las lecturas; la segunda, las iniciales manuales.
-    tablas = [i for i, f in enumerate(cap) if _norm(f[1]) == "bimestre" and str(f[2] or "").strip().upper() == "N1"]
-    if len(tablas) < 2:
-        raise ErrorExcel("La hoja Captura no tiene el formato esperado (tabla de lecturas y de lecturas iniciales).")
+    faltan_par = [c for c in claves if not any(m["clave"] == c for m in medidores)]
+    if faltan_par:
+        raise ErrorExcel(f"La hoja Parametros no tiene los medidores {', '.join(faltan_par)} de la hoja Captura.")
+    medidores.sort(key=lambda m: claves.index(m["clave"]))
 
     def tabla(inicio, con_costo):
         filas = {}
@@ -95,8 +129,8 @@ def leer(ruta: Path) -> dict:
                 break
             filas[nombre] = {
                 "fila": i + 1,
-                "lecturas": {c: _numero(f[2 + k]) for k, c in enumerate(CLAVES)},
-                **({"costo_pipas": _numero(f[10])} if con_costo else {}),
+                "lecturas": {c: _numero(f[2 + k]) for k, c in enumerate(claves)},
+                **({"costo_pipas": _numero(f[col_costo]) if col_costo is not None else None} if con_costo else {}),
             }
         return filas
 
@@ -109,12 +143,26 @@ def leer(ruta: Path) -> dict:
     return {
         "archivo": str(ruta),
         "anio": int(parametro("ano", 0) or 0),
+        "proyecto": _proyecto(par, ruta),
+        "claves": claves,
+        "columnas": columnas,
         "umbral": float(parametro("umbral de desviacion", 0.3)),
         "minimo_m3": float(parametro("minimo m", 15)),
         "medidores": medidores,
         "cierre": {"nombre": cierre, **lecturas[cierre]},
         "bimestres": {b: {**lecturas[b], "iniciales": manuales.get(b, {}).get("lecturas", {})} for b in BIMESTRES},
     }
+
+
+def _proyecto(par, ruta: Path) -> str:
+    """Nombre del proyecto: celda «Proyecto» de Parametros o, si no está, el nombre del archivo sin
+    «Control Agua» ni el año."""
+    for f in par:
+        if _norm(f[1]).startswith("proyecto") and str(f[2] or "").strip():
+            return str(f[2]).strip()
+    nombre = re.sub(r"(?i)^control\s+(de\s+)?agua\s*", "", Path(ruta).stem)
+    nombre = re.sub(r"\s*\b(19|20)\d{2}\b.*$", "", nombre).strip(" -_")
+    return nombre or Path(ruta).stem
 
 
 # ------------------------------------------------------------------ validación
@@ -176,8 +224,8 @@ def revisar(datos: dict, bimestre: str, nuevas: dict) -> dict:
     capturadas = [f for f in filas if f["final"] is not None]
     if not capturadas:
         errores.append("No hay ninguna lectura capturada.")
-    elif len(capturadas) < len(CLAVES):
-        avisos.append(f"Faltan {len(CLAVES) - len(capturadas)} lectura(s); el bimestre quedará incompleto.")
+    elif len(capturadas) < len(datos["medidores"]):
+        avisos.append(f"Faltan {len(datos['medidores']) - len(capturadas)} lectura(s); el bimestre quedará incompleto.")
     if k > 0 and capturadas:
         anterior = previos[-1]["lecturas"]
         if all(anterior.get(f["clave"]) == f["final"] for f in capturadas):
@@ -213,7 +261,7 @@ def resumen_bimestres(datos: dict) -> list[dict]:
     for b in BIMESTRES:
         bim = datos["bimestres"][b]
         n = sum(1 for v in bim["lecturas"].values() if v is not None)
-        estado = "completo" if n == len(CLAVES) else ("pendiente" if n == 0 else "incompleto")
+        estado = "completo" if n == len(datos["medidores"]) else ("pendiente" if n == 0 else "incompleto")
         salida.append({"bimestre": b, "capturadas": n, "estado": estado, "costo_pipas": bim.get("costo_pipas")})
     return salida
 
@@ -280,7 +328,8 @@ def escribir(ruta: Path, bimestre: str, lecturas: dict, carpeta_respaldos: Path)
     ruta = Path(ruta)
     datos = leer(ruta)
     fila = datos["bimestres"][bimestre]["fila"]
-    cambios = {f"{COLUMNAS[c]}{fila}": v for c, v in lecturas.items() if c in COLUMNAS and v is not None}
+    columnas = datos["columnas"]
+    cambios = {f"{columnas[c]}{fila}": v for c, v in lecturas.items() if c in columnas and v is not None}
     if not cambios:
         raise ErrorExcel("No hay lecturas que guardar.")
     original = ruta.read_bytes()

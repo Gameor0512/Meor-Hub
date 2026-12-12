@@ -55,7 +55,7 @@ html[data-tema=oscuro] .hojas li small{color:var(--am)}
   <div class="wrap hgrid">
     <div>
       <h1>Lecturas de agua</h1>
-      <p class="lead">San Lorenzo: captura las lecturas del bimestre viendo la foto de cada medidor. La plataforma reconoce el medidor por la etiqueta de la foto, revisa cada lectura con las mismas reglas del Excel de control y la guarda en ese Excel, con respaldo previo.</p>
+      <p class="lead">Para San Lorenzo y cualquier otro proyecto: captura las lecturas del bimestre viendo la foto de cada medidor. La plataforma reconoce el medidor por la etiqueta de la foto, revisa cada lectura con las mismas reglas del Excel de control y la guarda en ese Excel, con respaldo previo.</p>
       <ul class="req" aria-label="Requisitos">
         <li>Windows 10 u 11</li><li>Python</li><li>Excel de control de agua</li>
       </ul>
@@ -88,7 +88,7 @@ html[data-tema=oscuro] .hojas li small{color:var(--am)}
       <li><h3>Instala Python</h3><p>Desde <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a>. En la primera pantalla marca <strong>“Add python.exe to PATH”</strong>.</p></li>
       <li><h3>Descomprime el zip</h3><p>En <span class="file">Documentos</span>. Queda la carpeta <span class="file">Lecturas de agua</span>.</p></li>
       <li><h3>Instala requisitos</h3><p>Doble clic en <span class="file">Instalar requisitos.bat</span>. Baja lo necesario y crea el acceso <strong>Lecturas de agua</strong> en el Escritorio. También activa el botón <strong>Abrir plataforma</strong> de esta página.</p></li>
-      <li><h3>Elige el Excel</h3><p>La primera vez, la plataforma pide el Excel <span class="file">Control Agua San Lorenzo</span>. Lo recuerda para las siguientes veces. Las fotos se guardan junto al Excel; la carpeta se puede cambiar en Configuración.</p></li>
+      <li><h3>Elige o crea el proyecto</h3><p>La primera vez, elige el Excel de control del proyecto (por ejemplo <span class="file">Control Agua San Lorenzo</span>) o crea un proyecto nuevo con sus medidores: la plataforma arma el Excel. Recuerda cada proyecto y se cambia entre ellos desde el encabezado. Las fotos se guardan junto al Excel.</p></li>
     </ol>
     <div class="note"><b>i</b><p><strong>Sin IA, nada sale de tu computadora.</strong> El medidor se reconoce con el OCR que trae Windows y la lectura la escribe la persona viendo la foto. Opcional: con una clave de la API de Claude, el botón <strong>Leer con IA</strong> envía las fotos a Anthropic y propone cada lectura para que la compares con la foto. La plataforma corre en <span class="file">127.0.0.1:8769</span> y solo responde a este equipo.</p></div>
   </div>

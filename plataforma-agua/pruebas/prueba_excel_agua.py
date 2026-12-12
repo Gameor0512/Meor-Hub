@@ -42,7 +42,7 @@ def libro_sintetico(ruta: Path) -> None:
                                      ("N4LL", "Nave 4 Llave", 1), ("MACRO", "Macro", 30)]):
         fila = 19 + i
         par[f"B{fila}"], par[f"C{fila}"], par[f"E{fila}"], par[f"F{fila}"], par[f"L{fila}"] = c, n, "Inquilino", "Facturable", ref
-    enc = ["Bimestre"] + x.CLAVES
+    enc = ["Bimestre"] + x.CLAVES_SAN_LORENZO
     for k, v in enumerate(enc):
         cap.cell(5, 2 + k, v)
         cap.cell(16, 2 + k, v)
@@ -69,7 +69,7 @@ def principal():
     print("Lectura")
     d = x.leer(ruta)
     comprobar(d["anio"] == 2030 and d["umbral"] == 0.3 and d["minimo_m3"] == 15, "parámetros")
-    comprobar([m["clave"] for m in d["medidores"]] == x.CLAVES, "8 medidores en orden")
+    comprobar([m["clave"] for m in d["medidores"]] == x.CLAVES_SAN_LORENZO, "8 medidores en orden")
     comprobar(d["bimestres"]["Ene-Feb"]["lecturas"]["N1"] == 1050, "lectura capturada")
 
     print("Validación")
