@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Registro de MEOR Hub en Microsoft Entra ID</title>
+<style>
+@page { size: Letter; margin: 0; }
+:root {
+  --navy: #142D4E; --navy9: #0C1C33; --navy7: #1F3D63; --amarillo: #FFC400;
+  --gris: #AEB7C2; --linea: #E0E1E2; --linea2: #C9D0D8; --texto: #1d2735; --texto2: #4a5666;
+  --exito: #3F7A2A; --aviso: #8A6400; --error: #B3261E;
+  --titulo: "Halyard Display", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
+  --cuerpo: Lato, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font: 9.6pt/1.45 var(--cuerpo); color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.hoja { width: 8.5in; height: 11in; position: relative; padding: 0.62in 0.6in 0.7in; page-break-after: always; overflow: hidden; }
+.hoja:last-child { page-break-after: auto; }
+.pie { position: absolute; left: 0.6in; right: 0.6in; bottom: 0.34in; display: flex; justify-content: space-between;
+  font-size: 7.4pt; color: var(--texto2); border-top: 1px solid var(--linea); padding-top: 6px; }
+.cabeza { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.cabeza img { height: 18px; }
+.cabeza span { font: 7.6pt var(--cuerpo); color: var(--texto2); letter-spacing: .06em; text-transform: uppercase; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 600; color: var(--navy); margin: 0; }
+h2 { font-size: 16pt; line-height: 1.15; margin-bottom: 4px; }
+h3 { font-size: 11pt; }
+p { margin: 0 0 7px; }
+.regla { width: 36px; height: 3px; background: var(--amarillo); margin: 0 0 10px; }
+.sub { color: var(--texto2); margin-bottom: 14px; }
+code, .mono { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.4pt; background: #F2F4F7; padding: 0 3px; }
+pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 7.9pt; line-height: 1.4; background: #F2F4F7;
+  border-left: 3px solid var(--navy7); padding: 7px 9px; margin: 6px 0 8px; white-space: pre; overflow: hidden; }
+b, strong { font-weight: 700; color: var(--navy9); }
+
+/* portada */
+.portada { padding: 0; }
+.banda { background: var(--navy); color: #fff; padding: 0.46in 0.6in 0.34in; }
+.banda img { height: 24px; margin-bottom: 26px; }
+.banda .eti { font: 700 8pt var(--cuerpo); letter-spacing: .14em; text-transform: uppercase; color: var(--gris); }
+.banda h1 { color: #fff; font-size: 25pt; line-height: 1.08; margin: 8px 0 10px; max-width: 6.2in; }
+.banda .regla { margin: 12px 0 12px; }
+.banda p { color: #DDE3EA; font-size: 10.5pt; max-width: 6.3in; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--navy7); margin-top: 22px; }
+.meta div { padding: 10px 12px 0 0; }
+.meta small { display: block; font: 700 7pt var(--cuerpo); letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+.meta b { color: #fff; font: 600 10pt var(--titulo); }
+.cuerpo-portada { padding: 0.24in 0.6in 0; }
+.cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--linea2); margin: 4px 0 16px; }
+.cifras div { padding: 10px 14px; border-right: 1px solid var(--linea2); }
+.cifras div:last-child { border-right: 0; }
+.cifras b { display: block; font: 600 18pt var(--titulo); color: var(--navy); line-height: 1.1; }
+.cifras span { font-size: 8.4pt; color: var(--texto2); }
+
+table { width: 100%; border-collapse: collapse; font-size: 8.6pt; }
+th { font: 700 7.2pt var(--cuerpo); letter-spacing: .08em; text-transform: uppercase; color: var(--texto2); text-align: left;
+  padding: 6px 7px; border-bottom: 1.5px solid var(--navy); }
+td { padding: 6px 7px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.chip { display: inline-block; font: 700 6.8pt var(--cuerpo); letter-spacing: .06em; text-transform: uppercase; padding: 1px 5px;
+  border: 1px solid currentColor; }
+.chip.del { color: var(--navy7); } .chip.app { color: var(--aviso); } .chip.no { color: var(--error); }
+
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.lista { margin: 4px 0 0; padding: 0; list-style: none; }
+.lista li { padding: 3px 0 3px 16px; position: relative; }
+.lista li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 7px; height: 1.5px; background: var(--navy); }
+.lista.no li::before { background: var(--error); }
+
+/* pasos con checklist al lado */
+.paso { display: grid; grid-template-columns: 1fr 2.05in; border: 1px solid var(--linea2); margin-bottom: 11px; break-inside: avoid; }
+.paso .izq { padding: 11px 14px 8px; }
+.paso .der { background: #F5F7FA; border-left: 1px solid var(--linea2); padding: 11px 12px; }
+.num { display: flex; align-items: baseline; gap: 9px; margin-bottom: 6px; }
+.num i { font: 600 15pt var(--titulo); font-style: normal; color: var(--navy); border-bottom: 3px solid var(--amarillo); line-height: 1; padding-bottom: 2px; }
+.num h3 { font-size: 11.2pt; }
+.num em { font-style: normal; font: 700 6.8pt var(--cuerpo); letter-spacing: .08em; text-transform: uppercase; color: var(--aviso); margin-left: auto; }
+.ruta { font-size: 8.4pt; color: var(--texto2); margin-bottom: 6px; }
+.ruta b { color: var(--navy7); }
+ol.pasos { margin: 0 0 4px; padding-left: 16px; }
+ol.pasos li { margin-bottom: 3px; padding-left: 2px; }
+.der h4 { font: 700 7pt var(--cuerpo); letter-spacing: .1em; text-transform: uppercase; color: var(--texto2); margin: 0 0 7px; }
+.check { list-style: none; margin: 0; padding: 0; font-size: 8.3pt; }
+.check li { display: grid; grid-template-columns: 13px 1fr; gap: 7px; margin-bottom: 6px; line-height: 1.3; }
+.check li::before { content: ""; width: 11px; height: 11px; border: 1.2px solid var(--navy); margin-top: 1px; background: #fff; }
+.nota { border-left: 3px solid var(--aviso); background: #FBF7EC; padding: 6px 9px; font-size: 8.4pt; margin: 6px 0 4px; }
+.nota.roja { border-color: var(--error); background: #FBEFEE; }
+.nota.verde { border-color: var(--exito); background: #EFF5EC; }
+
+/* entrega */
+.campos { border: 1px solid var(--linea2); }
+.campo { display: grid; grid-template-columns: 2.3in 1fr; border-bottom: 1px solid var(--linea); min-height: 0.36in; }
+.campo:last-child { border-bottom: 0; }
+.campo > div { padding: 7px 10px; }
+.campo > div:first-child { background: #F5F7FA; border-right: 1px solid var(--linea); }
+.campo small { display: block; color: var(--texto2); font-size: 7.6pt; }
+.campo .linea { border-bottom: 1px dotted var(--gris); height: 16px; margin-top: 6px; }
+.ref { font-size: 7.6pt; color: var(--texto2); }
+.ref li { margin-bottom: 2px; word-break: break-all; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. PORTADA -->
+<section class="hoja portada">
+  <div class="banda">
+    <img src="logo-blanco.svg" alt="MEOR">
+    <div class="eti">Solicitud de configuración · Sistemas</div>
+    <h1>Registro de MEOR Hub<br>en Microsoft Entra ID</h1>
+    <div class="regla"></div>
+    <p>Pasos para que MEOR Hub y Power Meor funcionen en la web con la cuenta de Microsoft de cada colaborador: inicio de sesión, descarga de adjuntos de Outlook, lectura y escritura de los Excel de un solo sitio de SharePoint y avisos por correo desde un solo buzón.</p>
+    <div class="meta">
+      <div><small>Para</small><b>Edgar, Sistemas</b></div>
+      <div><small>De</small><b>Gerardo Gamboa</b></div>
+      <div><small>Fecha</small><b>11 dic 2026</b></div>
+      <div><small>Revisión</small><b>Lunes 14 dic 2026</b></div>
+    </div>
+  </div>
+  <div class="cuerpo-portada">
+    <div class="cifras">
+      <div><b>1</b><span>registro de aplicación para el Hub y Power Meor</span></div>
+      <div><b>4</b><span>permisos delegados de Microsoft Graph, con consentimiento de administrador</span></div>
+      <div><b>1 + 1</b><span>sitio de SharePoint y buzón de avisos autorizados, ninguno más</span></div>
+    </div>
+
+    <h2 style="font-size:13pt">Qué se pide</h2>
+    <div class="regla"></div>
+    <table>
+      <thead><tr><th>Permiso</th><th>Tipo</th><th>Para qué</th><th>Límite</th></tr></thead>
+      <tbody>
+        <tr><td><code>User.Read</code></td><td><span class="chip del">Delegado</span></td><td>Iniciar sesión y mostrar nombre y correo.</td><td>Solo el perfil de quien inicia sesión.</td></tr>
+        <tr><td><code>Mail.Read</code></td><td><span class="chip del">Delegado</span></td><td>Descargar facturas y recibos adjuntos (reemplaza el Outlook clásico).</td><td>Solo el buzón de la persona y solo cuando ella lo usa.</td></tr>
+        <tr><td><code>Mail.Read.Shared</code></td><td><span class="chip del">Delegado</span></td><td>Leer buzones compartidos, por ejemplo el de compras.</td><td>Solo los buzones que Exchange ya le asignó a la persona.</td></tr>
+        <tr><td><code>Sites.Selected</code></td><td><span class="chip del">Delegado</span></td><td>Abrir y guardar los Excel de control (agua, recibos, viáticos).</td><td>Sin acceso a ningún sitio hasta que Sistemas autorice uno (paso 7).</td></tr>
+        <tr><td><code>Mail.Send</code></td><td><span class="chip app">Aplicación</span></td><td>Avisos de Power Meor. Opcional.</td><td>Se asigna en Exchange, no en Entra, y solo sobre un buzón (paso 8).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="dos" style="margin-top:12px">
+      <div>
+        <h3>Por qué es seguro</h3>
+        <ul class="lista">
+          <li>Con permisos delegados, MEOR Hub nunca ve más de lo que la persona ya ve en Outlook y SharePoint.</li>
+          <li>En SharePoint vale la intersección: lo que la aplicación tiene autorizado y lo que la persona puede abrir.</li>
+          <li>El secreto de la aplicación vive solo en el servidor de Vercel, no en el navegador ni en el código.</li>
+          <li>Todo se revoca en minutos desde Entra, SharePoint o Exchange (página 5).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Lo que MEOR Hub no podrá hacer</h3>
+        <ul class="lista no">
+          <li>Leer buzones de otras personas ni buzones no asignados.</li>
+          <li>Entrar a sitios de SharePoint distintos del autorizado.</li>
+          <li>Enviar correo como un colaborador o como cualquier buzón distinto del de avisos.</li>
+          <li>Funcionar sin que la persona inicie sesión, salvo los avisos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="pie"><span>MEOR · Registro de MEOR Hub en Microsoft Entra ID</span><span>Página 1 de 5</span></div>
+</section>
+
+<!-- ============================================================ 2. PASOS 1 A 3 -->
+<section class="hoja">
+  <div class="cabeza"><img src="logo.svg" alt="MEOR"><span>Pasos en Microsoft Entra ID</span></div>
+  <h2>Registrar la aplicación</h2>
+  <div class="regla"></div>
+  <p class="sub">Requiere el rol <b>Administrador de aplicaciones</b> o superior en <b>entra.microsoft.com</b>. Cada paso trae a la derecha su lista para marcar.</p>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>1</i><h3>Crear el registro «MEOR Hub»</h3></div>
+      <div class="ruta"><b>Entra ID › App registrations › New registration</b></div>
+      <ol class="pasos">
+        <li><b>Name:</b> <code>MEOR Hub</code>.</li>
+        <li><b>Supported account types:</b> <i>Accounts in this organizational directory only</i> (un solo inquilino, solo cuentas de MEOR).</li>
+        <li><b>Redirect URI:</b> plataforma <i>Single-page application (SPA)</i>, dirección <code>https://meor-hub-seven.vercel.app/</code>.</li>
+        <li>Clic en <b>Register</b>. En <b>Overview</b> quedan el <i>Application (client) ID</i> y el <i>Directory (tenant) ID</i> para la página 5.</li>
+      </ol>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>Registro creado con el nombre MEOR Hub</li><li>Solo cuentas de MEOR</li><li>Dirección SPA de Vercel agregada</li><li>Client ID y Tenant ID anotados</li></ul></div>
+  </div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>2</i><h3>Direcciones de inicio de sesión</h3></div>
+      <div class="ruta"><b>MEOR Hub › Authentication</b></div>
+      <ol class="pasos">
+        <li>En la plataforma <i>Single-page application</i> agregar también <code>http://localhost:5173/</code> (Power Meor en desarrollo, solo en la computadora de Gerardo).</li>
+        <li>En <i>Implicit grant and hybrid flows</i> dejar <b>sin marcar</b> <i>Access tokens</i> e <i>ID tokens</i>. MEOR Hub usa el flujo con código y PKCE, el recomendado por Microsoft.</li>
+        <li>Cuando MEOR Hub tenga dominio propio, se agrega aquí su dirección. Se avisará antes.</li>
+      </ol>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>localhost:5173 agregado como SPA</li><li>Implicit grant sin marcar</li><li>Guardado</li></ul></div>
+  </div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>3</i><h3>Exponer la API del Hub</h3></div>
+      <div class="ruta"><b>MEOR Hub › Expose an API</b></div>
+      <ol class="pasos">
+        <li><b>Application ID URI › Add:</b> aceptar el valor propuesto <code>api://&lt;client-id&gt;</code>.</li>
+        <li><b>Add a scope:</b> nombre <code>access_as_user</code>; <i>Who can consent:</i> <b>Admins and users</b>.</li>
+        <li><b>Admin consent display name:</b> <i>Usar MEOR Hub</i>. <b>Description:</b> <i>Permite a MEOR Hub actuar en nombre de la persona que inició sesión.</i> Estado: <b>Enabled</b>.</li>
+      </ol>
+      <p class="ruta" style="margin:4px 0 0">La página pide este permiso y el servidor de Vercel lo cambia por uno de Microsoft Graph con el flujo <i>On-Behalf-Of</i>. Graph siempre actúa con los permisos de la persona.</p>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>Application ID URI creado</li><li>Scope access_as_user habilitado</li><li>Consentimiento: Admins and users</li></ul></div>
+  </div>
+  <div class="pie"><span>MEOR · Registro de MEOR Hub en Microsoft Entra ID</span><span>Página 2 de 5</span></div>
+</section>
+
+<!-- ============================================================ 3. PASOS 4 A 6 -->
+<section class="hoja">
+  <div class="cabeza"><img src="logo.svg" alt="MEOR"><span>Pasos en Microsoft Entra ID</span></div>
+  <h2>Roles, permisos y secreto</h2>
+  <div class="regla"></div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>4</i><h3>Roles de Power Meor</h3></div>
+      <div class="ruta"><b>MEOR Hub › App roles › Create app role</b>. Allowed member types: <b>Users/Groups</b>.</div>
+      <table style="margin:2px 0 6px">
+        <thead><tr><th>Value</th><th>Display name</th><th>Quién</th></tr></thead>
+        <tbody>
+          <tr><td><code>Studio.Admin</code></td><td>Administrador</td><td>Administra la plataforma y sus usuarios.</td></tr>
+          <tr><td><code>Studio.Brand</code></td><td>Marca</td><td>Aprueba diseño y marca.</td></tr>
+          <tr><td><code>Studio.Editor</code></td><td>Editor</td><td>Crea y edita presentaciones.</td></tr>
+          <tr><td><code>Studio.Reader</code></td><td>Lector</td><td>Solo consulta.</td></tr>
+        </tbody>
+      </table>
+      <p class="ruta" style="margin:0">Luego, en <b>Enterprise applications › MEOR Hub › Users and groups</b>, asignar personas o grupos a cada rol. Si nadie tiene rol, Power Meor no deja entrar.</p>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>4 roles creados con el Value exacto</li><li>Grupos o personas asignados</li><li>Al menos un Studio.Admin</li></ul></div>
+  </div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>5</i><h3>Permisos de Microsoft Graph</h3></div>
+      <div class="ruta"><b>MEOR Hub › API permissions › Add a permission › Microsoft Graph › Delegated permissions</b></div>
+      <ol class="pasos">
+        <li>Agregar <code>User.Read</code> (viene por defecto), <code>Mail.Read</code>, <code>Mail.Read.Shared</code> y <code>Sites.Selected</code>.</li>
+        <li>Clic en <b>Grant admin consent for MEOR</b>. Los cuatro deben quedar con estado <i>Granted</i>.</li>
+      </ol>
+      <div class="nota roja"><b>No agregar</b> <code>Sites.ReadWrite.All</code>, <code>Files.ReadWrite.All</code> ni <code>Files.Read.All</code>: los permisos se suman y anularían el límite de un solo sitio. Tampoco <code>Mail.Send</code> aquí; va en Exchange (paso 8).</div>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>4 permisos delegados agregados</li><li>Consentimiento de administrador otorgado</li><li>Ningún permiso «.All» de archivos o sitios</li><li>Sin Mail.Send en Entra</li></ul></div>
+  </div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>6</i><h3>Secreto del servidor</h3></div>
+      <div class="ruta"><b>MEOR Hub › Certificates &amp; secrets › Client secrets › New client secret</b></div>
+      <ol class="pasos">
+        <li><b>Description:</b> <code>Vercel MEOR Hub</code>. <b>Expires:</b> 12 meses (o la política de MEOR).</li>
+        <li>Copiar el <b>Value</b> en ese momento; Entra no lo vuelve a mostrar.</li>
+        <li>Entregarlo <b>sin correo ni chat</b>: lo ideal es capturarlo juntos en Vercel (Project Settings › Environment Variables) el lunes.</li>
+        <li>Agendar un recordatorio un mes antes del vencimiento para rotarlo.</li>
+      </ol>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>Secreto creado</li><li>Fecha de vencimiento anotada</li><li>Capturado en Vercel, sin copias en correo o chat</li><li>Recordatorio de rotación agendado</li></ul></div>
+  </div>
+  <div class="pie"><span>MEOR · Registro de MEOR Hub en Microsoft Entra ID</span><span>Página 3 de 5</span></div>
+</section>
+
+<!-- ============================================================ 4. PASOS 7 Y 8 -->
+<section class="hoja">
+  <div class="cabeza"><img src="logo.svg" alt="MEOR"><span>SharePoint y Exchange Online</span></div>
+  <h2>Autorizar un sitio y un buzón</h2>
+  <div class="regla"></div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>7</i><h3>Autorizar el sitio de SharePoint</h3></div>
+      <p>Con <code>Sites.Selected</code> la aplicación empieza sin acceso. Se autoriza el sitio donde viven los Excel de control con el rol <b>write</b>. Opción A, con <b>Graph Explorer</b> (aka.ms/ge) y una cuenta de administrador de SharePoint:</p>
+      <pre>GET  /sites/&lt;inquilino&gt;.sharepoint.com:/sites/&lt;sitio&gt;?$select=id
+POST /sites/&lt;id del sitio&gt;/permissions
+{
+  "roles": ["write"],
+  "grantedToIdentities": [
+    { "application": { "id": "&lt;client-id&gt;", "displayName": "MEOR Hub" } }
+  ]
+}</pre>
+      <p class="ruta" style="margin:-2px 0 6px">En Graph Explorer, con la versión <b>v1.0</b> elegida (la dirección base es https://graph.microsoft.com/v1.0).</p>
+      <p style="margin-bottom:3px">Opción B, con PnP PowerShell:</p>
+      <pre>Grant-PnPEntraIDAppSitePermission -AppId "&lt;client-id&gt;" `
+  -DisplayName "MEOR Hub" -Permissions Write `
+  -Site "https://&lt;inquilino&gt;.sharepoint.com/sites/&lt;sitio&gt;"</pre>
+      <div class="nota">Para crear este permiso, la cuenta que lo ejecuta necesita <code>Sites.FullControl.All</code> (en Graph Explorer se consiente al ejecutar). Ese permiso es de la herramienta de quien administra, no de MEOR Hub.</div>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>Sitio elegido (dirección en la página 5)</li><li>Id del sitio obtenido</li><li>Permiso write creado para MEOR Hub</li><li>Respuesta 201 Created con el id del permiso</li></ul></div>
+  </div>
+
+  <div class="paso">
+    <div class="izq">
+      <div class="num"><i>8</i><h3>Buzón de avisos de Power Meor</h3><em>Opcional</em></div>
+      <ol class="pasos">
+        <li>Crear un <b>buzón compartido</b>, por ejemplo <code>powermeor@meor.com.mx</code> (nombre a definir).</li>
+        <li>En <b>Enterprise applications › MEOR Hub</b> (no en App registrations) copiar <i>Application ID</i> y <i>Object ID</i>.</li>
+        <li>En Exchange Online PowerShell, con rol <b>Organization Management</b>:</li>
+      </ol>
+      <pre>Connect-ExchangeOnline
+New-ServicePrincipal -AppId &lt;Application ID&gt; -ObjectId &lt;Object ID&gt; `
+  -DisplayName "MEOR Hub"
+New-ManagementScope -Name "MEOR Hub avisos" `
+  -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'powermeor@meor.com.mx'"
+New-ManagementRoleAssignment -App &lt;Object ID&gt; `
+  -Role "Application Mail.Send" -CustomResourceScope "MEOR Hub avisos"
+Test-ServicePrincipalAuthorization -Identity "MEOR Hub" `
+  -Resource powermeor@meor.com.mx</pre>
+      <div class="nota verde">Así la aplicación solo puede enviar desde ese buzón. Exchange tarda de 30 minutos a 2 horas en aplicar el cambio; la prueba del último comando lo confirma de inmediato.</div>
+    </div>
+    <div class="der"><h4>Checklist</h4><ul class="check">
+      <li>Buzón compartido creado</li><li>IDs tomados de Enterprise applications</li><li>Alcance limitado a ese buzón</li><li>Rol Application Mail.Send asignado</li><li>Prueba con InScope = True</li></ul></div>
+  </div>
+  <div class="pie"><span>MEOR · Registro de MEOR Hub en Microsoft Entra ID</span><span>Página 4 de 5</span></div>
+</section>
+
+<!-- ============================================================ 5. ENTREGA -->
+<section class="hoja">
+  <div class="cabeza"><img src="logo.svg" alt="MEOR"><span>Entrega y control</span></div>
+  <div class="paso" style="grid-template-columns:1fr">
+    <div class="izq">
+      <div class="num"><i>9</i><h3>Datos para entregar a Gerardo</h3></div>
+      <p class="ruta" style="margin-bottom:8px">Ninguno de estos datos se guarda en el código. Van a las variables de entorno de Vercel.</p>
+      <div class="campos">
+        <div class="campo"><div><b>Directory (tenant) ID</b><small>Variable MEOR_TENANT_ID</small></div><div><div class="linea"></div></div></div>
+        <div class="campo"><div><b>Application (client) ID</b><small>Variable MEOR_CLIENT_ID</small></div><div><div class="linea"></div></div></div>
+        <div class="campo"><div><b>Secreto del servidor</b><small>MEOR_CLIENT_SECRET · se captura en persona</small></div><div><small style="color:var(--texto2)">No escribir aquí. Vence el:</small><div class="linea"></div></div></div>
+        <div class="campo"><div><b>Sitio de SharePoint autorizado</b><small>Variable MEOR_SHAREPOINT_SITIO</small></div><div><small style="color:var(--texto2)">https://&lt;inquilino&gt;.sharepoint.com/sites/</small><div class="linea"></div></div></div>
+        <div class="campo"><div><b>Buzón de avisos</b><small>MEOR_BUZON_AVISOS · opcional</small></div><div><div class="linea"></div></div></div>
+        <div class="campo"><div><b>Grupos con rol en Power Meor</b><small>Admin, Marca, Editor, Lector</small></div><div><div class="linea"></div><div class="linea"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dos">
+    <div>
+      <h3>Cómo revocar el acceso</h3>
+      <div class="regla" style="margin-top:6px"></div>
+      <table>
+        <tbody>
+          <tr><td><b>Todo</b></td><td>Enterprise applications › MEOR Hub › Properties › <i>Enabled for users to sign in</i> = No.</td></tr>
+          <tr><td><b>SharePoint</b></td><td><code>DELETE /sites/{id}/permissions/{id del permiso}</code> o <code>Revoke-PnPEntraIDAppSitePermission</code>.</td></tr>
+          <tr><td><b>Avisos</b></td><td><code>Remove-ManagementRoleAssignment</code> sobre la asignación del paso 8.</td></tr>
+          <tr><td><b>Secreto</b></td><td>Certificates &amp; secrets › borrar el secreto; el servidor ya no obtiene permisos nuevos y los vigentes vencen en alrededor de una hora.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Lista final de revisión</h3>
+      <div class="regla" style="margin-top:6px"></div>
+      <ul class="check" style="font-size:8.6pt">
+        <li>Un solo registro, solo cuentas de MEOR</li>
+        <li>Direcciones SPA: Vercel y localhost:5173</li>
+        <li>Scope access_as_user y 4 roles creados</li>
+        <li>4 permisos delegados con consentimiento</li>
+        <li>Sin permisos «.All» de archivos o sitios y sin Mail.Send en Entra</li>
+        <li>Secreto capturado en Vercel y rotación agendada</li>
+        <li>Sitio autorizado con rol write</li>
+        <li>Buzón de avisos limitado en Exchange (si aplica)</li>
+        <li>Datos de esta página entregados</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:18px">Referencias de Microsoft</h3>
+  <div class="regla" style="margin-top:6px"></div>
+  <ul class="ref">
+    <li>Registrar una aplicación y direcciones SPA: learn.microsoft.com/entra/identity-platform/how-to-add-redirect-uri</li>
+    <li>Permisos Selected de SharePoint (delegados y de aplicación): learn.microsoft.com/graph/permissions-selected-overview</li>
+    <li>Autorizar un sitio: learn.microsoft.com/graph/api/site-post-permissions</li>
+    <li>RBAC para aplicaciones en Exchange Online: learn.microsoft.com/exchange/permissions-exo/application-rbac</li>
+    <li>Flujo On-Behalf-Of: learn.microsoft.com/entra/identity-platform/v2-oauth2-on-behalf-of-flow</li>
+  </ul>
+  <div class="pie"><span>MEOR · Registro de MEOR Hub en Microsoft Entra ID</span><span>Página 5 de 5</span></div>
+</section>
+</body>
+</html>

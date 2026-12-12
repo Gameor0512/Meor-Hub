@@ -26,3 +26,5 @@ plataforma-agua
 __pycache__
 .vercel
 .env*
+# Código compartido (Microsoft Graph): lo usarán las funciones del servidor, no se publica como página
+compartido
