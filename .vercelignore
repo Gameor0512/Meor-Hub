@@ -22,3 +22,7 @@ docs
 plataforma-proveedores
 # Codigo de Lecturas de agua: plataforma local, se distribuye en zip
 plataforma-agua
+# Archivos de este equipo: no se publican
+__pycache__
+.vercel
+.env*
