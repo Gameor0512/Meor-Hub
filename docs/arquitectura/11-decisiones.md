@@ -57,4 +57,24 @@ Estado posible: **Propuesta** (falta aprobación de MEOR), **Aceptada**, **Desca
 
 - **Evidencia:** Cloud Studio: $804 al mes con 50 empleados en Azure contra $1,767 en AWS; Entra ID y Graph en el mismo inquilino.
 - **Excepción:** con alta disponibilidad, AWS cuesta menos. Se compara de nuevo si se pasa al escenario C.
-- **Decisión:** Propuesta.
+- **Decisión:** Propuesta, reemplazada por D9.
+
+## D9. Plataformas web en Vercel Pro
+
+- **Problema:** las plataformas deben correr también en la web, no solo como apps locales.
+- **Alternativas:** Azure (D8); Vercel Pro.
+- **Decisión:** Aprobada por Gerardo Gamboa el 11 de diciembre de 2026: Vercel Pro, que él contrata. Reemplaza a D8.
+- **Consecuencia:** el inicio de sesión y los datos van por Microsoft Entra ID y Graph (registro «MEOR Hub», ver
+  `docs/entra`); la única plataforma con clave de API es Lecturas de agua.
+
+## D10. Viáticos en la web con OCR combinado
+
+- **Evidencia:** comparación del 11 de diciembre de 2026 con copias de 4 comprobantes reales y fotos simuladas: OCR de
+  Windows 71 % de campos correctos en fotos, Tesseract 57 % y de 7 a 38 segundos por página. Los 4 traían QR del SAT,
+  que da total y RFC exactos sin OCR.
+- **Decisión:** Aprobada por Gerardo Gamboa el 15 de diciembre de 2026:
+  - Las facturas pueden pasar por el servidor de Vercel.
+  - Orden de lectura: XML del CFDI, texto del PDF, QR del SAT; para fotos y escaneos, OCR de Windows si el programa
+    local de Viáticos está instalado en el equipo; si no, Tesseract en el navegador solo propone fecha y folio y la
+    persona confirma.
+- **Consecuencia:** repetir la comparación con 15 a 20 fotos reales de tickets antes de publicar.
